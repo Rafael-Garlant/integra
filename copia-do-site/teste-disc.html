@@ -1,0 +1,1849 @@
+﻿
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teste DISC Gratuito: Descubra seu Perfil Comportamental | Integra</title>
+
+    <meta name="description" content="Realize o teste DISC gratuito do Integra e conheça seu perfil comportamental. Descubra suas tendências de comunicação, relacionamento e desenvolvimento profissional.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Integra">
+    <meta name="theme-color" content="#001832">
+
+    <link rel="canonical" href="https://integraperfil.com.br/teste-disc">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Integra">
+    <meta property="og:title" content="Teste DISC Gratuito: Descubra seu Perfil Comportamental | Integra">
+    <meta property="og:description" content="Realize o teste DISC gratuito do Integra e conheça seu perfil comportamental. Descubra suas tendências de comunicação, relacionamento e desenvolvimento profissional.">
+    <meta property="og:url" content="https://integraperfil.com.br/teste-disc">
+    <meta property="og:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teste DISC Gratuito: Descubra seu Perfil Comportamental | Integra">
+    <meta name="twitter:description" content="Realize o teste DISC gratuito do Integra e conheça seu perfil comportamental. Descubra suas tendências de comunicação, relacionamento e desenvolvimento profissional.">
+    <meta name="twitter:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <link rel="icon" href="/static/imagens/favicon.ico">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #001832;
+            --green: #075e54;
+            --green-dark: #06483f;
+            --gold: #d9b45c;
+            --surface: #eceef1;
+            --text: #334155;
+            --heading: #001832;
+            --section-spacing: clamp(32px, 5vw, 64px);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--heading);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .navbar-institucional {
+            background: var(--navy);
+            padding: 12px 0;
+        }
+
+        .navbar-brand img {
+            width: 150px;
+            height: auto;
+        }
+
+        .navbar-institucional .nav-link {
+            color: rgba(255, 255, 255, .85);
+            font-size: .95rem;
+        }
+
+        .navbar-institucional .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .btn-integra {
+            background: var(--green);
+            border: 1px solid var(--green);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-integra:hover {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: #ffffff;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-gold:hover {
+            background: #e5c679;
+            color: var(--navy);
+        }
+
+        .institutional-hero {
+            background: linear-gradient(
+                120deg,
+                #001832,
+                #075e54
+            );
+            color: #ffffff;
+            padding: 64px 0;
+        }
+
+        .institutional-hero h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            margin-bottom: 20px;
+        }
+
+        .institutional-hero .lead {
+            color: rgba(255, 255, 255, .9);
+            max-width: 700px;
+        }
+
+        .eyebrow {
+            display: block;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .institutional-section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-light {
+            background: var(--surface);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            margin-bottom: 14px;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px;
+            height: 100%;
+            box-shadow: 0 4px 16px rgba(0, 24, 50, .04);
+        }
+
+        .content-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .feature-icon {
+            color: var(--green);
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb-institucional {
+            padding: 14px 0;
+            font-size: .9rem;
+            background: var(--surface);
+        }
+
+        .breadcrumb-institucional a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #e6f2ef;
+            color: var(--green-dark);
+            box-shadow: none;
+        }
+
+        .final-cta {
+            background: linear-gradient(
+                120deg,
+                #06483f,
+                #087568
+            );
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 44px 24px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            color: #ffffff;
+        }
+
+        .footer-institucional {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .8);
+            padding: 32px 0;
+            font-size: .9rem;
+        }
+
+        .footer-institucional a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .footer-institucional a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 767px) {
+            .institutional-hero {
+                padding: 40px 0;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .final-cta {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+
+    
+
+<style>
+    .disc-profile-card {
+        border-top: 4px solid var(--profile-color);
+    }
+
+    .disc-letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: var(--profile-color);
+        color: #ffffff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .disc-d {
+        --profile-color: #b83c3c;
+    }
+
+    .disc-i {
+        --profile-color: #9b7416;
+    }
+
+    .disc-s {
+        --profile-color: #26805c;
+    }
+
+    .disc-c {
+        --profile-color: #3264a2;
+    }
+
+    .disc-profile-card ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+    }
+
+    .disc-profile-card li {
+        margin-bottom: 5px;
+    }
+
+    .disc-visual {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .disc-quadrant {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1.15;
+        background: var(--profile-color);
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 18px;
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    .disc-quadrant strong {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        line-height: 1.1;
+    }
+
+    .disc-quadrant span {
+        font-size: .85rem;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .disc-note {
+        background: #e8f3ef;
+        border-left: 4px solid var(--green);
+        border-radius: 8px;
+        padding: 20px 24px;
+    }
+
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: var(--green);
+        color: #ffffff;
+        border-radius: 50%;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .mapping-link {
+        display: block;
+        color: var(--text);
+        text-decoration: none;
+        transition: border-color .2s, transform .2s;
+    }
+
+    .mapping-link:hover {
+        color: var(--text);
+        border-color: var(--green);
+        transform: translateY(-3px);
+    }
+
+    .mapping-link-label {
+        color: var(--green);
+        font-weight: 600;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 767px) {
+        .disc-visual {
+            max-width: 280px;
+            margin-top: 12px;
+        }
+
+        .disc-quadrant {
+            border-radius: 12px;
+        }
+    }
+</style>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://integraperfil.com.br/teste-disc#webpage",
+    "url": "https://integraperfil.com.br/teste-disc",
+    "name": "Teste DISC Gratuito: Descubra seu Perfil Comportamental",
+    "description": "Conheça seu perfil comportamental por meio do mapeamento DISC gratuito do Integra.",
+    "inLanguage": "pt-BR",
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://integraperfil.com.br/#website",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "@id": "https://integraperfil.com.br/#organization",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://integraperfil.com.br/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Teste DISC",
+                "item": "https://integraperfil.com.br/teste-disc"
+            }
+        ]
+    }
+}
+</script>
+
+
+
+    <!-- Consentimento de cookies -->
+<link rel="stylesheet"
+      href="/static/css/cookie-consent.css">
+
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-institucional">
+            <div class="container">
+
+                <a class="navbar-brand" href="/">
+                    <img src="/static/imagens/integra_Branco.svg"
+                         alt="Integra">
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#institutionalNav"
+                        aria-controls="institutionalNav"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="institutionalNav">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                          <li class="nav-item">
+                              <a class="nav-link" href="/">
+                                  Início
+                              </a>
+                          </li>
+
+                          <li class="nav-item dropdown">
+
+                              <a class="nav-link dropdown-toggle"
+       
+                                 id="menuMapeamentos"
+                                 role="button"
+                                 data-bs-toggle="dropdown"
+                                 aria-expanded="false">
+
+                                  Mapeamentos
+
+                              </a>
+
+                              <ul class="dropdown-menu" aria-labelledby="menuMapeamentos">
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-disc">
+                                          Teste DISC
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-big-five">
+                                          Teste Big Five
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-pvq">
+                                          Teste PVQ
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-eneagrama">
+                                          Teste de Eneagrama
+                                      </a>
+                                  </li>
+
+                              </ul>
+
+                          </li>
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/entrar">
+                                Entrar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-gold" href="/cadastro">
+                                Começar gratuitamente
+                            </a>
+                        </li>
+
+                        
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        
+
+
+
+<!-- Navegação estrutural -->
+
+<nav class="breadcrumb-institucional" aria-label="Localização">
+    <div class="container">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+                <a href="/">Início</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                Teste DISC
+            </li>
+        </ol>
+    </div>
+</nav>
+
+
+<!-- Hero -->
+
+<section class="institutional-hero" aria-labelledby="disc-title">
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <span class="eyebrow">
+                    Mapeamento comportamental
+                </span>
+
+                <h1 id="disc-title">
+                    Teste DISC gratuito: descubra seu perfil comportamental
+                </h1>
+
+                <p class="lead mb-4">
+                    Conheça suas tendências de comportamento,
+                    compreenda como você se comunica, toma decisões
+                    e se relaciona com outras pessoas.
+                </p>
+
+                <p class="mb-4">
+                    Realize o mapeamento DISC no Integra e avance
+                    em sua jornada de autoconhecimento e
+                    desenvolvimento pessoal e profissional.
+                </p>
+
+                <a href="/cadastro" class="btn btn-gold">
+                    Descobrir meu perfil DISC
+                    <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+
+                <div class="mt-3 small">
+                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                    Cadastro e mapeamento gratuitos
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="disc-visual"
+                     role="img"
+                     aria-label="Os quatro fatores DISC: Dominância, Influência, Estabilidade e Conformidade">
+
+                    <div class="disc-quadrant disc-d">
+                        <strong>D</strong>
+                        <span>Dominância</span>
+                    </div>
+
+                    <div class="disc-quadrant disc-i">
+                        <strong>I</strong>
+                        <span>Influência</span>
+                    </div>
+
+                    <div class="disc-quadrant disc-c">
+                        <strong>C</strong>
+                        <span>Conformidade</span>
+                    </div>
+
+                    <div class="disc-quadrant disc-s">
+                        <strong>S</strong>
+                        <span>Estabilidade</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- O que é o DISC -->
+
+<section class="institutional-section" aria-labelledby="sobre-disc-title">
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <h2 id="sobre-disc-title">
+                    O que é o teste DISC?
+                </h2>
+
+                <p>
+                    O DISC é um modelo de mapeamento comportamental
+                    inspirado nos estudos do psicólogo William
+                    Moulton Marston, que apresentou suas ideias
+                    sobre emoções e comportamento humano em 1928.
+                </p>
+
+                <p>
+                    O modelo organiza tendências comportamentais
+                    em quatro dimensões: Dominância, Influência,
+                    Estabilidade e Conformidade.
+                </p>
+
+                <p>
+                    Essas dimensões ajudam a compreender diferentes
+                    formas de agir, comunicar, responder a desafios,
+                    lidar com mudanças e interagir com outras pessoas.
+                </p>
+
+                <p class="mb-0">
+                    No Integra, o DISC faz parte de uma abordagem
+                    mais ampla de autoconhecimento, complementada
+                    pelos mapeamentos de personalidade, valores
+                    pessoais e motivações.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="content-card">
+
+                    <i class="bi bi-person-bounding-box feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>O que o DISC ajuda a compreender?</h3>
+
+                    <ul class="mb-0">
+                        <li>Estilo de comunicação.</li>
+                        <li>Tendências na tomada de decisões.</li>
+                        <li>Forma de lidar com desafios.</li>
+                        <li>Comportamento nas relações interpessoais.</li>
+                        <li>Preferências na organização do trabalho.</li>
+                        <li>Possíveis oportunidades de desenvolvimento.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Quatro perfis DISC -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="perfis-disc-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="perfis-disc-title">
+                Conheça os quatro perfis comportamentais DISC
+            </h2>
+
+            <p>
+                Cada dimensão representa um conjunto de tendências
+                comportamentais. Todas podem estar presentes em
+                diferentes intensidades no perfil de uma pessoa.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Dominância -->
+
+            <div class="col-md-6">
+
+                <article class="content-card disc-profile-card disc-d">
+
+                    <div class="disc-letter">D</div>
+
+                    <h3>Dominância</h3>
+
+                    <p class="fw-semibold">
+                        Resultados, iniciativa e desafios.
+                    </p>
+
+                    <p>
+                        Pessoas com maior expressão dessa dimensão
+                        tendem a valorizar autonomia, objetividade,
+                        ação e superação de obstáculos.
+                    </p>
+
+                    <h4 class="h6">Tendências comportamentais</h4>
+
+                    <ul>
+                        <li>Comunicação direta e objetiva.</li>
+                        <li>Iniciativa diante de desafios.</li>
+                        <li>Foco em metas e resultados.</li>
+                        <li>Preferência por autonomia.</li>
+                    </ul>
+
+                    <h4 class="h6 mt-4">
+                        Oportunidades de desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Exercitar a escuta, a paciência e a
+                        consideração de diferentes perspectivas.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Influência -->
+
+            <div class="col-md-6">
+
+                <article class="content-card disc-profile-card disc-i">
+
+                    <div class="disc-letter">I</div>
+
+                    <h3>Influência</h3>
+
+                    <p class="fw-semibold">
+                        Comunicação, entusiasmo e relacionamento.
+                    </p>
+
+                    <p>
+                        Pessoas com maior expressão dessa dimensão
+                        tendem a valorizar a interação social,
+                        a troca de ideias e a construção de conexões.
+                    </p>
+
+                    <h4 class="h6">Tendências comportamentais</h4>
+
+                    <ul>
+                        <li>Facilidade de interação social.</li>
+                        <li>Comunicação expressiva.</li>
+                        <li>Entusiasmo diante de novas ideias.</li>
+                        <li>Valorização dos relacionamentos.</li>
+                    </ul>
+
+                    <h4 class="h6 mt-4">
+                        Oportunidades de desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Aprimorar a organização, o planejamento
+                        e a continuidade das atividades iniciadas.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Estabilidade -->
+
+            <div class="col-md-6">
+
+                <article class="content-card disc-profile-card disc-s">
+
+                    <div class="disc-letter">S</div>
+
+                    <h3>Estabilidade</h3>
+
+                    <p class="fw-semibold">
+                        Cooperação, equilíbrio e constância.
+                    </p>
+
+                    <p>
+                        Pessoas com maior expressão dessa dimensão
+                        tendem a valorizar ambientes cooperativos,
+                        relações de confiança e previsibilidade.
+                    </p>
+
+                    <h4 class="h6">Tendências comportamentais</h4>
+
+                    <ul>
+                        <li>Escuta e disposição para cooperar.</li>
+                        <li>Constância na realização de atividades.</li>
+                        <li>Valorização da harmonia.</li>
+                        <li>Preferência por mudanças planejadas.</li>
+                    </ul>
+
+                    <h4 class="h6 mt-4">
+                        Oportunidades de desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Desenvolver assertividade, flexibilidade
+                        e segurança diante de situações novas.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Conformidade -->
+
+            <div class="col-md-6">
+
+                <article class="content-card disc-profile-card disc-c">
+
+                    <div class="disc-letter">C</div>
+
+                    <h3>Conformidade</h3>
+
+                    <p class="fw-semibold">
+                        Precisão, análise e qualidade.
+                    </p>
+
+                    <p>
+                        Pessoas com maior expressão dessa dimensão
+                        tendem a valorizar critérios claros,
+                        informações consistentes e organização.
+                    </p>
+
+                    <h4 class="h6">Tendências comportamentais</h4>
+
+                    <ul>
+                        <li>Atenção aos detalhes.</li>
+                        <li>Análise cuidadosa das informações.</li>
+                        <li>Valorização da qualidade.</li>
+                        <li>Preferência por critérios definidos.</li>
+                    </ul>
+
+                    <h4 class="h6 mt-4">
+                        Oportunidades de desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Trabalhar a flexibilidade, a tomada de
+                        decisões em cenários incertos e a adaptação
+                        a diferentes formas de trabalho.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <div class="disc-note mt-4">
+
+            <strong>Não existe um perfil DISC melhor que outro.</strong>
+
+            <p class="mb-0 mt-2">
+                Cada combinação comportamental apresenta
+                características que podem favorecer ou dificultar
+                determinadas situações. O objetivo é compreender
+                essas tendências, e não classificar pessoas
+                como melhores ou piores.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Benefícios -->
+
+<section class="institutional-section"
+         aria-labelledby="beneficios-disc-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="beneficios-disc-title">
+                Para que serve o mapeamento DISC?
+            </h2>
+
+            <p>
+                Conhecer suas tendências comportamentais pode
+                contribuir para decisões mais conscientes em
+                diferentes áreas da vida.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-person-check feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Autoconhecimento</h3>
+
+                    <p class="mb-0">
+                        Reconheça padrões de comportamento,
+                        características predominantes e possíveis
+                        oportunidades de evolução.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-chat-dots feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Comunicação</h3>
+
+                    <p class="mb-0">
+                        Compreenda seu estilo de comunicação e
+                        desenvolva formas de interagir com pessoas
+                        que apresentam tendências diferentes.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-people feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Relacionamentos</h3>
+
+                    <p class="mb-0">
+                        Reflita sobre diferenças comportamentais
+                        e maneiras de construir relações mais
+                        colaborativas e equilibradas.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-briefcase feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Desenvolvimento profissional</h3>
+
+                    <p class="mb-0">
+                        Identifique preferências de atuação e
+                        aspectos comportamentais que podem
+                        orientar seu desenvolvimento na carreira.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-diagram-3 feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Liderança e trabalho em equipe</h3>
+
+                    <p class="mb-0">
+                        Amplie sua compreensão sobre diferentes
+                        estilos de interação, colaboração e
+                        condução de atividades em grupo.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-bullseye feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Desenvolvimento pessoal</h3>
+
+                    <p class="mb-0">
+                        Utilize o autoconhecimento como ponto
+                        de partida para estabelecer objetivos
+                        e desenvolver novas competências.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Como funciona -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="como-disc-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="como-disc-title">
+                Como realizar o teste DISC gratuito no Integra?
+            </h2>
+
+            <p>
+                Comece sua jornada de autoconhecimento
+                de forma online e no seu ritmo.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">1</span>
+
+                    <h3>Crie sua conta gratuita</h3>
+
+                    <p class="mb-0">
+                        Cadastre-se no Integra e tenha acesso
+                        ao ambiente de mapeamento e desenvolvimento.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">2</span>
+
+                    <h3>Realize o mapeamento</h3>
+
+                    <p class="mb-0">
+                        Responda às questões considerando suas
+                        tendências habituais de comportamento,
+                        sem buscar respostas certas ou erradas.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">3</span>
+
+                    <h3>Conheça seus resultados</h3>
+
+                    <p class="mb-0">
+                        Complete sua jornada de mapeamentos
+                        e acesse gratuitamente o Relatório Padrão
+                        com os resultados do seu perfil.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="/cadastro" class="btn btn-integra">
+                Começar meu mapeamento gratuito
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Diferencial Integra -->
+
+<section class="institutional-section"
+         aria-labelledby="integracao-disc-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="integracao-disc-title">
+                Seu perfil vai além do DISC
+            </h2>
+
+            <p>
+                O comportamento é apenas uma das dimensões
+                do autoconhecimento. O Integra reúne diferentes
+                perspectivas para ampliar sua compreensão
+                sobre quem você é.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <a href="/teste-big-five"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-person-circle feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Big Five</h3>
+
+                    <p>
+                        Explore cinco grandes dimensões da
+                        personalidade e compreenda suas
+                        características individuais.
+                    </p>
+
+                    <span class="mapping-link-label">
+                        Conhecer o Big Five
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <a href="/teste-pvq"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-compass feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>PVQ</h3>
+
+                    <p>
+                        Conheça os valores pessoais que
+                        orientam suas prioridades, escolhas
+                        e decisões.
+                    </p>
+
+                    <span class="mapping-link-label">
+                        Conhecer o PVQ
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <a href="/teste-eneagrama"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-diagram-2 feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Eneagrama</h3>
+
+                    <p>
+                        Explore padrões de motivação e
+                        diferentes perspectivas sobre suas
+                        necessidades e tendências internas.
+                    </p>
+
+                    <span class="mapping-link-label">
+                        Conhecer o Eneagrama
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="disc-note mt-4">
+
+            <strong>Uma visão integrada do seu perfil</strong>
+
+            <p class="mt-2 mb-0">
+                Os quatro mapeamentos e o Relatório Padrão
+                são gratuitos. Para quem deseja aprofundar
+                sua jornada, o Relatório Premium oferece uma
+                análise integrada, contextualizada pela Anamnese
+                de Desenvolvimento, com apoio de inteligência
+                artificial, recomendações e plano de ação.
+                Sua contratação é opcional.
+            </p>
+
+            <a href="/relatorio-premium"
+               class="btn btn-integra mt-3">
+                Conhecer o Relatório Premium
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Perguntas frequentes -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="faq-disc-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="faq-disc-title">
+                Perguntas frequentes sobre o teste DISC
+            </h2>
+
+            <p>
+                Esclareça suas principais dúvidas sobre
+                o mapeamento comportamental.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="accordion" id="faqDisc">
+
+                    <!-- Pergunta 1 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq1">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta1"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta1">
+
+                                O teste DISC do Integra é gratuito?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta1"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq1"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                Sim. O cadastro, o mapeamento DISC,
+                                os demais mapeamentos e o Relatório
+                                Padrão são gratuitos. O Relatório
+                                Premium é um recurso adicional
+                                pago e opcional.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 2 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq2">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta2"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta2">
+
+                                O que o teste DISC avalia?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta2"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq2"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                O DISC identifica tendências
+                                comportamentais relacionadas a
+                                quatro dimensões: Dominância,
+                                Influência, Estabilidade e
+                                Conformidade. Essas dimensões
+                                auxiliam na reflexão sobre
+                                comunicação, interação e formas
+                                de agir em diferentes situações.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 3 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq3">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta3"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta3">
+
+                                Qual é o melhor perfil DISC?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta3"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq3"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                Não existe um perfil universalmente
+                                melhor. Cada dimensão apresenta
+                                tendências que podem ser úteis
+                                em diferentes contextos. O mais
+                                importante é compreender suas
+                                características e desenvolver
+                                a capacidade de adaptação.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 4 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq4">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta4"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta4">
+
+                                Meu perfil DISC pode mudar?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta4"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq4"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                Os resultados podem variar conforme
+                                experiências, contextos, momentos
+                                de vida e a percepção que a pessoa
+                                tem de seu próprio comportamento.
+                                O DISC não deve ser interpretado
+                                como uma classificação definitiva.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 5 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq5">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta5"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta5">
+
+                                Qual a diferença entre DISC e Big Five?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta5"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq5"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                O DISC está voltado à compreensão
+                                de tendências comportamentais.
+                                O Big Five aborda cinco grandes
+                                dimensões da personalidade.
+                                No Integra, os dois modelos são
+                                utilizados como perspectivas
+                                complementares de autoconhecimento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 6 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq6">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta6"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta6">
+
+                                O DISC é um diagnóstico psicológico?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta6"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq6"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                Não. O mapeamento disponibilizado
+                                pelo Integra tem finalidade de
+                                autoconhecimento e desenvolvimento
+                                humano. Não constitui diagnóstico
+                                clínico, laudo psicológico ou
+                                substituto de acompanhamento
+                                profissional especializado.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 7 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq7">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta7"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta7">
+
+                                Como acesso meu resultado DISC?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta7"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq7"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                Crie sua conta gratuita, realize
+                                os mapeamentos disponíveis no
+                                Integra e complete sua jornada
+                                para acessar o Relatório Padrão,
+                                que reúne os resultados do
+                                seu perfil.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pergunta 8 -->
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header" id="discFaq8">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#discResposta8"
+                                    aria-expanded="false"
+                                    aria-controls="discResposta8">
+
+                                O que o Relatório Premium oferece
+                                além do resultado DISC?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="discResposta8"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="discFaq8"
+                             data-bs-parent="#faqDisc">
+
+                            <div class="accordion-body">
+
+                                O Relatório Premium integra
+                                DISC, Big Five, PVQ e Eneagrama,
+                                considerando também a Anamnese
+                                de Desenvolvimento. Oferece
+                                uma análise aprofundada do
+                                perfil, pontos fortes,
+                                oportunidades de desenvolvimento,
+                                recomendações personalizadas
+                                e plano de ação.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA final -->
+
+<section class="institutional-section"
+         aria-labelledby="comecar-disc-title">
+
+    <div class="container">
+
+        <div class="final-cta">
+
+            <span class="eyebrow">
+                Sua jornada começa aqui
+            </span>
+
+            <h2 id="comecar-disc-title">
+                Conheça seu perfil comportamental.
+                Desenvolva seu potencial.
+            </h2>
+
+            <p class="mx-auto mb-4" style="max-width: 700px;">
+                Descubra suas características comportamentais,
+                explore sua personalidade, seus valores e suas
+                motivações. Transforme autoconhecimento em
+                desenvolvimento pessoal e profissional.
+            </p>
+
+            <a href="/cadastro" class="btn btn-gold">
+                Descobrir meu perfil gratuitamente
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </a>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 small">
+
+                <span>
+                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                    Cadastro gratuito
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                    Quatro mapeamentos
+                </span>
+
+                <span>
+                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                    Relatório Padrão gratuito
+                </span>
+
+            </div>
+
+        </div>
+
+        <p class="small text-center text-secondary mt-4 mb-0">
+
+            Os mapeamentos do Integra destinam-se ao
+            autoconhecimento e desenvolvimento humano.
+            Não constituem diagnóstico clínico ou laudo
+            psicológico.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+    </main>
+
+    <footer class="footer-institucional">
+        <div class="container">
+
+            <div class="row align-items-center gy-3">
+
+                <div class="col-md-7">
+
+                    <strong class="text-white">Integra</strong>
+
+                    <p class="mb-1">
+                        Autoconhecimento e desenvolvimento humano.
+                    </p>
+
+                    <small>
+                        © <span id="currentYear"></span> Integra.
+                        Todos os direitos reservados.
+                    </small>
+
+                </div>
+
+                <div class="col-md-5 text-md-end">
+
+                    <a href="/" class="me-3">
+                        Início
+                    </a>
+
+                   <a href="/politica-de-privacidade" class="me-3">
+                        Política de Privacidade
+                    </a>
+
+                    <a href="/#faq" class="me-3">
+                        Dúvidas frequentes
+                    </a>
+
+                    <button type="button"
+                            class="integra-cookie-preferences"
+                            onclick="integraOpenCookiePreferences()">
+                        Preferências de cookies
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Banner de consentimento de cookies -->
+    ﻿<!-- =====================================================
+     INTEGRA - CONSENTIMENTO DE COOKIES
+====================================================== -->
+
+<section id="integraCookieBanner"
+         class="integra-cookie-banner"
+         aria-labelledby="integraCookieTitle"
+         aria-describedby="integraCookieDescription"
+         hidden>
+
+    <div class="integra-cookie-content">
+
+        <!-- Informações sobre privacidade -->
+
+        <div class="integra-cookie-description">
+
+            <h2 id="integraCookieTitle"
+                class="integra-cookie-title">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                Sua privacidade importa
+
+            </h2>
+
+            <p id="integraCookieDescription">
+
+                Utilizamos cookies essenciais para o funcionamento
+                da plataforma. Com sua autorização, também
+                utilizamos cookies analíticos do Google Analytics
+                para compreender como o Integra é utilizado
+                e melhorar a experiência de navegação.
+
+                Você pode aceitar, recusar ou alterar sua
+                preferência a qualquer momento.
+
+            </p>
+
+            <a href="/politica-de-privacidade">
+                Consulte nossa Política de Privacidade
+            </a>
+
+        </div>
+
+        <!-- Opções de consentimento -->
+
+        <div class="integra-cookie-actions">
+
+            <button type="button"
+                    id="integraCookieReject"
+                    class="integra-cookie-button">
+
+                Recusar opcionais
+
+            </button>
+
+            <button type="button"
+                    id="integraCookieAccept"
+                    class="integra-cookie-button">
+
+                Aceitar analíticos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+
+    <!-- Consentimento de cookies e Google Analytics -->
+    <script src="/static/js/preferencias-privacidade.js" defer></script>
+
+    <script>
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+    </script>
+
+    
+
+</body>
+
+</html>

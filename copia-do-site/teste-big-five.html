@@ -1,0 +1,2139 @@
+﻿
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teste Big Five Gratuito: Conheça sua Personalidade | Integra</title>
+
+    <meta name="description" content="Realize o teste Big Five gratuito do Integra e conheça as cinco grandes dimensões da sua personalidade. Desenvolva seu autoconhecimento pessoal e profissional.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Integra">
+    <meta name="theme-color" content="#001832">
+
+    <link rel="canonical" href="https://integraperfil.com.br/teste-big-five">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Integra">
+    <meta property="og:title" content="Teste Big Five Gratuito: Conheça sua Personalidade | Integra">
+    <meta property="og:description" content="Realize o teste Big Five gratuito do Integra e conheça as cinco grandes dimensões da sua personalidade. Desenvolva seu autoconhecimento pessoal e profissional.">
+    <meta property="og:url" content="https://integraperfil.com.br/teste-big-five">
+    <meta property="og:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teste Big Five Gratuito: Conheça sua Personalidade | Integra">
+    <meta name="twitter:description" content="Realize o teste Big Five gratuito do Integra e conheça as cinco grandes dimensões da sua personalidade. Desenvolva seu autoconhecimento pessoal e profissional.">
+    <meta name="twitter:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <link rel="icon" href="/static/imagens/favicon.ico">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #001832;
+            --green: #075e54;
+            --green-dark: #06483f;
+            --gold: #d9b45c;
+            --surface: #eceef1;
+            --text: #334155;
+            --heading: #001832;
+            --section-spacing: clamp(32px, 5vw, 64px);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--heading);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .navbar-institucional {
+            background: var(--navy);
+            padding: 12px 0;
+        }
+
+        .navbar-brand img {
+            width: 150px;
+            height: auto;
+        }
+
+        .navbar-institucional .nav-link {
+            color: rgba(255, 255, 255, .85);
+            font-size: .95rem;
+        }
+
+        .navbar-institucional .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .btn-integra {
+            background: var(--green);
+            border: 1px solid var(--green);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-integra:hover {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: #ffffff;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-gold:hover {
+            background: #e5c679;
+            color: var(--navy);
+        }
+
+        .institutional-hero {
+            background: linear-gradient(
+                120deg,
+                #001832,
+                #075e54
+            );
+            color: #ffffff;
+            padding: 64px 0;
+        }
+
+        .institutional-hero h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            margin-bottom: 20px;
+        }
+
+        .institutional-hero .lead {
+            color: rgba(255, 255, 255, .9);
+            max-width: 700px;
+        }
+
+        .eyebrow {
+            display: block;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .institutional-section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-light {
+            background: var(--surface);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            margin-bottom: 14px;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px;
+            height: 100%;
+            box-shadow: 0 4px 16px rgba(0, 24, 50, .04);
+        }
+
+        .content-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .feature-icon {
+            color: var(--green);
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb-institucional {
+            padding: 14px 0;
+            font-size: .9rem;
+            background: var(--surface);
+        }
+
+        .breadcrumb-institucional a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #e6f2ef;
+            color: var(--green-dark);
+            box-shadow: none;
+        }
+
+        .final-cta {
+            background: linear-gradient(
+                120deg,
+                #06483f,
+                #087568
+            );
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 44px 24px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            color: #ffffff;
+        }
+
+        .footer-institucional {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .8);
+            padding: 32px 0;
+            font-size: .9rem;
+        }
+
+        .footer-institucional a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .footer-institucional a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 767px) {
+            .institutional-hero {
+                padding: 40px 0;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .final-cta {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+
+    
+
+<style>
+    .bigfive-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .bigfive-dimension {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, .09);
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-left: 4px solid var(--dimension-color);
+        border-radius: 12px;
+    }
+
+    .bigfive-letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        background: var(--dimension-color);
+        color: #ffffff;
+        border-radius: 10px;
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    .bigfive-dimension strong {
+        display: block;
+        font-size: 1rem;
+    }
+
+    .bigfive-dimension small {
+        color: rgba(255, 255, 255, .8);
+        font-size: .8rem;
+    }
+
+    .bigfive-o {
+        --dimension-color: #7956a8;
+    }
+
+    .bigfive-c {
+        --dimension-color: #3264a2;
+    }
+
+    .bigfive-e {
+        --dimension-color: #a87921;
+    }
+
+    .bigfive-a {
+        --dimension-color: #26805c;
+    }
+
+    .bigfive-n {
+        --dimension-color: #b85c48;
+    }
+
+    .bigfive-card {
+        border-top: 4px solid var(--dimension-color);
+    }
+
+    .bigfive-card .bigfive-letter {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+        margin-bottom: 18px;
+    }
+
+    .dimension-range {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 18px;
+        margin-top: 20px;
+    }
+
+    .dimension-range h4 {
+        font-size: .95rem;
+        margin-bottom: 8px;
+    }
+
+    .dimension-range p {
+        font-size: .95rem;
+        margin-bottom: 0;
+    }
+
+    .dimension-divider {
+        border-top: 1px solid #dbe2e8;
+        margin: 16px 0;
+    }
+
+    .bigfive-note {
+        background: #e8f3ef;
+        border-left: 4px solid var(--green);
+        border-radius: 8px;
+        padding: 20px 24px;
+    }
+
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: var(--green);
+        color: #ffffff;
+        border-radius: 50%;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .mapping-link {
+        display: block;
+        color: var(--text);
+        text-decoration: none;
+        transition: border-color .2s, transform .2s;
+    }
+
+    .mapping-link:hover {
+        color: var(--text);
+        border-color: var(--green);
+        transform: translateY(-3px);
+    }
+
+    .mapping-link-label {
+        color: var(--green);
+        font-weight: 600;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 767px) {
+        .bigfive-visual {
+            max-width: 100%;
+            margin-top: 12px;
+        }
+
+        .bigfive-dimension {
+            padding: 12px 16px;
+        }
+
+        .bigfive-letter {
+            width: 40px;
+            height: 40px;
+            font-size: 1.25rem;
+        }
+    }
+</style>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://integraperfil.com.br/teste-big-five#webpage",
+    "url": "https://integraperfil.com.br/teste-big-five",
+    "name": "Teste Big Five Gratuito: Conheça sua Personalidade",
+    "description": "Conheça as cinco grandes dimensões da sua personalidade com o mapeamento Big Five gratuito do Integra.",
+    "inLanguage": "pt-BR",
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://integraperfil.com.br/#website",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "@id": "https://integraperfil.com.br/#organization",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://integraperfil.com.br/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Teste Big Five",
+                "item": "https://integraperfil.com.br/teste-big-five"
+            }
+        ]
+    }
+}
+</script>
+
+
+
+    <!-- Consentimento de cookies -->
+<link rel="stylesheet"
+      href="/static/css/cookie-consent.css">
+
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-institucional">
+            <div class="container">
+
+                <a class="navbar-brand" href="/">
+                    <img src="/static/imagens/integra_Branco.svg"
+                         alt="Integra">
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#institutionalNav"
+                        aria-controls="institutionalNav"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="institutionalNav">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                          <li class="nav-item">
+                              <a class="nav-link" href="/">
+                                  Início
+                              </a>
+                          </li>
+
+                          <li class="nav-item dropdown">
+
+                              <a class="nav-link dropdown-toggle"
+       
+                                 id="menuMapeamentos"
+                                 role="button"
+                                 data-bs-toggle="dropdown"
+                                 aria-expanded="false">
+
+                                  Mapeamentos
+
+                              </a>
+
+                              <ul class="dropdown-menu" aria-labelledby="menuMapeamentos">
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-disc">
+                                          Teste DISC
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-big-five">
+                                          Teste Big Five
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-pvq">
+                                          Teste PVQ
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-eneagrama">
+                                          Teste de Eneagrama
+                                      </a>
+                                  </li>
+
+                              </ul>
+
+                          </li>
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/entrar">
+                                Entrar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-gold" href="/cadastro">
+                                Começar gratuitamente
+                            </a>
+                        </li>
+
+                        
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        
+
+
+
+
+<!-- Navegação estrutural -->
+
+<nav class="breadcrumb-institucional" aria-label="Localização">
+
+    <div class="container">
+
+        <ol class="breadcrumb mb-0">
+
+            <li class="breadcrumb-item">
+                <a href="/">Início</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Teste Big Five
+            </li>
+
+        </ol>
+
+    </div>
+
+</nav>
+
+
+<!-- Hero -->
+
+<section class="institutional-hero" aria-labelledby="bigfive-title">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <span class="eyebrow">
+                    Mapeamento de personalidade
+                </span>
+
+                <h1 id="bigfive-title">
+                    Teste Big Five gratuito: conheça sua personalidade
+                </h1>
+
+                <p class="lead mb-4">
+                    Descubra as cinco grandes dimensões da sua
+                    personalidade e compreenda características
+                    que influenciam sua maneira de pensar,
+                    sentir e interagir com o mundo.
+                </p>
+
+                <p class="mb-4">
+                    Explore suas características individuais
+                    com o Integra e transforme autoconhecimento
+                    em oportunidades de desenvolvimento
+                    pessoal e profissional.
+                </p>
+
+                <a href="/cadastro" class="btn btn-gold">
+
+                    Descobrir minha personalidade
+
+                    <i class="bi bi-arrow-right ms-2"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <div class="mt-3 small">
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Cadastro e mapeamento gratuitos
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="bigfive-visual">
+
+                    <div class="bigfive-dimension bigfive-o">
+
+                        <span class="bigfive-letter"
+                              aria-hidden="true">O</span>
+
+                        <div>
+                            <strong>Abertura à experiência</strong>
+                            <small>Curiosidade e novas possibilidades</small>
+                        </div>
+
+                    </div>
+
+                    <div class="bigfive-dimension bigfive-c">
+
+                        <span class="bigfive-letter"
+                              aria-hidden="true">C</span>
+
+                        <div>
+                            <strong>Conscienciosidade</strong>
+                            <small>Organização e responsabilidade</small>
+                        </div>
+
+                    </div>
+
+                    <div class="bigfive-dimension bigfive-e">
+
+                        <span class="bigfive-letter"
+                              aria-hidden="true">E</span>
+
+                        <div>
+                            <strong>Extroversão</strong>
+                            <small>Energia e interação social</small>
+                        </div>
+
+                    </div>
+
+                    <div class="bigfive-dimension bigfive-a">
+
+                        <span class="bigfive-letter"
+                              aria-hidden="true">A</span>
+
+                        <div>
+                            <strong>Amabilidade</strong>
+                            <small>Cooperação e consideração</small>
+                        </div>
+
+                    </div>
+
+                    <div class="bigfive-dimension bigfive-n">
+
+                        <span class="bigfive-letter"
+                              aria-hidden="true">N</span>
+
+                        <div>
+                            <strong>Neuroticismo</strong>
+                            <small>Sensibilidade emocional</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- O que é o Big Five -->
+
+<section class="institutional-section"
+         aria-labelledby="sobre-bigfive-title">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <h2 id="sobre-bigfive-title">
+                    O que é o teste Big Five?
+                </h2>
+
+                <p>
+                    O Big Five, também conhecido como Modelo
+                    dos Cinco Grandes Fatores da Personalidade,
+                    é uma das abordagens mais estudadas na
+                    psicologia da personalidade.
+                </p>
+
+                <p>
+                    Desenvolvido ao longo de décadas de pesquisas
+                    sobre diferenças individuais, o modelo
+                    organiza características da personalidade
+                    em cinco grandes dimensões.
+                </p>
+
+                <p>
+                    Essas dimensões são frequentemente identificadas
+                    pela sigla OCEAN, formada pelas iniciais
+                    de seus nomes em inglês: Openness,
+                    Conscientiousness, Extraversion,
+                    Agreeableness e Neuroticism.
+                </p>
+
+                <p class="mb-0">
+                    Diferentemente de modelos que classificam
+                    pessoas em tipos, o Big Five descreve
+                    características em diferentes intensidades,
+                    permitindo compreender combinações
+                    individuais de traços da personalidade.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="content-card">
+
+                    <i class="bi bi-person-circle feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>
+                        O que o Big Five ajuda a compreender?
+                    </h3>
+
+                    <ul class="mb-0">
+
+                        <li>Curiosidade e abertura a mudanças.</li>
+
+                        <li>Organização e autodisciplina.</li>
+
+                        <li>Preferências de interação social.</li>
+
+                        <li>Cooperação e relações interpessoais.</li>
+
+                        <li>Sensibilidade a situações de pressão.</li>
+
+                        <li>Características individuais da personalidade.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Cinco dimensões -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="dimensoes-bigfive-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="dimensoes-bigfive-title">
+                As cinco dimensões da personalidade Big Five
+            </h2>
+
+            <p>
+                Todas as pessoas apresentam características
+                relacionadas às cinco dimensões. O que varia
+                é a intensidade com que cada uma delas
+                se manifesta.
+            </p>
+
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+
+            <!-- Abertura -->
+
+            <div class="col-md-6">
+
+                <article class="content-card bigfive-card bigfive-o">
+
+                    <div class="bigfive-letter"
+                         aria-hidden="true">O</div>
+
+                    <h3>Abertura à experiência</h3>
+
+                    <p class="fw-semibold">
+                        Curiosidade, criatividade e exploração.
+                    </p>
+
+                    <p>
+                        Representa a disposição para explorar
+                        novas ideias, experiências, perspectivas
+                        e possibilidades.
+                    </p>
+
+                    <div class="dimension-range">
+
+                        <h4>Maior abertura</h4>
+
+                        <p>
+                            Tendência à curiosidade intelectual,
+                            criatividade, imaginação e interesse
+                            por experiências variadas.
+                        </p>
+
+                        <div class="dimension-divider"></div>
+
+                        <h4>Menor abertura</h4>
+
+                        <p>
+                            Tendência a valorizar abordagens
+                            práticas, experiências familiares,
+                            continuidade e métodos conhecidos.
+                        </p>
+
+                    </div>
+
+                    <h4 class="h6 mt-4">
+                        Aplicação no desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Compreender como você lida com inovação,
+                        aprendizagem, mudanças e situações
+                        que exigem novas perspectivas.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Conscienciosidade -->
+
+            <div class="col-md-6">
+
+                <article class="content-card bigfive-card bigfive-c">
+
+                    <div class="bigfive-letter"
+                         aria-hidden="true">C</div>
+
+                    <h3>Conscienciosidade</h3>
+
+                    <p class="fw-semibold">
+                        Organização, disciplina e responsabilidade.
+                    </p>
+
+                    <p>
+                        Representa tendências relacionadas
+                        ao planejamento, à persistência,
+                        ao autocontrole e ao cumprimento
+                        de compromissos.
+                    </p>
+
+                    <div class="dimension-range">
+
+                        <h4>Maior conscienciosidade</h4>
+
+                        <p>
+                            Tendência à organização, preparação,
+                            disciplina, atenção a compromissos
+                            e busca por objetivos.
+                        </p>
+
+                        <div class="dimension-divider"></div>
+
+                        <h4>Menor conscienciosidade</h4>
+
+                        <p>
+                            Tendência à espontaneidade,
+                            flexibilidade e preferência por
+                            rotinas menos estruturadas.
+                        </p>
+
+                    </div>
+
+                    <h4 class="h6 mt-4">
+                        Aplicação no desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Refletir sobre hábitos, produtividade,
+                        gestão do tempo, planejamento e
+                        realização de objetivos.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Extroversão -->
+
+            <div class="col-md-6">
+
+                <article class="content-card bigfive-card bigfive-e">
+
+                    <div class="bigfive-letter"
+                         aria-hidden="true">E</div>
+
+                    <h3>Extroversão</h3>
+
+                    <p class="fw-semibold">
+                        Energia, sociabilidade e expressão.
+                    </p>
+
+                    <p>
+                        Representa tendências relacionadas
+                        à interação social, à assertividade,
+                        ao entusiasmo e à busca por estímulos.
+                    </p>
+
+                    <div class="dimension-range">
+
+                        <h4>Maior extroversão</h4>
+
+                        <p>
+                            Tendência à comunicação expressiva,
+                            participação social, entusiasmo
+                            e busca por interação.
+                        </p>
+
+                        <div class="dimension-divider"></div>
+
+                        <h4>Menor extroversão</h4>
+
+                        <p>
+                            Tendência à reserva, reflexão,
+                            preferência por ambientes tranquilos
+                            e interações mais seletivas.
+                        </p>
+
+                    </div>
+
+                    <h4 class="h6 mt-4">
+                        Aplicação no desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Compreender suas preferências de
+                        comunicação, convivência, exposição
+                        social e ambientes de trabalho.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Amabilidade -->
+
+            <div class="col-md-6">
+
+                <article class="content-card bigfive-card bigfive-a">
+
+                    <div class="bigfive-letter"
+                         aria-hidden="true">A</div>
+
+                    <h3>Amabilidade</h3>
+
+                    <p class="fw-semibold">
+                        Cooperação, empatia e consideração.
+                    </p>
+
+                    <p>
+                        Representa tendências relacionadas
+                        à confiança interpessoal, à cooperação,
+                        à consideração pelos outros e à
+                        disposição para construir relações.
+                    </p>
+
+                    <div class="dimension-range">
+
+                        <h4>Maior amabilidade</h4>
+
+                        <p>
+                            Tendência à colaboração, confiança,
+                            consideração pelas necessidades
+                            dos outros e busca por harmonia.
+                        </p>
+
+                        <div class="dimension-divider"></div>
+
+                        <h4>Menor amabilidade</h4>
+
+                        <p>
+                            Tendência a questionar, defender
+                            posições próprias e avaliar
+                            interesses de maneira mais crítica.
+                        </p>
+
+                    </div>
+
+                    <h4 class="h6 mt-4">
+                        Aplicação no desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Refletir sobre relacionamentos,
+                        negociação, cooperação, assertividade
+                        e estabelecimento de limites.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Neuroticismo -->
+
+            <div class="col-md-6">
+
+                <article class="content-card bigfive-card bigfive-n">
+
+                    <div class="bigfive-letter"
+                         aria-hidden="true">N</div>
+
+                    <h3>Neuroticismo</h3>
+
+                    <p class="fw-semibold">
+                        Sensibilidade e reatividade emocional.
+                    </p>
+
+                    <p>
+                        Representa tendências relacionadas
+                        à intensidade e à frequência de
+                        experiências emocionais negativas,
+                        especialmente diante de pressões
+                        e situações de incerteza.
+                    </p>
+
+                    <div class="dimension-range">
+
+                        <h4>Maior neuroticismo</h4>
+
+                        <p>
+                            Tendência a experimentar preocupações,
+                            desconforto emocional e maior
+                            sensibilidade diante de situações
+                            desafiadoras.
+                        </p>
+
+                        <div class="dimension-divider"></div>
+
+                        <h4>Menor neuroticismo</h4>
+
+                        <p>
+                            Tendência a apresentar maior
+                            estabilidade emocional e menor
+                            reatividade diante de pressões
+                            e contratempos.
+                        </p>
+
+                    </div>
+
+                    <h4 class="h6 mt-4">
+                        Aplicação no desenvolvimento
+                    </h4>
+
+                    <p class="mb-0">
+                        Compreender suas respostas emocionais
+                        e refletir sobre estratégias de
+                        adaptação e enfrentamento de desafios.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <div class="bigfive-note mt-4">
+
+            <strong>
+                Sua personalidade não se resume a um único fator.
+            </strong>
+
+            <p class="mt-2 mb-0">
+                Cada pessoa apresenta uma combinação particular
+                das cinco dimensões. Pontuações mais altas ou
+                mais baixas não representam, isoladamente,
+                qualidades ou defeitos. Sua interpretação
+                depende do contexto, das experiências e dos
+                objetivos individuais.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Benefícios -->
+
+<section class="institutional-section"
+         aria-labelledby="beneficios-bigfive-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="beneficios-bigfive-title">
+                Para que serve o teste Big Five?
+            </h2>
+
+            <p>
+                Compreender sua personalidade pode ajudar
+                a reconhecer padrões individuais e orientar
+                escolhas mais conscientes.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-person-check feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Autoconhecimento</h3>
+
+                    <p class="mb-0">
+                        Reconheça características da sua
+                        personalidade e compreenda melhor
+                        suas preferências individuais.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-briefcase feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Desenvolvimento profissional</h3>
+
+                    <p class="mb-0">
+                        Reflita sobre suas preferências
+                        de atuação, ambientes profissionais
+                        e oportunidades de desenvolvimento.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-people feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Relacionamentos interpessoais</h3>
+
+                    <p class="mb-0">
+                        Compreenda diferenças individuais
+                        e desenvolva uma percepção mais
+                        ampla sobre suas relações.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-calendar-check feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Organização e produtividade</h3>
+
+                    <p class="mb-0">
+                        Identifique tendências relacionadas
+                        ao planejamento, à disciplina
+                        e à realização de atividades.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-heart-pulse feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Consciência emocional</h3>
+
+                    <p class="mb-0">
+                        Reflita sobre sua sensibilidade
+                        emocional e suas formas de responder
+                        a desafios e situações de pressão.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-lightbulb feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Aprendizagem e adaptação</h3>
+
+                    <p class="mb-0">
+                        Explore suas preferências diante
+                        de novas experiências, mudanças
+                        e oportunidades de aprendizagem.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Como funciona -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="como-bigfive-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="como-bigfive-title">
+                Como realizar o teste Big Five gratuito?
+            </h2>
+
+            <p>
+                Conheça sua personalidade com uma experiência
+                online de autoconhecimento no Integra.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">1</span>
+
+                    <h3>Crie sua conta gratuita</h3>
+
+                    <p class="mb-0">
+                        Cadastre-se no Integra e tenha acesso
+                        aos quatro mapeamentos disponíveis.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">2</span>
+
+                    <h3>Responda ao questionário</h3>
+
+                    <p class="mb-0">
+                        Considere suas características habituais
+                        e responda de acordo com sua percepção
+                        sobre si mesmo.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">3</span>
+
+                    <h3>Conheça sua personalidade</h3>
+
+                    <p class="mb-0">
+                        Complete sua jornada de mapeamentos
+                        e acesse o Relatório Padrão gratuito
+                        com os resultados do seu perfil.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="/cadastro" class="btn btn-integra">
+
+                Começar meu teste Big Five gratuito
+
+                <i class="bi bi-arrow-right ms-2"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Diferencial Integra -->
+
+<section class="institutional-section"
+         aria-labelledby="integracao-bigfive-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="integracao-bigfive-title">
+                Sua personalidade é parte de uma visão maior
+            </h2>
+
+            <p>
+                O Integra combina diferentes perspectivas
+                de autoconhecimento para compreender não
+                apenas sua personalidade, mas também seu
+                comportamento, seus valores e suas motivações.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <a href="/teste-disc"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-grid feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>DISC</h3>
+
+                    <p>
+                        Conheça suas tendências comportamentais,
+                        seu estilo de comunicação e suas
+                        formas de interação.
+                    </p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o DISC
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <a href="/teste-pvq"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-compass feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>PVQ</h3>
+
+                    <p>
+                        Descubra os valores pessoais que
+                        orientam suas escolhas, prioridades
+                        e decisões.
+                    </p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o PVQ
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <a href="/teste-eneagrama"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-diagram-2 feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Eneagrama</h3>
+
+                    <p>
+                        Explore padrões de motivação e
+                        perspectivas sobre suas necessidades
+                        e tendências internas.
+                    </p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o Eneagrama
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="bigfive-note mt-4">
+
+            <strong>
+                Transforme resultados em desenvolvimento.
+            </strong>
+
+            <p class="mt-2 mb-0">
+                Os quatro mapeamentos e o Relatório Padrão
+                são gratuitos. O Relatório Premium, de
+                contratação opcional, integra os resultados
+                com a Anamnese de Desenvolvimento e utiliza
+                inteligência artificial para oferecer
+                análises contextualizadas, recomendações
+                personalizadas e plano de ação.
+            </p>
+
+            <a href="/relatorio-premium"
+               class="btn btn-integra mt-3">
+
+                Conhecer o Relatório Premium
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Perguntas frequentes -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="faq-bigfive-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="faq-bigfive-title">
+                Perguntas frequentes sobre o Big Five
+            </h2>
+
+            <p>
+                Esclareça suas principais dúvidas sobre
+                o mapeamento de personalidade.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="accordion" id="faqBigFive">
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq1">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta1"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta1">
+
+                                O teste Big Five do Integra é gratuito?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta1"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq1"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Sim. O cadastro, o mapeamento Big Five, os demais mapeamentos e o Relatório Padrão são gratuitos. O Relatório Premium é um recurso adicional pago e opcional.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq2">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta2"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta2">
+
+                                Quais são os cinco fatores do Big Five?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta2"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq2"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Abertura à experiência, Conscienciosidade, Extroversão, Amabilidade e Neuroticismo. Essas dimensões representam diferentes conjuntos de características da personalidade.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq3">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta3"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta3">
+
+                                O que significa a sigla OCEAN?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta3"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq3"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                OCEAN é a sigla formada pelas iniciais dos cinco fatores em inglês: Openness, Conscientiousness, Extraversion, Agreeableness e Neuroticism.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq4">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta4"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta4">
+
+                                Existe uma personalidade ideal no Big Five?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta4"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq4"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Não. Cada combinação de características apresenta particularidades que podem favorecer ou dificultar determinadas situações. O objetivo é compreender o perfil individual, e não estabelecer uma personalidade ideal.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq5">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta5"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta5">
+
+                                Qual a diferença entre Big Five e DISC?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta5"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq5"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                O Big Five descreve cinco grandes dimensões da personalidade, enquanto o DISC está voltado ao mapeamento de tendências comportamentais. No Integra, os dois modelos são utilizados como perspectivas complementares.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq6">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta6"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta6">
+
+                                Minha personalidade pode mudar ao longo da vida?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta6"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq6"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Os traços de personalidade apresentam relativa estabilidade, mas podem sofrer mudanças ao longo da vida. Experiências, amadurecimento e diferentes contextos podem influenciar suas características e os resultados do mapeamento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq7">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta7"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta7">
+
+                                O Big Five possui fundamentação científica?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta7"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq7"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                O modelo dos Cinco Grandes Fatores possui ampla literatura científica na área da psicologia da personalidade. Entretanto, a qualidade e a validade de cada questionário dependem de sua construção e das evidências específicas de validação do instrumento utilizado.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq8">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta8"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta8">
+
+                                Neuroticismo significa que tenho um transtorno psicológico?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta8"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq8"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Não. Neuroticismo é uma dimensão da personalidade relacionada à sensibilidade e à reatividade emocional. Uma pontuação nessa dimensão não representa, por si só, um transtorno ou diagnóstico clínico.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq9">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta9"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta9">
+
+                                O teste Big Five substitui uma avaliação psicológica?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta9"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq9"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Não. O mapeamento disponibilizado pelo Integra tem finalidade de autoconhecimento e desenvolvimento humano. Não constitui diagnóstico clínico, laudo psicológico ou substituto de acompanhamento profissional especializado.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="bigfiveFaq10">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bigfiveResposta10"
+                                    aria-expanded="false"
+                                    aria-controls="bigfiveResposta10">
+
+                                Como acesso os resultados do meu teste Big Five?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="bigfiveResposta10"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="bigfiveFaq10"
+                             data-bs-parent="#faqBigFive">
+
+                            <div class="accordion-body">
+
+                                Crie sua conta gratuita, realize os mapeamentos disponíveis e complete sua jornada no Integra para acessar o Relatório Padrão, que reúne os resultados do seu perfil.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA final -->
+
+<section class="institutional-section"
+         aria-labelledby="comecar-bigfive-title">
+
+    <div class="container">
+
+        <div class="final-cta">
+
+            <span class="eyebrow">
+                Sua jornada começa aqui
+            </span>
+
+            <h2 id="comecar-bigfive-title">
+                Conheça sua personalidade.
+                Descubra novas possibilidades.
+            </h2>
+
+            <p class="mx-auto mb-4" style="max-width: 700px;">
+
+                Explore as características que tornam
+                seu perfil único e transforme autoconhecimento
+                em desenvolvimento pessoal e profissional.
+
+            </p>
+
+            <a href="/cadastro" class="btn btn-gold">
+
+                Descobrir meu perfil gratuitamente
+
+                <i class="bi bi-arrow-right ms-2"
+                   aria-hidden="true"></i>
+
+            </a>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 small">
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Cadastro gratuito
+
+                </span>
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Quatro mapeamentos
+
+                </span>
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Relatório Padrão gratuito
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <p class="small text-center text-secondary mt-4 mb-0">
+
+            Os mapeamentos do Integra destinam-se ao
+            autoconhecimento e desenvolvimento humano.
+            Não constituem diagnóstico clínico ou laudo
+            psicológico.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+    </main>
+
+    <footer class="footer-institucional">
+        <div class="container">
+
+            <div class="row align-items-center gy-3">
+
+                <div class="col-md-7">
+
+                    <strong class="text-white">Integra</strong>
+
+                    <p class="mb-1">
+                        Autoconhecimento e desenvolvimento humano.
+                    </p>
+
+                    <small>
+                        © <span id="currentYear"></span> Integra.
+                        Todos os direitos reservados.
+                    </small>
+
+                </div>
+
+                <div class="col-md-5 text-md-end">
+
+                    <a href="/" class="me-3">
+                        Início
+                    </a>
+
+                   <a href="/politica-de-privacidade" class="me-3">
+                        Política de Privacidade
+                    </a>
+
+                    <a href="/#faq" class="me-3">
+                        Dúvidas frequentes
+                    </a>
+
+                    <button type="button"
+                            class="integra-cookie-preferences"
+                            onclick="integraOpenCookiePreferences()">
+                        Preferências de cookies
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Banner de consentimento de cookies -->
+    ﻿<!-- =====================================================
+     INTEGRA - CONSENTIMENTO DE COOKIES
+====================================================== -->
+
+<section id="integraCookieBanner"
+         class="integra-cookie-banner"
+         aria-labelledby="integraCookieTitle"
+         aria-describedby="integraCookieDescription"
+         hidden>
+
+    <div class="integra-cookie-content">
+
+        <!-- Informações sobre privacidade -->
+
+        <div class="integra-cookie-description">
+
+            <h2 id="integraCookieTitle"
+                class="integra-cookie-title">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                Sua privacidade importa
+
+            </h2>
+
+            <p id="integraCookieDescription">
+
+                Utilizamos cookies essenciais para o funcionamento
+                da plataforma. Com sua autorização, também
+                utilizamos cookies analíticos do Google Analytics
+                para compreender como o Integra é utilizado
+                e melhorar a experiência de navegação.
+
+                Você pode aceitar, recusar ou alterar sua
+                preferência a qualquer momento.
+
+            </p>
+
+            <a href="/politica-de-privacidade">
+                Consulte nossa Política de Privacidade
+            </a>
+
+        </div>
+
+        <!-- Opções de consentimento -->
+
+        <div class="integra-cookie-actions">
+
+            <button type="button"
+                    id="integraCookieReject"
+                    class="integra-cookie-button">
+
+                Recusar opcionais
+
+            </button>
+
+            <button type="button"
+                    id="integraCookieAccept"
+                    class="integra-cookie-button">
+
+                Aceitar analíticos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+
+    <!-- Consentimento de cookies e Google Analytics -->
+    <script src="/static/js/preferencias-privacidade.js" defer></script>
+
+    <script>
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+    </script>
+
+    
+
+</body>
+
+</html>

@@ -1,0 +1,2641 @@
+﻿
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teste de Eneagrama Gratuito: Conheça suas Motivações | Integra</title>
+
+    <meta name="description" content="Realize o teste de Eneagrama gratuito do Integra, conheça os nove tipos de personalidade e explore suas motivações, padrões emocionais e oportunidades de desenvolvimento.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Integra">
+    <meta name="theme-color" content="#001832">
+
+    <link rel="canonical" href="https://integraperfil.com.br/teste-eneagrama">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Integra">
+    <meta property="og:title" content="Teste de Eneagrama Gratuito: Conheça suas Motivações | Integra">
+    <meta property="og:description" content="Realize o teste de Eneagrama gratuito do Integra, conheça os nove tipos de personalidade e explore suas motivações, padrões emocionais e oportunidades de desenvolvimento.">
+    <meta property="og:url" content="https://integraperfil.com.br/teste-eneagrama">
+    <meta property="og:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teste de Eneagrama Gratuito: Conheça suas Motivações | Integra">
+    <meta name="twitter:description" content="Realize o teste de Eneagrama gratuito do Integra, conheça os nove tipos de personalidade e explore suas motivações, padrões emocionais e oportunidades de desenvolvimento.">
+    <meta name="twitter:image" content="https://integraperfil.com.br/static/imagens/integra-social.jpg">
+
+    <link rel="icon" href="/static/imagens/favicon.ico">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #001832;
+            --green: #075e54;
+            --green-dark: #06483f;
+            --gold: #d9b45c;
+            --surface: #eceef1;
+            --text: #334155;
+            --heading: #001832;
+            --section-spacing: clamp(32px, 5vw, 64px);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--heading);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .navbar-institucional {
+            background: var(--navy);
+            padding: 12px 0;
+        }
+
+        .navbar-brand img {
+            width: 150px;
+            height: auto;
+        }
+
+        .navbar-institucional .nav-link {
+            color: rgba(255, 255, 255, .85);
+            font-size: .95rem;
+        }
+
+        .navbar-institucional .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .btn-integra {
+            background: var(--green);
+            border: 1px solid var(--green);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-integra:hover {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: #ffffff;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-gold:hover {
+            background: #e5c679;
+            color: var(--navy);
+        }
+
+        .institutional-hero {
+            background: linear-gradient(
+                120deg,
+                #001832,
+                #075e54
+            );
+            color: #ffffff;
+            padding: 64px 0;
+        }
+
+        .institutional-hero h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            margin-bottom: 20px;
+        }
+
+        .institutional-hero .lead {
+            color: rgba(255, 255, 255, .9);
+            max-width: 700px;
+        }
+
+        .eyebrow {
+            display: block;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .institutional-section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-light {
+            background: var(--surface);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            margin-bottom: 14px;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 26px;
+            height: 100%;
+            box-shadow: 0 4px 16px rgba(0, 24, 50, .04);
+        }
+
+        .content-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .feature-icon {
+            color: var(--green);
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb-institucional {
+            padding: 14px 0;
+            font-size: .9rem;
+            background: var(--surface);
+        }
+
+        .breadcrumb-institucional a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--heading);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #e6f2ef;
+            color: var(--green-dark);
+            box-shadow: none;
+        }
+
+        .final-cta {
+            background: linear-gradient(
+                120deg,
+                #06483f,
+                #087568
+            );
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 44px 24px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            color: #ffffff;
+        }
+
+        .footer-institucional {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .8);
+            padding: 32px 0;
+            font-size: .9rem;
+        }
+
+        .footer-institucional a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .footer-institucional a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 767px) {
+            .institutional-hero {
+                padding: 40px 0;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .final-cta {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+
+    
+
+<style>
+    .eneagrama-visual {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .eneagrama-visual svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .eneagrama-card {
+        border-top: 4px solid var(--type-color);
+    }
+
+    .eneagrama-instintivo {
+        --type-color: #a34e39;
+    }
+
+    .eneagrama-emocional {
+        --type-color: #26805c;
+    }
+
+    .eneagrama-mental {
+        --type-color: #3264a2;
+    }
+
+    .eneagrama-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: var(--type-color);
+        color: #ffffff;
+        border-radius: 14px;
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .eneagrama-group {
+        display: block;
+        color: var(--type-color);
+        font-size: .75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 10px;
+    }
+
+    .eneagrama-detail {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    .eneagrama-detail h4 {
+        font-size: .95rem;
+        margin-bottom: 8px;
+    }
+
+    .eneagrama-detail p {
+        font-size: .95rem;
+        margin-bottom: 0;
+    }
+
+    .eneagrama-divider {
+        border-top: 1px solid #dbe2e8;
+        margin: 16px 0;
+    }
+
+    .eneagrama-note {
+        background: #e8f3ef;
+        border-left: 4px solid var(--green);
+        border-radius: 8px;
+        padding: 20px 24px;
+    }
+
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: var(--green);
+        color: #ffffff;
+        border-radius: 50%;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .mapping-link {
+        display: block;
+        color: var(--text);
+        text-decoration: none;
+        transition: border-color .2s, transform .2s;
+    }
+
+    .mapping-link:hover {
+        color: var(--text);
+        border-color: var(--green);
+        transform: translateY(-3px);
+    }
+
+    .mapping-link-label {
+        color: var(--green);
+        font-weight: 600;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 767px) {
+        .eneagrama-visual {
+            max-width: 300px;
+            margin-top: 20px;
+        }
+
+        .eneagrama-number {
+            width: 48px;
+            height: 48px;
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://integraperfil.com.br/teste-eneagrama#webpage",
+    "url": "https://integraperfil.com.br/teste-eneagrama",
+    "name": "Teste de Eneagrama Gratuito: Conheça suas Motivações",
+    "description": "Explore os nove tipos do Eneagrama e conheça suas motivações com o mapeamento gratuito do Integra.",
+    "inLanguage": "pt-BR",
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://integraperfil.com.br/#website",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "@id": "https://integraperfil.com.br/#organization",
+        "name": "Integra",
+        "url": "https://integraperfil.com.br/"
+    },
+    "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://integraperfil.com.br/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Teste de Eneagrama",
+                "item": "https://integraperfil.com.br/teste-eneagrama"
+            }
+        ]
+    }
+}
+</script>
+
+
+
+    <!-- Consentimento de cookies -->
+<link rel="stylesheet"
+      href="/static/css/cookie-consent.css">
+
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-institucional">
+            <div class="container">
+
+                <a class="navbar-brand" href="/">
+                    <img src="/static/imagens/integra_Branco.svg"
+                         alt="Integra">
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#institutionalNav"
+                        aria-controls="institutionalNav"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="institutionalNav">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                          <li class="nav-item">
+                              <a class="nav-link" href="/">
+                                  Início
+                              </a>
+                          </li>
+
+                          <li class="nav-item dropdown">
+
+                              <a class="nav-link dropdown-toggle"
+       
+                                 id="menuMapeamentos"
+                                 role="button"
+                                 data-bs-toggle="dropdown"
+                                 aria-expanded="false">
+
+                                  Mapeamentos
+
+                              </a>
+
+                              <ul class="dropdown-menu" aria-labelledby="menuMapeamentos">
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-disc">
+                                          Teste DISC
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-big-five">
+                                          Teste Big Five
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-pvq">
+                                          Teste PVQ
+                                      </a>
+                                  </li>
+
+                                  <li>
+                                      <a class="dropdown-item"
+                                         href="/teste-eneagrama">
+                                          Teste de Eneagrama
+                                      </a>
+                                  </li>
+
+                              </ul>
+
+                          </li>
+
+                        
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/entrar">
+                                Entrar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-gold" href="/cadastro">
+                                Começar gratuitamente
+                            </a>
+                        </li>
+
+                        
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        
+
+
+
+
+<!-- Navegação estrutural -->
+
+<nav class="breadcrumb-institucional" aria-label="Localização">
+
+    <div class="container">
+
+        <ol class="breadcrumb mb-0">
+
+            <li class="breadcrumb-item">
+                <a href="/">Início</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Teste de Eneagrama
+            </li>
+
+        </ol>
+
+    </div>
+
+</nav>
+
+
+<!-- Hero -->
+
+<section class="institutional-hero"
+         aria-labelledby="eneagrama-title">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <span class="eyebrow">
+                    Mapeamento de motivações
+                </span>
+
+                <h1 id="eneagrama-title">
+                    Teste de Eneagrama gratuito:
+                    conheça suas motivações
+                </h1>
+
+                <p class="lead mb-4">
+                    Explore os padrões internos que podem
+                    influenciar suas escolhas, emoções,
+                    comportamentos e relacionamentos.
+                </p>
+
+                <p class="mb-4">
+                    Conheça os nove tipos do Eneagrama,
+                    reflita sobre suas motivações predominantes
+                    e descubra novas perspectivas para seu
+                    desenvolvimento pessoal e profissional
+                    com o Integra.
+                </p>
+
+                <a href="/cadastro" class="btn btn-gold">
+
+                    Descobrir meu eneatipo
+
+                    <i class="bi bi-arrow-right ms-2"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <div class="mt-3 small">
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Cadastro e mapeamento gratuitos
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="eneagrama-visual">
+
+                    <svg viewBox="0 0 400 400"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-labelledby="eneagrama-svg-title">
+
+                        <title id="eneagrama-svg-title">
+                            Símbolo do Eneagrama com seus nove tipos
+                        </title>
+
+                        <circle cx="200" cy="200" r="150"
+                                fill="rgba(255,255,255,.04)"
+                                stroke="rgba(255,255,255,.45)"
+                                stroke-width="2"/>
+
+                        <!-- Triângulo 9-3-6 -->
+
+                        <polygon points="200,50 329.9,275 70.1,275"
+                                 fill="none"
+                                 stroke="#d9b45c"
+                                 stroke-width="2.5"
+                                 stroke-linejoin="round"/>
+
+                        <!-- Sequência 1-4-2-8-5-7 -->
+
+                        <polygon points="
+                            296.4,85.1
+                            251.3,341
+                            347.7,174
+                            103.6,85.1
+                            148.7,341
+                            52.3,174"
+                            fill="none"
+                            stroke="rgba(255,255,255,.65)"
+                            stroke-width="2"
+                            stroke-linejoin="round"/>
+
+                        
+
+                        
+
+                        <circle cx="296.4"
+                                cy="85.1"
+                                r="25"
+                                fill="#a34e39"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="296.4"
+                              y="85.1"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            1
+                        </text>
+
+                        
+
+                        <circle cx="347.7"
+                                cy="174"
+                                r="25"
+                                fill="#26805c"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="347.7"
+                              y="174"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            2
+                        </text>
+
+                        
+
+                        <circle cx="329.9"
+                                cy="275"
+                                r="25"
+                                fill="#26805c"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="329.9"
+                              y="275"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            3
+                        </text>
+
+                        
+
+                        <circle cx="251.3"
+                                cy="341"
+                                r="25"
+                                fill="#26805c"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="251.3"
+                              y="341"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            4
+                        </text>
+
+                        
+
+                        <circle cx="148.7"
+                                cy="341"
+                                r="25"
+                                fill="#3264a2"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="148.7"
+                              y="341"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            5
+                        </text>
+
+                        
+
+                        <circle cx="70.1"
+                                cy="275"
+                                r="25"
+                                fill="#3264a2"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="70.1"
+                              y="275"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            6
+                        </text>
+
+                        
+
+                        <circle cx="52.3"
+                                cy="174"
+                                r="25"
+                                fill="#3264a2"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="52.3"
+                              y="174"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            7
+                        </text>
+
+                        
+
+                        <circle cx="103.6"
+                                cy="85.1"
+                                r="25"
+                                fill="#a34e39"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="103.6"
+                              y="85.1"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            8
+                        </text>
+
+                        
+
+                        <circle cx="200"
+                                cy="50"
+                                r="25"
+                                fill="#a34e39"
+                                stroke="#ffffff"
+                                stroke-width="2"/>
+
+                        <text x="200"
+                              y="50"
+                              text-anchor="middle"
+                              dominant-baseline="central"
+                              fill="#ffffff"
+                              font-size="22"
+                              font-weight="700">
+                            9
+                        </text>
+
+                        
+
+                    </svg>
+
+                    <div class="text-center small mt-3">
+                        Nove tipos. Diferentes motivações.
+                        Novas perspectivas de autoconhecimento.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- O que é o Eneagrama -->
+
+<section class="institutional-section"
+         aria-labelledby="sobre-eneagrama-title">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-7">
+
+                <h2 id="sobre-eneagrama-title">
+                    O que é o teste de Eneagrama?
+                </h2>
+
+                <p>
+                    O Eneagrama é um modelo de autoconhecimento
+                    que descreve nove tipos de personalidade,
+                    conhecidos como eneatipos, associados a
+                    diferentes padrões de motivação, percepção
+                    e comportamento.
+                </p>
+
+                <p>
+                    O modelo procura compreender não apenas
+                    como uma pessoa age, mas também quais
+                    necessidades, desejos e receios podem
+                    influenciar suas atitudes e escolhas.
+                </p>
+
+                <p>
+                    Cada eneatipo apresenta características,
+                    possíveis pontos fortes e oportunidades
+                    de desenvolvimento que podem se manifestar
+                    de diferentes maneiras ao longo da vida.
+                </p>
+
+                <p class="mb-0">
+                    No Integra, o Eneagrama é utilizado como
+                    uma ferramenta de reflexão sobre motivações,
+                    complementando os mapeamentos DISC,
+                    Big Five e PVQ.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="content-card">
+
+                    <i class="bi bi-diagram-3 feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>
+                        O que o Eneagrama ajuda a explorar?
+                    </h3>
+
+                    <ul class="mb-0">
+
+                        <li>Motivações e necessidades internas.</li>
+
+                        <li>Desejos e receios recorrentes.</li>
+
+                        <li>Padrões de reação emocional.</li>
+
+                        <li>Tendências nos relacionamentos.</li>
+
+                        <li>Formas de lidar com desafios.</li>
+
+                        <li>Oportunidades de desenvolvimento pessoal.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Centros de inteligência -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="centros-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="centros-eneagrama-title">
+                Os três centros do Eneagrama
+            </h2>
+
+            <p>
+                Na abordagem tradicional do Eneagrama,
+                os nove tipos são organizados em três
+                grupos, associados a diferentes formas
+                de perceber e responder às experiências.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card eneagrama-card eneagrama-instintivo">
+
+                    <i class="bi bi-lightning-charge feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Centro instintivo</h3>
+
+                    <p class="fw-semibold">Tipos 8, 9 e 1</p>
+
+                    <p class="mb-0">Relacionado à ação, autonomia, limites, controle e à maneira de lidar com o ambiente.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card eneagrama-card eneagrama-emocional">
+
+                    <i class="bi bi-heart feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Centro emocional</h3>
+
+                    <p class="fw-semibold">Tipos 2, 3 e 4</p>
+
+                    <p class="mb-0">Relacionado à identidade, aos relacionamentos, à imagem pessoal e à necessidade de reconhecimento.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card eneagrama-card eneagrama-mental">
+
+                    <i class="bi bi-lightbulb feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Centro mental</h3>
+
+                    <p class="fw-semibold">Tipos 5, 6 e 7</p>
+
+                    <p class="mb-0">Relacionado ao pensamento, à antecipação de situações, à segurança e à busca por possibilidades.</p>
+
+                </article>
+
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Nove eneatipos -->
+
+<section class="institutional-section"
+         aria-labelledby="tipos-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="tipos-eneagrama-title">
+                Conheça os nove tipos do Eneagrama
+            </h2>
+
+            <p>
+                Cada eneatipo representa uma perspectiva
+                sobre padrões de motivação. Conheça suas
+                principais características, possíveis pontos
+                fortes e oportunidades de desenvolvimento.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-instintivo">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        1
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro instintivo
+                    </span>
+
+                    <h3>
+                        Tipo 1 — O Reformador
+                    </h3>
+
+                    <p class="fw-semibold">Integridade, responsabilidade e aperfeiçoamento.</p>
+
+                    <p>Busca agir de acordo com princípios, critérios e padrões considerados corretos. Pode apresentar forte senso de responsabilidade e preocupação com a qualidade.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Agir corretamente e contribuir para melhorias.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Organização, comprometimento, disciplina e atenção à qualidade.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Desenvolver flexibilidade, autocompaixão e aceitação das imperfeições.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-emocional">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        2
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro emocional
+                    </span>
+
+                    <h3>
+                        Tipo 2 — O Prestativo
+                    </h3>
+
+                    <p class="fw-semibold">Cuidado, conexão e contribuição.</p>
+
+                    <p>Valoriza os relacionamentos e tende a dedicar atenção às necessidades de outras pessoas, buscando construir vínculos significativos.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Sentir-se amado, valorizado e conectado às pessoas.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Empatia, generosidade, disponibilidade e capacidade de acolhimento.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Reconhecer as próprias necessidades e estabelecer limites saudáveis.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-emocional">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        3
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro emocional
+                    </span>
+
+                    <h3>
+                        Tipo 3 — O Realizador
+                    </h3>
+
+                    <p class="fw-semibold">Conquistas, desempenho e reconhecimento.</p>
+
+                    <p>Tende a direcionar esforços para objetivos, resultados e demonstração de competências, adaptando-se às demandas do ambiente.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Sentir-se valioso por suas realizações e competências.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Determinação, produtividade, adaptabilidade e foco em resultados.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Valorizar a própria identidade além do desempenho e do reconhecimento externo.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-emocional">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        4
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro emocional
+                    </span>
+
+                    <h3>
+                        Tipo 4 — O Individualista
+                    </h3>
+
+                    <p class="fw-semibold">Autenticidade, identidade e expressão.</p>
+
+                    <p>Valoriza experiências significativas, expressão pessoal e compreensão da própria identidade, podendo apresentar sensibilidade emocional.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Compreender e expressar uma identidade autêntica.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Criatividade, sensibilidade, originalidade e profundidade emocional.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Desenvolver equilíbrio emocional e reconhecer possibilidades no cotidiano.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-mental">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        5
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro mental
+                    </span>
+
+                    <h3>
+                        Tipo 5 — O Investigador
+                    </h3>
+
+                    <p class="fw-semibold">Conhecimento, compreensão e autonomia.</p>
+
+                    <p>Tende a observar, analisar e buscar informações antes de agir, valorizando independência, privacidade e domínio sobre assuntos de interesse.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Sentir-se competente e preparado para compreender o mundo.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Capacidade analítica, concentração, curiosidade e independência intelectual.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Ampliar a participação nas experiências e compartilhar conhecimentos e sentimentos.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-mental">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        6
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro mental
+                    </span>
+
+                    <h3>
+                        Tipo 6 — O Leal
+                    </h3>
+
+                    <p class="fw-semibold">Segurança, confiança e responsabilidade.</p>
+
+                    <p>Valoriza relações confiáveis, preparação e avaliação de riscos, buscando referências que ofereçam segurança diante das incertezas.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Encontrar segurança, apoio e confiança.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Lealdade, comprometimento, prudência e antecipação de problemas.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Fortalecer a autoconfiança e desenvolver maior tolerância às incertezas.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-mental">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        7
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro mental
+                    </span>
+
+                    <h3>
+                        Tipo 7 — O Entusiasta
+                    </h3>
+
+                    <p class="fw-semibold">Liberdade, possibilidades e experiências.</p>
+
+                    <p>Tende a explorar alternativas, buscar novas experiências e identificar oportunidades, valorizando variedade e liberdade de escolha.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Experimentar satisfação, liberdade e novas possibilidades.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Criatividade, entusiasmo, versatilidade e visão de oportunidades.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Desenvolver foco, continuidade e capacidade de lidar com experiências desconfortáveis.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-instintivo">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        8
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro instintivo
+                    </span>
+
+                    <h3>
+                        Tipo 8 — O Desafiador
+                    </h3>
+
+                    <p class="fw-semibold">Autonomia, força e proteção.</p>
+
+                    <p>Valoriza independência, posicionamento e capacidade de influenciar situações, podendo assumir iniciativas diante de desafios.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Preservar a autonomia e evitar sentir-se controlado.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Coragem, assertividade, determinação e capacidade de proteção.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Exercitar a escuta, a abertura à vulnerabilidade e a consideração de outras perspectivas.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card eneagrama-card eneagrama-instintivo">
+
+                    <div class="eneagrama-number"
+                         aria-hidden="true">
+                        9
+                    </div>
+
+                    <span class="eneagrama-group">
+                        Centro instintivo
+                    </span>
+
+                    <h3>
+                        Tipo 9 — O Pacificador
+                    </h3>
+
+                    <p class="fw-semibold">Harmonia, estabilidade e compreensão.</p>
+
+                    <p>Tende a valorizar ambientes equilibrados, relações cooperativas e a integração de diferentes perspectivas, evitando tensões desnecessárias.</p>
+
+                    <div class="eneagrama-detail">
+
+                        <h4>Motivação central</h4>
+
+                        <p>Preservar a paz interior e a harmonia nos relacionamentos.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Possíveis pontos fortes</h4>
+
+                        <p>Paciência, capacidade de mediação, compreensão e cooperação.</p>
+
+                        <div class="eneagrama-divider"></div>
+
+                        <h4>Oportunidades de desenvolvimento</h4>
+
+                        <p>Reconhecer as próprias prioridades e desenvolver assertividade diante de conflitos.</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="eneagrama-note mt-4">
+
+            <strong>
+                Nenhum eneatipo é melhor ou pior que outro.
+            </strong>
+
+            <p class="mt-2 mb-0">
+                Os tipos representam padrões propostos pelo
+                modelo, e não classificações definitivas.
+                Cada pessoa possui experiências, características
+                e contextos próprios que vão além de qualquer
+                tipologia de personalidade.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Motivações e comportamento -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="motivacoes-eneagrama-title">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-6">
+
+                <h2 id="motivacoes-eneagrama-title">
+                    Comportamentos semelhantes,
+                    motivações diferentes
+                </h2>
+
+                <p>
+                    Duas pessoas podem apresentar comportamentos
+                    semelhantes por razões completamente diferentes.
+                    Uma mesma atitude pode estar relacionada
+                    à busca por segurança, reconhecimento,
+                    autonomia ou conexão.
+                </p>
+
+                <p>
+                    O Eneagrama propõe uma reflexão sobre
+                    essas motivações internas, ampliando
+                    a compreensão sobre os possíveis
+                    motivos que orientam nossas ações.
+                </p>
+
+                <p class="mb-0">
+                    Essa perspectiva complementa o mapeamento
+                    comportamental DISC, que está mais voltado
+                    às tendências observáveis de comportamento.
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="content-card">
+
+                    <h3 class="mb-4">
+                        Uma mesma atitude, diferentes razões
+                    </h3>
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <i class="bi bi-trophy fs-3 text-warning"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <strong>Busca por realização</strong>
+
+                            <p class="mb-0">
+                                Uma pessoa pode dedicar-se intensamente
+                                ao trabalho por valorizar conquistas
+                                e reconhecimento.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <i class="bi bi-shield-check fs-3 text-primary"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <strong>Busca por segurança</strong>
+
+                            <p class="mb-0">
+                                Outra pessoa pode apresentar dedicação
+                                semelhante por desejar estabilidade
+                                e previsibilidade.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-3">
+
+                        <i class="bi bi-heart fs-3 text-success"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <strong>Busca por contribuição</strong>
+
+                            <p class="mb-0">
+                                Uma terceira pessoa pode agir da
+                                mesma forma por desejar contribuir
+                                para o bem-estar de outras pessoas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Benefícios -->
+
+<section class="institutional-section"
+         aria-labelledby="beneficios-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="beneficios-eneagrama-title">
+                Para que serve o Eneagrama?
+            </h2>
+
+            <p>
+                O Eneagrama pode ser utilizado como ponto
+                de partida para reflexões sobre padrões
+                pessoais, motivações e desenvolvimento humano.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-person-check feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Autoconhecimento</h3>
+
+                    <p class="mb-0">Explore possíveis motivações internas e reconheça padrões recorrentes em suas atitudes e escolhas.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-heart-pulse feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Consciência emocional</h3>
+
+                    <p class="mb-0">Reflita sobre suas reações emocionais, necessidades internas e formas de responder a situações desafiadoras.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-people feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Relacionamentos interpessoais</h3>
+
+                    <p class="mb-0">Considere diferentes perspectivas de motivação e amplie sua compreensão sobre as relações com outras pessoas.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-briefcase feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Desenvolvimento profissional</h3>
+
+                    <p class="mb-0">Reflita sobre motivações relacionadas ao trabalho, desafios profissionais e oportunidades de evolução.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-chat-dots feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Comunicação e liderança</h3>
+
+                    <p class="mb-0">Explore possíveis diferenças nas necessidades e motivações presentes nas interações e atividades em equipe.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card">
+
+                    <i class="bi bi-bullseye feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Crescimento pessoal</h3>
+
+                    <p class="mb-0">Identifique aspectos que deseja desenvolver e estabeleça objetivos mais conscientes para sua jornada.</p>
+
+                </article>
+
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Como funciona -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="como-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="como-eneagrama-title">
+                Como realizar o teste de Eneagrama gratuito?
+            </h2>
+
+            <p>
+                Conheça suas motivações por meio de uma
+                experiência online de autoconhecimento
+                no Integra.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">
+                        1
+                    </span>
+
+                    <h3>Crie sua conta gratuita</h3>
+
+                    <p class="mb-0">Cadastre-se no Integra e tenha acesso aos quatro mapeamentos disponíveis na plataforma.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">
+                        2
+                    </span>
+
+                    <h3>Realize o mapeamento de Eneagrama</h3>
+
+                    <p class="mb-0">Responda às questões considerando suas motivações, necessidades e características habituais.</p>
+
+                </article>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <article class="content-card text-center">
+
+                    <span class="step-number">
+                        3
+                    </span>
+
+                    <h3>Conheça seus resultados</h3>
+
+                    <p class="mb-0">Complete sua jornada de mapeamentos e acesse gratuitamente o Relatório Padrão com os resultados do seu perfil.</p>
+
+                </article>
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="/cadastro" class="btn btn-integra">
+
+                Começar meu teste de Eneagrama gratuito
+
+                <i class="bi bi-arrow-right ms-2"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Diferencial Integra -->
+
+<section class="institutional-section"
+         aria-labelledby="integracao-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="integracao-eneagrama-title">
+                Suas motivações são parte de uma visão integrada
+            </h2>
+
+            <p>
+                O Integra reúne quatro perspectivas
+                complementares de autoconhecimento para
+                ampliar a compreensão sobre seu comportamento,
+                personalidade, valores pessoais e motivações.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-md-4">
+
+                <a href="/teste-disc"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-grid feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>DISC</h3>
+
+                    <p>Conheça suas tendências comportamentais, seu estilo de comunicação e suas formas de interação.</p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o DISC
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <a href="/teste-big-five"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-person-circle feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>Big Five</h3>
+
+                    <p>Explore as cinco grandes dimensões da personalidade e compreenda suas características individuais.</p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o Big Five
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            
+
+            <div class="col-md-4">
+
+                <a href="/teste-pvq"
+                   class="content-card mapping-link">
+
+                    <i class="bi bi-compass feature-icon"
+                       aria-hidden="true"></i>
+
+                    <h3>PVQ</h3>
+
+                    <p>Descubra os valores pessoais que orientam suas escolhas, prioridades e decisões.</p>
+
+                    <span class="mapping-link-label">
+
+                        Conhecer o PVQ
+
+                        <i class="bi bi-arrow-right ms-1"
+                           aria-hidden="true"></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="eneagrama-note mt-4">
+
+            <strong>
+                Transforme autoconhecimento em desenvolvimento.
+            </strong>
+
+            <p class="mt-2 mb-0">
+                Os quatro mapeamentos e o Relatório Padrão
+                são gratuitos. O Relatório Premium, de
+                contratação opcional, integra os resultados
+                com a Anamnese de Desenvolvimento e utiliza
+                inteligência artificial para oferecer
+                análises contextualizadas, recomendações
+                personalizadas e plano de ação.
+            </p>
+
+            <a href="/#premium"
+               class="btn btn-integra mt-3">
+
+                Conhecer o Relatório Premium
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Perguntas frequentes -->
+
+<section class="institutional-section section-light"
+         aria-labelledby="faq-eneagrama-title">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2 id="faq-eneagrama-title">
+                Perguntas frequentes sobre o Eneagrama
+            </h2>
+
+            <p>
+                Esclareça suas principais dúvidas sobre
+                os nove tipos e o mapeamento de motivações.
+            </p>
+
+        </div>
+
+        
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+                <div class="accordion" id="faqEneagrama">
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq1">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta1"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta1">
+
+                                O teste de Eneagrama do Integra é gratuito?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta1"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq1"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Sim. O cadastro, o mapeamento de Eneagrama, os demais mapeamentos e o Relatório Padrão são gratuitos. O Relatório Premium é um recurso adicional pago e opcional.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq2">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta2"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta2">
+
+                                Quais são os nove tipos do Eneagrama?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta2"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq2"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Os nove tipos são frequentemente chamados de Reformador, Prestativo, Realizador, Individualista, Investigador, Leal, Entusiasta, Desafiador e Pacificador. A nomenclatura pode variar conforme a abordagem utilizada.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq3">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta3"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta3">
+
+                                O que significa eneatipo?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta3"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq3"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Eneatipo é o nome atribuído a cada um dos nove tipos descritos pelo modelo do Eneagrama. Cada tipo está associado a determinados padrões de motivação, percepção e comportamento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq4">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta4"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta4">
+
+                                Como descobrir meu eneatipo?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta4"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq4"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                O questionário pode indicar tendências de identificação com determinados tipos. A interpretação deve considerar também suas experiências, motivações e reflexões pessoais, evitando conclusões definitivas baseadas apenas no resultado.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq5">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta5"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta5">
+
+                                Existe um eneatipo melhor que outro?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta5"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq5"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Não. Cada tipo apresenta possíveis pontos fortes e oportunidades de desenvolvimento. O objetivo do Eneagrama é estimular a reflexão e o autoconhecimento, e não estabelecer uma classificação de superioridade.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq6">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta6"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta6">
+
+                                Qual a diferença entre Eneagrama e DISC?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta6"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq6"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                O DISC está voltado à compreensão de tendências comportamentais, enquanto o Eneagrama propõe uma reflexão sobre motivações e padrões internos. No Integra, ambos são utilizados como perspectivas complementares.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq7">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta7"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta7">
+
+                                Qual a diferença entre Eneagrama e Big Five?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta7"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq7"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                O Eneagrama descreve nove tipos associados a padrões de motivação. O Big Five descreve a personalidade por meio de cinco dimensões contínuas e possui uma base de pesquisa empírica mais consolidada.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq8">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta8"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta8">
+
+                                Meu resultado no Eneagrama pode mudar?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta8"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq8"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Os resultados podem variar conforme suas experiências, seu momento de vida e a percepção sobre si mesmo. O resultado de um questionário não deve ser interpretado como uma identidade fixa ou definitiva.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq9">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta9"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta9">
+
+                                O Eneagrama possui comprovação científica?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta9"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq9"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Existem pesquisas sobre o Eneagrama, mas as evidências de validade e confiabilidade do modelo ainda são limitadas e apresentam resultados variados. No Integra, ele é utilizado como ferramenta complementar de reflexão e autoconhecimento.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq10">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta10"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta10">
+
+                                O Eneagrama substitui uma avaliação psicológica?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta10"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq10"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Não. O mapeamento disponibilizado pelo Integra tem finalidade de autoconhecimento e desenvolvimento humano. Não constitui diagnóstico clínico, laudo psicológico ou substituto de acompanhamento profissional especializado.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="accordion-item">
+
+                        <h3 class="accordion-header"
+                            id="eneagramaFaq11">
+
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#eneagramaResposta11"
+                                    aria-expanded="false"
+                                    aria-controls="eneagramaResposta11">
+
+                                Como acesso meu resultado de Eneagrama?
+
+                            </button>
+
+                        </h3>
+
+                        <div id="eneagramaResposta11"
+                             class="accordion-collapse collapse"
+                             aria-labelledby="eneagramaFaq11"
+                             data-bs-parent="#faqEneagrama">
+
+                            <div class="accordion-body">
+
+                                Crie sua conta gratuita, realize os mapeamentos disponíveis e complete sua jornada no Integra para acessar o Relatório Padrão, que reúne os resultados do seu perfil.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA final -->
+
+<section class="institutional-section"
+         aria-labelledby="comecar-eneagrama-title">
+
+    <div class="container">
+
+        <div class="final-cta">
+
+            <span class="eyebrow">
+                Sua jornada começa aqui
+            </span>
+
+            <h2 id="comecar-eneagrama-title">
+                Compreenda suas motivações.
+                Desenvolva seu potencial.
+            </h2>
+
+            <p class="mx-auto mb-4" style="max-width: 700px;">
+
+                Explore seus padrões internos, conheça
+                diferentes perspectivas sobre sua personalidade
+                e transforme autoconhecimento em desenvolvimento
+                pessoal e profissional.
+
+            </p>
+
+            <a href="/cadastro" class="btn btn-gold">
+
+                Descobrir meu perfil gratuitamente
+
+                <i class="bi bi-arrow-right ms-2"
+                   aria-hidden="true"></i>
+
+            </a>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 small">
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Cadastro gratuito
+
+                </span>
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Quatro mapeamentos
+
+                </span>
+
+                <span>
+
+                    <i class="bi bi-check-circle me-1"
+                       aria-hidden="true"></i>
+
+                    Relatório Padrão gratuito
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <p class="small text-center text-secondary mt-4 mb-0">
+
+            Os mapeamentos do Integra destinam-se ao
+            autoconhecimento e desenvolvimento humano.
+            Não constituem diagnóstico clínico ou laudo
+            psicológico.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+    </main>
+
+    <footer class="footer-institucional">
+        <div class="container">
+
+            <div class="row align-items-center gy-3">
+
+                <div class="col-md-7">
+
+                    <strong class="text-white">Integra</strong>
+
+                    <p class="mb-1">
+                        Autoconhecimento e desenvolvimento humano.
+                    </p>
+
+                    <small>
+                        © <span id="currentYear"></span> Integra.
+                        Todos os direitos reservados.
+                    </small>
+
+                </div>
+
+                <div class="col-md-5 text-md-end">
+
+                    <a href="/" class="me-3">
+                        Início
+                    </a>
+
+                   <a href="/politica-de-privacidade" class="me-3">
+                        Política de Privacidade
+                    </a>
+
+                    <a href="/#faq" class="me-3">
+                        Dúvidas frequentes
+                    </a>
+
+                    <button type="button"
+                            class="integra-cookie-preferences"
+                            onclick="integraOpenCookiePreferences()">
+                        Preferências de cookies
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Banner de consentimento de cookies -->
+    ﻿<!-- =====================================================
+     INTEGRA - CONSENTIMENTO DE COOKIES
+====================================================== -->
+
+<section id="integraCookieBanner"
+         class="integra-cookie-banner"
+         aria-labelledby="integraCookieTitle"
+         aria-describedby="integraCookieDescription"
+         hidden>
+
+    <div class="integra-cookie-content">
+
+        <!-- Informações sobre privacidade -->
+
+        <div class="integra-cookie-description">
+
+            <h2 id="integraCookieTitle"
+                class="integra-cookie-title">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                Sua privacidade importa
+
+            </h2>
+
+            <p id="integraCookieDescription">
+
+                Utilizamos cookies essenciais para o funcionamento
+                da plataforma. Com sua autorização, também
+                utilizamos cookies analíticos do Google Analytics
+                para compreender como o Integra é utilizado
+                e melhorar a experiência de navegação.
+
+                Você pode aceitar, recusar ou alterar sua
+                preferência a qualquer momento.
+
+            </p>
+
+            <a href="/politica-de-privacidade">
+                Consulte nossa Política de Privacidade
+            </a>
+
+        </div>
+
+        <!-- Opções de consentimento -->
+
+        <div class="integra-cookie-actions">
+
+            <button type="button"
+                    id="integraCookieReject"
+                    class="integra-cookie-button">
+
+                Recusar opcionais
+
+            </button>
+
+            <button type="button"
+                    id="integraCookieAccept"
+                    class="integra-cookie-button">
+
+                Aceitar analíticos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+
+    <!-- Consentimento de cookies e Google Analytics -->
+    <script src="/static/js/preferencias-privacidade.js" defer></script>
+
+    <script>
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+    </script>
+
+    
+
+</body>
+
+</html>
