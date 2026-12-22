@@ -643,6 +643,149 @@
 }
     </style>
     <script>document.documentElement.classList.add('js')</script>
+    <style id="im-teste-estilo">
+/* Páginas dos testes: reforços visuais. Só estilo e enfeites: nenhum texto muda. */
+
+@keyframes im-surge { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes im-surge-svg { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes im-traca { to { stroke-dashoffset: 0; } }
+@keyframes im-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Hero: a ilustração do método entra peça por peça ---------- */
+
+.disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual { animation: im-flutua 7s ease-in-out 2.5s infinite; }
+
+.js .disc-quadrant, .js .pvq-quadrant, .js .bigfive-dimension {
+    opacity: 0;
+    animation: im-surge .6s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+/* Começa depois da tela de carregamento (1,3 s). */
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(1) { animation-delay: 1.3s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(2) { animation-delay: 1.45s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(3) { animation-delay: 1.6s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(4) { animation-delay: 1.75s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(5) { animation-delay: 1.9s; }
+
+.disc-quadrant, .pvq-quadrant, .bigfive-dimension { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease; }
+@media (hover: hover) {
+    .disc-quadrant:hover, .pvq-quadrant:hover { transform: scale(1.05); box-shadow: 0 16px 36px rgba(0, 0, 0, .25); }
+    .bigfive-dimension:hover { transform: translateX(-6px); }
+}
+
+/* Eneagrama: as linhas se traçam e os nove números aparecem em volta. */
+.js .eneagrama-visual polygon { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: im-traca 1.6s ease-in-out forwards 1.3s; }
+.js .eneagrama-visual polygon + polygon { animation-delay: 1.8s; }
+.js .eneagrama-visual circle:not(:first-of-type), .js .eneagrama-visual text {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: im-surge-svg .45s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.js .eneagrama-visual :is(circle:nth-of-type(2), text:nth-of-type(1)) { animation-delay: 1.4s; }
+.js .eneagrama-visual :is(circle:nth-of-type(3), text:nth-of-type(2)) { animation-delay: 1.5s; }
+.js .eneagrama-visual :is(circle:nth-of-type(4), text:nth-of-type(3)) { animation-delay: 1.6s; }
+.js .eneagrama-visual :is(circle:nth-of-type(5), text:nth-of-type(4)) { animation-delay: 1.7s; }
+.js .eneagrama-visual :is(circle:nth-of-type(6), text:nth-of-type(5)) { animation-delay: 1.8s; }
+.js .eneagrama-visual :is(circle:nth-of-type(7), text:nth-of-type(6)) { animation-delay: 1.9s; }
+.js .eneagrama-visual :is(circle:nth-of-type(8), text:nth-of-type(7)) { animation-delay: 2s; }
+.js .eneagrama-visual :is(circle:nth-of-type(9), text:nth-of-type(8)) { animation-delay: 2.1s; }
+.js .eneagrama-visual :is(circle:nth-of-type(10), text:nth-of-type(9)) { animation-delay: 2.2s; }
+
+/* ---------- "O que o teste ajuda": visto no lugar da bolinha ---------- */
+
+.content-card > ul:not(.list-unstyled) { list-style: none; padding-left: 0; }
+.content-card > ul:not(.list-unstyled) > li { position: relative; padding-left: 1.7rem; margin-bottom: .45rem; }
+.content-card > ul:not(.list-unstyled) > li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: .1rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: .7rem;
+    font-weight: 800;
+    color: #fff;
+    background: #016257;
+}
+
+/* ---------- Big Five: maior em cima, menor embaixo, na cor da dimensão ---------- */
+
+.dimension-range { position: relative; padding-left: 1.4rem !important; }
+.dimension-range::before {
+    content: "";
+    position: absolute;
+    left: .55rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--im-cor, #016257), #e2e8ef);
+}
+.dimension-range h4 { position: relative; }
+.dimension-range h4::before {
+    position: absolute;
+    left: -1.2rem;
+    top: -.05rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: .55rem;
+    color: #fff;
+}
+.dimension-range h4:first-of-type::before { content: "\25B2"; background: var(--im-cor, #016257); }
+.dimension-range h4:last-of-type::before { content: "\25BC"; background: #9aa7b5; }
+
+/* ---------- "Para que serve": cor própria em cada ícone ---------- */
+
+.row > :nth-child(6n+1) > .content-card > i.feature-icon { color: #016257; }
+.row > :nth-child(6n+2) > .content-card > i.feature-icon { color: #8a5b15; }
+.row > :nth-child(6n+3) > .content-card > i.feature-icon { color: #2b5ea8; }
+.row > :nth-child(6n+4) > .content-card > i.feature-icon { color: #00454d; }
+.row > :nth-child(6n+5) > .content-card > i.feature-icon { color: #a33a4f; }
+.row > :nth-child(6n+6) > .content-card > i.feature-icon { color: #cb9237; }
+.content-card > i.feature-icon { display: inline-block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+    .content-card:hover > i.feature-icon { transform: scale(1.15) rotate(-6deg); }
+    .eneagrama-card:hover .eneagrama-number, .pvq-card:hover .pvq-value-icon { transform: scale(1.1) rotate(-4deg); }
+    .mapping-link:hover i { transform: translateX(4px); }
+}
+.eneagrama-number, .pvq-value-icon, .mapping-link i { display: inline-grid; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- Dúvidas: perguntas numeradas e destaque na aberta ---------- */
+
+.accordion { counter-reset: im-faq; }
+.accordion .accordion-item { counter-increment: im-faq; border-left: 3px solid transparent; transition: border-color .3s ease; }
+.accordion .accordion-item:has(.accordion-button:not(.collapsed)) { border-left-color: #016257; }
+.accordion .accordion-button::before {
+    content: counter(im-faq, decimal-leading-zero);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-right: .85rem;
+    border-radius: 9px;
+    font-size: .75rem;
+    font-weight: 800;
+    color: #016257;
+    background: #eaf5f2;
+    transition: background-color .3s ease, color .3s ease;
+}
+.accordion .accordion-button:not(.collapsed)::before { color: #fff; background: #016257; }
+
+@media (prefers-reduced-motion: reduce) {
+    .disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual,
+    .js .disc-quadrant, .js .pvq-quadrant, .js .bigfive-dimension,
+    .js .eneagrama-visual polygon, .js .eneagrama-visual circle, .js .eneagrama-visual text {
+        animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important;
+    }
+}
+    </style>
 </head>
 
 <body>
@@ -2326,6 +2469,18 @@
 
     
 
+    <script id="im-teste-script">
+// Páginas dos testes: liga os passos com setas e dá a cor da dimensão à faixa do Big Five.
+(function () {
+    document.querySelectorAll(".row").forEach(function (linha) {
+        if (linha.querySelectorAll(":scope > * .step-number").length >= 3) linha.classList.add("im-trilha");
+    });
+    document.querySelectorAll(".dimension-range").forEach(function (faixa) {
+        var cartao = faixa.closest(".content-card");
+        if (cartao) faixa.style.setProperty("--im-cor", getComputedStyle(cartao).borderTopColor);
+    });
+})();
+    </script>
     <script>
 // Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
 // Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.
