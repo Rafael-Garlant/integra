@@ -425,7 +425,174 @@
       href="../static/css/cookie-consent.css">
 
 
-    <link rel="stylesheet" href="../static/css/integra-movimento.css">
+    <style>
+/* Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
+   Só age com JavaScript ligado (classe .js no <html>); sem ele a página fica como está. */
+
+:root {
+    --im-navy: #001832;
+    --im-green: #016257;
+    --im-gold: #cb9237;
+    --im-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Tela de carregamento ---------- */
+
+.im-loader { display: none; }
+
+.js .im-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 40%, #0a2b4d 0%, var(--im-navy) 70%);
+    transition: opacity .5s var(--im-ease), visibility .5s;
+}
+
+.im-loader.im-saiu { opacity: 0; visibility: hidden; }
+
+.im-loader-centro {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: grid;
+    place-items: center;
+}
+
+.im-loader-centro img {
+    width: 110px;
+    height: auto;
+    animation: im-respira 1.8s var(--im-ease) infinite;
+}
+
+/* Quatro arcos: um para cada mapeamento (DISC, Big Five, PVQ, Eneagrama). */
+.im-loader-centro span {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    animation: im-gira 1.6s linear infinite;
+}
+.im-loader-centro span:nth-child(1) { border-top-color: var(--im-gold); }
+.im-loader-centro span:nth-child(2) { inset: 10px; border-right-color: #2bb39f; animation-duration: 2s; animation-direction: reverse; }
+.im-loader-centro span:nth-child(3) { inset: 20px; border-bottom-color: #f0c987; animation-duration: 2.4s; }
+.im-loader-centro span:nth-child(4) { inset: 30px; border-left-color: #6fa8dc; animation-duration: 2.8s; animation-direction: reverse; }
+
+@keyframes im-gira { to { transform: rotate(360deg); } }
+@keyframes im-respira { 0%, 100% { opacity: .75; transform: scale(.96); } 50% { opacity: 1; transform: scale(1); } }
+
+/* ---------- Barra de leitura ---------- */
+
+.im-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    height: 3px;
+    width: 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--im-green), var(--im-gold));
+    pointer-events: none;
+}
+
+/* ---------- Entrada na rolagem ---------- */
+
+.js .im-revela {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s var(--im-ease), transform .7s var(--im-ease);
+    transition-delay: var(--im-atraso, 0ms);
+}
+.js .im-revela.im-visivel { opacity: 1; transform: none; }
+
+/* ---------- Cabeçalho compacto ao rolar ---------- */
+
+.js header.sticky-top { transition: box-shadow .3s ease, background-color .3s ease; }
+.js header.sticky-top.im-rolou { box-shadow: 0 8px 24px rgba(0, 24, 50, .10); }
+
+/* ---------- Cartões que respondem ao mouse ---------- */
+
+.js .feature-card, .js .method-card, .js .step-card, .js .plan-card, .js .trust-item {
+    transition: transform .35s var(--im-ease), box-shadow .35s var(--im-ease);
+}
+@media (hover: hover) {
+    .js .feature-card:hover, .js .method-card:hover, .js .step-card:hover, .js .plan-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0, 24, 50, .12);
+    }
+    .js .feature-card:hover .feature-icon, .js .method-card:hover .method-icon { transform: scale(1.08) rotate(-4deg); }
+    .js .trust-item:hover i { transform: translateY(-3px); }
+}
+.js .feature-icon, .js .method-icon, .js .trust-item i { transition: transform .35s var(--im-ease); display: inline-flex; }
+
+/* ---------- Dimensões dos métodos como fichas com a inicial ---------- */
+
+.im-dimensoes { display: grid; gap: .5rem; }
+
+.im-dimensoes li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: .75rem;
+    align-items: start;
+    margin: 0 !important;
+    padding: .6rem .75rem;
+    border-radius: 12px;
+    background: #f7f9fb;
+    border: 1px solid #e2e8ef;
+}
+
+.im-inicial {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: .95rem;
+    color: #fff;
+    background: var(--im-cor, var(--im-green));
+}
+
+/* ---------- Como funciona: seta entre um passo e o próximo ---------- */
+
+@media (min-width: 992px) {
+    .im-trilha > * { position: relative; }
+    .im-trilha > *:not(:last-child)::after {
+        content: "\2192";
+        position: absolute;
+        top: 2.35rem;
+        right: -.95rem;
+        z-index: 2;
+        width: 1.9rem;
+        height: 1.9rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-weight: 700;
+        color: #fff;
+        background: var(--im-green);
+        box-shadow: 0 0 0 4px #fff;
+        opacity: 0;
+        transform: scale(.4);
+        transition: opacity .4s var(--im-ease), transform .5s var(--im-ease);
+    }
+    .im-trilha.im-visivel > *:nth-child(1)::after { transition-delay: .5s; }
+    .im-trilha.im-visivel > *:nth-child(2)::after { transition-delay: .8s; }
+    .im-trilha.im-visivel > *:nth-child(3)::after { transition-delay: 1.1s; background: var(--im-gold); }
+    .im-trilha.im-visivel > *::after { opacity: 1; transform: none; }
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .js .im-revela { opacity: 1; transform: none; transition: none; }
+    .im-loader-centro span, .im-loader-centro img { animation: none; }
+    .im-trilha > *::after { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .js .feature-card, .js .method-card, .js .step-card, .js .plan-card { transition: none; }
+}
+    </style>
     <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -1847,7 +2014,111 @@
 
     
 
-    <script src="../static/js/integra-movimento.js" defer></script>
+    <script>
+// Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
+// Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.
+(function () {
+    var doc = document.documentElement;
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ---------- Tela de carregamento ----------
+    var loader = document.querySelector(".im-loader");
+    var inicio = Date.now();
+    function tirarLoader() {
+        if (!loader || loader.classList.contains("im-saiu")) return;
+        // Tempo mínimo para a animação não piscar em conexão rápida.
+        var espera = Math.max(0, 450 - (Date.now() - inicio));
+        setTimeout(function () {
+            loader.classList.add("im-saiu");
+            setTimeout(function () { loader.remove(); }, 600);
+        }, reduzido ? 0 : espera);
+    }
+    if (document.readyState === "complete") tirarLoader();
+    else window.addEventListener("load", tirarLoader);
+    setTimeout(tirarLoader, 4000); // imagem lenta não segura a página
+
+    // ---------- Barra de leitura e cabeçalho ----------
+    var barra = document.createElement("div");
+    barra.className = "im-progresso";
+    barra.setAttribute("aria-hidden", "true");
+    document.body.appendChild(barra);
+    var cabecalho = document.querySelector("header.sticky-top");
+    var agendado = false;
+    function aoRolar() {
+        agendado = false;
+        var total = doc.scrollHeight - window.innerHeight;
+        barra.style.transform = "scaleX(" + (total > 0 ? window.scrollY / total : 0) + ")";
+        if (cabecalho) cabecalho.classList.toggle("im-rolou", window.scrollY > 10);
+    }
+    window.addEventListener("scroll", function () {
+        if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); }
+    }, { passive: true });
+    aoRolar();
+
+    // ---------- Dimensões dos métodos: ficha com a inicial ----------
+    document.querySelectorAll(".method-card ul, main article ul").forEach(function (lista) {
+        var itens = lista.querySelectorAll(":scope > li");
+        if (itens.length < 3) return;
+        var todos = Array.prototype.every.call(itens, function (li) {
+            var forte = li.querySelector(":scope > strong");
+            return forte && li.textContent.trim().indexOf(forte.textContent.trim()) === 0;
+        });
+        if (!todos) return;
+        lista.classList.add("im-dimensoes");
+        // A ficha usa a cor do ícone do método (DISC, Big Five, PVQ, Eneagrama).
+        var icone = lista.closest(".method-card") && lista.closest(".method-card").querySelector(".method-icon");
+        if (icone) lista.style.setProperty("--im-cor", getComputedStyle(icone).color);
+        itens.forEach(function (li) {
+            var nome = li.querySelector(":scope > strong").textContent.trim();
+            var selo = document.createElement("span");
+            selo.className = "im-inicial";
+            selo.setAttribute("aria-hidden", "true");
+            selo.textContent = nome.charAt(0).toUpperCase();
+            var corpo = document.createElement("span");
+            while (li.firstChild) corpo.appendChild(li.firstChild);
+            li.appendChild(selo);
+            li.appendChild(corpo);
+        });
+    });
+
+    // ---------- Como funciona: linha entre os passos ----------
+    document.querySelectorAll(".row").forEach(function (linha) {
+        if (linha.querySelectorAll(":scope > * > .step-card").length >= 3) linha.classList.add("im-trilha");
+    });
+
+    // ---------- Entrada na rolagem ----------
+    if (reduzido || !("IntersectionObserver" in window)) return;
+    var seletor = [
+        ".section-header", ".hero-content", ".hero-visual", ".trust-item",
+        ".feature-card", ".method-card", ".context-card", ".step-card", ".plan-card",
+        ".accordion-item", "main section h2", "main section .lead", "main article",
+        ".im-trilha"
+    ].join(",");
+    var vistos = new Set();
+    document.querySelectorAll(seletor).forEach(function (el) {
+        // Não anima dentro de algo que já anima.
+        if (el.parentElement && el.parentElement.closest(".im-revela")) return;
+        if (el.classList.contains("im-trilha")) { vistos.add(el); return; }
+        el.classList.add("im-revela");
+        vistos.add(el);
+    });
+    // Irmãos aparecem em sequência.
+    document.querySelectorAll(".row").forEach(function (linha) {
+        var i = 0;
+        linha.querySelectorAll(":scope > * > .im-revela").forEach(function (el) {
+            el.style.setProperty("--im-atraso", Math.min(i++ * 90, 450) + "ms");
+        });
+    });
+    var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("im-visivel");
+            observador.unobserve(e.target);
+        });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 }); // 0: bloco muito alto nunca chegaria a 8% visível
+    vistos.forEach(function (el) { observador.observe(el); });
+})();
+    </script>
 </body>
 
 </html>
