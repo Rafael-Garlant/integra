@@ -818,19 +818,31 @@ header .navbar-nav { position: relative; }
 header .navbar-nav > .nav-item > .nav-link { position: relative; z-index: 1; border-radius: 999px; padding-left: .95rem !important; padding-right: .95rem !important; transition: color .25s ease; }
 header .navbar-nav > .nav-item > .nav-link.iv-ativo { color: #016257 !important; font-weight: 600; }
 header .navbar-institucional .navbar-nav > .nav-item > .nav-link.iv-ativo { color: #f0c987 !important; }
+/* Posição e tamanho vêm do próprio link (script), para ficar centrada nele. */
 .iv-indicador {
     position: absolute;
-    top: 50%;
+    top: 0;
     left: 0;
     width: 0;
-    height: 2.3rem;
+    height: 0;
     z-index: 0;
     border-radius: 999px;
     background: rgba(1, 98, 87, .10);
-    transform: translateY(-50%);
     opacity: 0;
     pointer-events: none;
-    transition: left .45s var(--iv-ease), width .45s var(--iv-ease), opacity .3s ease;
+    transition: left .45s var(--iv-ease), top .45s var(--iv-ease), width .45s var(--iv-ease), height .45s var(--iv-ease), opacity .3s ease;
+}
+
+/* Tudo numa linha só: nada de quebra nos links nem nos botões do cabeçalho. */
+header .navbar .nav-link, header .navbar .btn, header .navbar .dropdown-item { white-space: nowrap; }
+@media (min-width: 992px) {
+    header .navbar-collapse, header .navbar-collapse > * { flex-wrap: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    header .navbar { padding-left: 14px; padding-right: 14px; }
+    header .navbar-brand img { max-height: 36px; width: auto; }
+    header .navbar-nav > .nav-item > .nav-link { padding-left: .6rem !important; padding-right: .6rem !important; font-size: .92rem; }
+    header .navbar .btn { padding: .45rem .85rem; font-size: .92rem; }
 }
 .navbar-institucional .iv-indicador { background: rgba(255, 255, 255, .12); }
 
@@ -3356,7 +3368,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         return [1, 98, 87];
     }
     var cartoes = ".feature-card, .method-card, .step-card, .plan-card, .context-card, .content-card, .premium-card, " +
-        ".disc-profile-card, .pvq-card, .eneagrama-card, .bigfive-card, .integration-item, .privacy-panel, " +
+        ".disc-profile-card, .pvq-card, .eneagrama-card, .bigfive-card, .integration-item, .privacy-panel, #premium .row.g-4 .rounded-4, " +
         ".disclaimer, .privacy-summary, .premium-note, .bigfive-note, .disc-note, .eneagrama-note, .pvq-note";
     document.querySelectorAll(cartoes).forEach(function (el) {
         if (el.parentElement && el.parentElement.closest(".iv-aura")) return;
@@ -3399,7 +3411,9 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         if (!link) { indicador.style.opacity = 0; return; }
         var r = link.getBoundingClientRect(), n = nav.getBoundingClientRect();
         indicador.style.left = (r.left - n.left) + "px";
+        indicador.style.top = (r.top - n.top) + "px";
         indicador.style.width = r.width + "px";
+        indicador.style.height = r.height + "px";
         indicador.style.opacity = 1;
     }
     function marcar(link) {
