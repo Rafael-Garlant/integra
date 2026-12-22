@@ -749,6 +749,249 @@
 }
     </style>
     <script>document.documentElement.classList.add('js')</script>
+    <style id="im-teste-estilo">
+/* Páginas dos testes e do Relatório Premium: reforços visuais. Só estilo e enfeites: nenhum texto muda. */
+
+@keyframes im-surge { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes im-surge-svg { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes im-traca { to { stroke-dashoffset: 0; } }
+@keyframes im-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------- Hero: a ilustração do método entra peça por peça ---------- */
+
+.disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual { animation: im-flutua 7s ease-in-out 2.5s infinite; }
+
+.js .disc-quadrant, .js .pvq-quadrant, .js .bigfive-dimension {
+    opacity: 0;
+    animation: im-surge .6s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+/* Começa depois da tela de carregamento (1,3 s). */
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(1) { animation-delay: 1.3s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(2) { animation-delay: 1.45s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(3) { animation-delay: 1.6s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(4) { animation-delay: 1.75s; }
+.js :is(.disc-quadrant, .pvq-quadrant, .bigfive-dimension):nth-child(5) { animation-delay: 1.9s; }
+
+.disc-quadrant, .pvq-quadrant, .bigfive-dimension { transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease; }
+@media (hover: hover) {
+    .disc-quadrant:hover, .pvq-quadrant:hover { transform: scale(1.05); box-shadow: 0 16px 36px rgba(0, 0, 0, .25); }
+    .bigfive-dimension:hover { transform: translateX(-6px); }
+}
+
+/* Eneagrama: as linhas se traçam e os nove números aparecem em volta. */
+.js .eneagrama-visual polygon { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: im-traca 1.6s ease-in-out forwards 1.3s; }
+.js .eneagrama-visual polygon + polygon { animation-delay: 1.8s; }
+.js .eneagrama-visual circle:not(:first-of-type), .js .eneagrama-visual text {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: im-surge-svg .45s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.js .eneagrama-visual :is(circle:nth-of-type(2), text:nth-of-type(1)) { animation-delay: 1.4s; }
+.js .eneagrama-visual :is(circle:nth-of-type(3), text:nth-of-type(2)) { animation-delay: 1.5s; }
+.js .eneagrama-visual :is(circle:nth-of-type(4), text:nth-of-type(3)) { animation-delay: 1.6s; }
+.js .eneagrama-visual :is(circle:nth-of-type(5), text:nth-of-type(4)) { animation-delay: 1.7s; }
+.js .eneagrama-visual :is(circle:nth-of-type(6), text:nth-of-type(5)) { animation-delay: 1.8s; }
+.js .eneagrama-visual :is(circle:nth-of-type(7), text:nth-of-type(6)) { animation-delay: 1.9s; }
+.js .eneagrama-visual :is(circle:nth-of-type(8), text:nth-of-type(7)) { animation-delay: 2s; }
+.js .eneagrama-visual :is(circle:nth-of-type(9), text:nth-of-type(8)) { animation-delay: 2.1s; }
+.js .eneagrama-visual :is(circle:nth-of-type(10), text:nth-of-type(9)) { animation-delay: 2.2s; }
+
+/* ---------- "O que o teste ajuda": visto no lugar da bolinha ---------- */
+
+.content-card > ul:not(.list-unstyled) { list-style: none; padding-left: 0; }
+.content-card > ul:not(.list-unstyled) > li { position: relative; padding-left: 1.7rem; margin-bottom: .45rem; }
+.content-card > ul:not(.list-unstyled) > li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: .1rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: .7rem;
+    font-weight: 800;
+    color: #fff;
+    background: #016257;
+}
+
+/* ---------- Big Five: maior em cima, menor embaixo, na cor da dimensão ---------- */
+
+.dimension-range { position: relative; padding-left: 1.4rem !important; }
+.dimension-range::before {
+    content: "";
+    position: absolute;
+    left: .55rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--im-cor, #016257), #e2e8ef);
+}
+.dimension-range h4 { position: relative; }
+.dimension-range h4::before {
+    position: absolute;
+    left: -1.2rem;
+    top: -.05rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: .55rem;
+    color: #fff;
+}
+.dimension-range h4:first-of-type::before { content: "\25B2"; background: var(--im-cor, #016257); }
+.dimension-range h4:last-of-type::before { content: "\25BC"; background: #9aa7b5; }
+
+/* ---------- "Para que serve": cor própria em cada ícone ---------- */
+
+.row > :nth-child(6n+1) > .content-card > i.feature-icon { color: #016257; }
+.row > :nth-child(6n+2) > .content-card > i.feature-icon { color: #8a5b15; }
+.row > :nth-child(6n+3) > .content-card > i.feature-icon { color: #2b5ea8; }
+.row > :nth-child(6n+4) > .content-card > i.feature-icon { color: #00454d; }
+.row > :nth-child(6n+5) > .content-card > i.feature-icon { color: #a33a4f; }
+.row > :nth-child(6n+6) > .content-card > i.feature-icon { color: #cb9237; }
+.content-card > i.feature-icon { display: inline-block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+    .content-card:hover > i.feature-icon { transform: scale(1.15) rotate(-6deg); }
+    .eneagrama-card:hover .eneagrama-number, .pvq-card:hover .pvq-value-icon { transform: scale(1.1) rotate(-4deg); }
+    .mapping-link:hover i { transform: translateX(4px); }
+}
+.eneagrama-number, .pvq-value-icon, .mapping-link i { display: inline-grid; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- Dúvidas: perguntas numeradas e destaque na aberta ---------- */
+
+.accordion { counter-reset: im-faq; }
+.accordion .accordion-item { counter-increment: im-faq; border-left: 3px solid transparent; transition: border-color .3s ease; }
+.accordion .accordion-item:has(.accordion-button:not(.collapsed)) { border-left-color: #016257; }
+.accordion .accordion-button::before {
+    content: counter(im-faq, decimal-leading-zero);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-right: .85rem;
+    border-radius: 9px;
+    font-size: .75rem;
+    font-weight: 800;
+    color: #016257;
+    background: #eaf5f2;
+    transition: background-color .3s ease, color .3s ease;
+}
+.accordion .accordion-button:not(.collapsed)::before { color: #fff; background: #016257; }
+
+@media (prefers-reduced-motion: reduce) {
+    .disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual,
+    .js .disc-quadrant, .js .pvq-quadrant, .js .bigfive-dimension,
+    .js .eneagrama-visual polygon, .js .eneagrama-visual circle, .js .eneagrama-visual text {
+        animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important;
+    }
+}
+    </style>
+    <style id="im-premium-estilo">
+/* Relatório Premium: reforços visuais próprios. Só estilo e enfeites: nenhum texto muda. */
+
+@keyframes im-escreve-item { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes im-reflexo { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(320%) skewX(-20deg); } }
+@keyframes im-pisca { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(1.15) rotate(8deg); } }
+@keyframes im-desce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes im-cresce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@keyframes im-anel { 0% { box-shadow: 0 0 0 0 rgba(1, 98, 87, .35); } 100% { box-shadow: 0 0 0 18px rgba(1, 98, 87, 0); } }
+@keyframes im-marca { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes im-corre-ponto { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* ---------- Hero: a prévia do relatório se escreve, item por item ---------- */
+
+.premium-preview { position: relative; overflow: hidden; animation: im-flutua 7s ease-in-out 3s infinite; }
+.premium-preview::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+    animation: im-reflexo 1.2s ease-in-out 2.6s 1 both;
+    pointer-events: none;
+}
+.js .premium-preview-item { opacity: 0; animation: im-escreve-item .5s cubic-bezier(.22, 1, .36, 1) forwards; }
+.js .premium-preview-item:nth-of-type(1) { animation-delay: 1.4s; }
+.js .premium-preview-item:nth-of-type(2) { animation-delay: 1.6s; }
+.js .premium-preview-item:nth-of-type(3) { animation-delay: 1.8s; }
+.js .premium-preview-item:nth-of-type(4) { animation-delay: 2s; }
+.js .premium-preview-item:nth-of-type(5) { animation-delay: 2.2s; }
+.js .premium-preview-item:nth-of-type(6) { animation-delay: 2.4s; }
+
+/* ---------- Integração: os mapeamentos somam e descem até a análise ---------- */
+
+.premium-integration .bi-plus-circle { display: inline-block; animation: im-cresce 2.4s ease-in-out infinite; }
+.premium-integration .bi-arrow-down-circle { display: inline-block; animation: im-desce 1.6s ease-in-out infinite; }
+.premium-integration .bi-stars { display: inline-block; animation: im-pisca 2.2s ease-in-out infinite; }
+.integration-item { transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
+@media (hover: hover) {
+    .integration-item:hover { transform: translateY(-3px); border-color: rgba(240, 201, 135, .6) !important; }
+}
+
+/* ---------- Cartões do Premium respondem ao mouse ---------- */
+
+.premium-card, .content-card { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+    .premium-card:hover, .row .content-card:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(0, 24, 50, .10); }
+    .premium-card:hover .premium-icon { transform: scale(1.1) rotate(-5deg); }
+}
+.premium-icon { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- Exemplo: uma linha liga as quatro dimensões à reflexão integrada ---------- */
+
+.im-ligacao { position: relative; padding-left: 22px !important; }
+.im-ligacao::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, #cb9237 0 6px, transparent 6px 12px);
+    opacity: .6;
+}
+.im-ligacao::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #016257;
+    animation: im-corre-ponto 3.2s ease-in-out infinite;
+}
+
+/* ---------- Inteligência artificial: chip com anel pulsando ---------- */
+
+.bi-cpu { display: inline-grid !important; place-items: center; border-radius: 16px; animation: im-anel 2.2s ease-out infinite; }
+
+/* ---------- Comparativo: os vistos aparecem linha a linha ---------- */
+
+.premium-comparison tbody tr { transition: background-color .2s ease; }
+.premium-comparison tbody tr:hover { background: #f7f9fb; }
+.im-anima:not(.im-ver) .comparison-check { opacity: 0; }
+.comparison-check { display: inline-block; }
+.im-anima.im-ver .comparison-check { animation: im-marca .4s cubic-bezier(.22, 1, .36, 1) forwards; animation-delay: calc(var(--im-linha, 0) * 70ms + 200ms); }
+
+/* ---------- Seis passos em duas linhas: sem seta no fim de cada linha ---------- */
+
+@media (min-width: 992px) {
+    .im-trilha > :nth-child(3n)::after { content: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-preview, .premium-preview::after, .js .premium-preview-item, .premium-integration i,
+    .im-ligacao::after, .bi-cpu { animation: none !important; opacity: 1 !important; }
+}
+    </style>
 </head>
 
 <body>
@@ -3511,6 +3754,40 @@
 
     
 
+    <script id="im-teste-script">
+// Páginas dos testes e do Relatório Premium: liga os passos com setas e dá a cor da dimensão à faixa do Big Five.
+(function () {
+    document.querySelectorAll(".row").forEach(function (linha) {
+        if (linha.querySelectorAll(":scope > * .step-number").length >= 3) linha.classList.add("im-trilha");
+    });
+    document.querySelectorAll(".dimension-range").forEach(function (faixa) {
+        var cartao = faixa.closest(".content-card");
+        if (cartao) faixa.style.setProperty("--im-cor", getComputedStyle(cartao).borderTopColor);
+    });
+})();
+    </script>
+    <script id="im-premium-script">
+// Relatório Premium: linha do exemplo, ordem dos vistos na tabela e entrada da tabela na rolagem.
+(function () {
+    var exemplo = document.querySelector(".premium-example");
+    if (exemplo) exemplo.parentElement.classList.add("im-ligacao");
+
+    var tabela = document.querySelector(".premium-comparison");
+    if (tabela) {
+        tabela.querySelectorAll("tbody tr").forEach(function (linha, i) {
+            linha.style.setProperty("--im-linha", i);
+        });
+        // Vistos aparecem quando a tabela entra na tela; com movimento reduzido ficam sempre visíveis.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+            tabela.classList.add("im-anima");
+            var obs = new IntersectionObserver(function (e) {
+                if (e[0].isIntersecting) { tabela.classList.add("im-ver"); obs.disconnect(); }
+            }, { threshold: 0.15 });
+            obs.observe(tabela);
+        }
+    }
+})();
+    </script>
     <script>
 // Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
 // Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.

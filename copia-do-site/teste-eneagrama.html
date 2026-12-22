@@ -618,7 +618,7 @@
     </style>
     <script>document.documentElement.classList.add('js')</script>
     <style id="im-teste-estilo">
-/* Páginas dos testes: reforços visuais. Só estilo e enfeites: nenhum texto muda. */
+/* Páginas dos testes e do Relatório Premium: reforços visuais. Só estilo e enfeites: nenhum texto muda. */
 
 @keyframes im-surge { from { opacity: 0; transform: translateY(16px) scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes im-surge-svg { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
@@ -2968,11 +2968,8 @@
         document.getElementById('currentYear').textContent =
             new Date().getFullYear();
     </script>
-
-    
-
     <script id="im-teste-script">
-// Páginas dos testes: liga os passos com setas e dá a cor da dimensão à faixa do Big Five.
+// Páginas dos testes e do Relatório Premium: liga os passos com setas e dá a cor da dimensão à faixa do Big Five.
 (function () {
     document.querySelectorAll(".row").forEach(function (linha) {
         if (linha.querySelectorAll(":scope > * .step-number").length >= 3) linha.classList.add("im-trilha");
