@@ -1994,6 +1994,199 @@
 }
     </style>
     <script>document.documentElement.classList.add('js')</script>
+    <style id="im-home-estilo">
+/* Home: reforços visuais por seção. Só enfeites: nenhum texto muda. */
+
+@keyframes im-roda { to { transform: rotate(360deg); } }
+@keyframes im-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes im-bolha { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -20px) scale(1.1); } }
+@keyframes im-pulso-anel { 0% { box-shadow: 0 0 0 0 rgba(1, 98, 87, .35); } 100% { box-shadow: 0 0 0 16px rgba(1, 98, 87, 0); } }
+@keyframes im-brilho-borda { 0%, 100% { box-shadow: 0 20px 50px rgba(0, 24, 50, .10), 0 0 0 0 rgba(203, 146, 55, 0); } 50% { box-shadow: 0 20px 50px rgba(0, 24, 50, .12), 0 0 0 6px rgba(203, 146, 55, .18); } }
+@keyframes im-entra-lado { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes im-desce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes im-cresce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes im-varre { from { transform: translateX(-30%) rotate(8deg); } to { transform: translateX(30%) rotate(8deg); } }
+
+/* ---------- Hero: fundo vivo e os quatro métodos em volta da logo ---------- */
+
+.hero { position: relative; overflow: hidden; }
+.hero > .container { position: relative; z-index: 1; }
+.im-bolhas span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .35;
+    animation: im-bolha 14s ease-in-out infinite;
+    pointer-events: none;
+}
+.im-bolhas span:nth-child(1) { width: 420px; height: 420px; top: -120px; right: 8%; background: #bfe3da; }
+.im-bolhas span:nth-child(2) { width: 320px; height: 320px; bottom: -140px; left: -60px; background: #f6e3bf; animation-delay: -6s; }
+
+.hero-visual { position: relative; }
+.im-orbita { position: absolute; inset: -42% -4%; pointer-events: none; }
+.im-orbita::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    border: 2px dashed rgba(1, 98, 87, .18);
+    border-radius: 50%;
+    animation: im-roda 80s linear infinite;
+}
+.im-selo-metodo {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 24, 50, .10);
+    font-weight: 700;
+    font-size: .85rem;
+    color: #182336;
+    white-space: nowrap;
+    animation: im-flutua 5s ease-in-out infinite;
+}
+.im-selo-metodo i {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--im-cor, #016257);
+    font-size: .85rem;
+}
+/* Acima e abaixo da logo e da legenda, sem cobrir nenhuma das duas. */
+.im-selo-metodo:nth-child(1) { top: 4%; left: 12%; }
+.im-selo-metodo:nth-child(2) { top: 9%; right: 8%; animation-delay: -1.2s; }
+.im-selo-metodo:nth-child(3) { bottom: 6%; left: 6%; animation-delay: -2.4s; }
+.im-selo-metodo:nth-child(4) { bottom: 2%; right: 14%; animation-delay: -3.6s; }
+
+/* ---------- Faixa de confiança: ícone em círculo ---------- */
+
+.trust-item i {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    display: grid !important;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf5f2;
+}
+
+/* ---------- Benefícios: número de fundo e cor própria em cada cartão ---------- */
+
+#beneficios .row { counter-reset: im-beneficio; }
+#beneficios .feature-card { position: relative; overflow: hidden; counter-increment: im-beneficio; }
+#beneficios .feature-card::after {
+    content: counter(im-beneficio, decimal-leading-zero);
+    position: absolute;
+    top: .6rem;
+    right: 1.1rem;
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(1, 98, 87, .07);
+    pointer-events: none;
+}
+#beneficios .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #016257, #cb9237);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+#beneficios .feature-card:hover::before { transform: scaleX(1); }
+#beneficios .col-md-6:nth-child(6n+1) .feature-icon { background: #eaf5f2; color: #016257; }
+#beneficios .col-md-6:nth-child(6n+2) .feature-icon { background: #fbf4e7; color: #8a5b15; }
+#beneficios .col-md-6:nth-child(6n+3) .feature-icon { background: #f0f5fa; color: #2b5ea8; }
+#beneficios .col-md-6:nth-child(6n+4) .feature-icon { background: #eaf5f2; color: #00454d; }
+#beneficios .col-md-6:nth-child(6n+5) .feature-icon { background: #fcf0f2; color: #a33a4f; }
+#beneficios .col-md-6:nth-child(6n+6) .feature-icon { background: #fbf4e7; color: #cb9237; }
+
+/* ---------- Diferencial: o "+" e a seta mostram que tudo soma ---------- */
+
+.integration-panel .bi-plus-lg { display: inline-block; animation: im-cresce 2.4s ease-in-out infinite; }
+.integration-panel .bi-arrow-down { display: inline-block; animation: im-desce 1.6s ease-in-out infinite; }
+
+/* ---------- Premium: ícones de destaque flutuando ---------- */
+
+.premium-section .text-center > i.fs-3,
+.premium-section .text-center i.fs-3 { display: inline-block; animation: im-flutua 4s ease-in-out infinite; }
+.premium-section .col-4:nth-child(2) i.fs-3 { animation-delay: -1.3s; }
+.premium-section .col-4:nth-child(3) i.fs-3 { animation-delay: -2.6s; }
+
+/* ---------- Planos: Premium em destaque e itens em sequência ---------- */
+
+.plan-card-premium { animation: im-brilho-borda 3.2s ease-in-out infinite; }
+.js .im-revela .plan-features li { opacity: 0; }
+.js .im-revela.im-visivel .plan-features li { animation: im-entra-lado .5s cubic-bezier(.22, 1, .36, 1) forwards; }
+.plan-features li:nth-child(1) { animation-delay: .15s !important; }
+.plan-features li:nth-child(2) { animation-delay: .23s !important; }
+.plan-features li:nth-child(3) { animation-delay: .31s !important; }
+.plan-features li:nth-child(4) { animation-delay: .39s !important; }
+.plan-features li:nth-child(5) { animation-delay: .47s !important; }
+.plan-features li:nth-child(6) { animation-delay: .55s !important; }
+.plan-features li:nth-child(7) { animation-delay: .63s !important; }
+.plan-features li:nth-child(8) { animation-delay: .71s !important; }
+.plan-features li:nth-child(9) { animation-delay: .79s !important; }
+.plan-features li:nth-child(10) { animation-delay: .87s !important; }
+
+/* ---------- Privacidade: escudo com anel pulsando ---------- */
+
+.privacy-icon { animation: im-pulso-anel 2.2s ease-out infinite; border-radius: 16px; }
+
+/* ---------- Dúvidas: perguntas numeradas e destaque na aberta ---------- */
+
+.faq-accordion { counter-reset: im-faq; }
+.faq-accordion .accordion-item { counter-increment: im-faq; border-left: 3px solid transparent; transition: border-color .3s ease; }
+.faq-accordion .accordion-item:has(.accordion-button:not(.collapsed)) { border-left-color: #016257; }
+.faq-accordion .accordion-button::before {
+    content: counter(im-faq, decimal-leading-zero);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-right: .9rem;
+    border-radius: 10px;
+    font-size: .78rem;
+    font-weight: 800;
+    color: #016257;
+    background: #eaf5f2;
+    transition: background-color .3s ease, color .3s ease;
+}
+.faq-accordion .accordion-button:not(.collapsed)::before { color: #fff; background: #016257; }
+
+/* ---------- Chamada final: brilho passando ---------- */
+
+.final-cta { position: relative; overflow: hidden; isolation: isolate; }
+.final-cta > *:not(.im-brilho) { position: relative; z-index: 1; }
+.im-brilho {
+    position: absolute;
+    inset: -40% -20%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(240, 201, 135, .22), transparent 70%) 20% 30% / 50% 60% no-repeat,
+                radial-gradient(closest-side, rgba(255, 255, 255, .10), transparent 70%) 80% 70% / 45% 55% no-repeat;
+    animation: im-varre 9s ease-in-out infinite alternate;
+}
+
+@media (max-width: 991.98px) {
+    .hero-visual { padding: 3.5rem 0 3rem; }
+    .im-orbita { inset: 0; }
+    .im-selo-metodo { font-size: .75rem; padding: .35rem .65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .im-bolhas span, .im-orbita::before, .im-selo-metodo, .integration-panel i,
+    .premium-section i.fs-3, .plan-card-premium, .privacy-icon, .im-brilho { animation: none !important; }
+}
+    </style>
 </head>
 
 <body>
@@ -7525,6 +7718,45 @@
         });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0 }); // 0: bloco muito alto nunca chegaria a 8% visível
     vistos.forEach(function (el) { observador.observe(el); });
+})();
+    </script>
+    <script id="im-home-script">
+// Home: enfeites por seção (aria-hidden). Nenhum texto da página muda.
+(function () {
+    function enfeite(classe, html) {
+        var el = document.createElement("div");
+        el.className = classe;
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = html || "";
+        return el;
+    }
+
+    // Hero: fundo vivo e os quatro métodos em volta da logo, com ícone e cor de cada um.
+    var hero = document.querySelector(".hero");
+    if (hero) hero.insertBefore(enfeite("im-bolhas", "<span></span><span></span>"), hero.firstChild);
+    var visual = document.querySelector(".hero-visual");
+    if (visual) {
+        var orbita = enfeite("im-orbita");
+        document.querySelectorAll(".hero-methods .method-tag").forEach(function (tag) {
+            var cartao = document.querySelector(tag.getAttribute("href"));
+            var icone = cartao && cartao.querySelector(".method-icon i");
+            var selo = document.createElement("span");
+            selo.className = "im-selo-metodo";
+            if (icone) {
+                selo.style.setProperty("--im-cor", getComputedStyle(cartao.querySelector(".method-icon")).color);
+                var i = document.createElement("i");
+                i.className = icone.className;
+                selo.appendChild(i);
+            }
+            selo.appendChild(document.createTextNode(tag.textContent.trim()));
+            orbita.appendChild(selo);
+        });
+        visual.appendChild(orbita);
+    }
+
+    // Chamada final: brilho passando no fundo.
+    var cta = document.querySelector(".final-cta");
+    if (cta) cta.insertBefore(enfeite("im-brilho"), cta.firstChild);
 })();
     </script>
 </body>
