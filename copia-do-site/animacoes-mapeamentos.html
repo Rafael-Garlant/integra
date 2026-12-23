@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animações dos mapeamentos | Integra</title>
+    <!-- Página de propostas: fica fora da busca do Google. -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../static/imagens/favicon.ico">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --navy: #001832;
+            --verde: #016257;
+            --ouro: #cb9237;
+            --ouro-claro: #f0c987;
+            --texto: #182336;
+            --texto-2: #49566a;
+            --borda: #e2e8ef;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--texto);
+            background: #f4f7f9;
+            line-height: 1.5;
+        }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+        /* ---------- Topo ---------- */
+        .topo {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            background: radial-gradient(circle at 80% 20%, #0b5a52 0%, transparent 45%), linear-gradient(120deg, #001832, #04384a);
+            padding: 34px 0 40px;
+        }
+        .topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .topo img { height: 34px; }
+        .topo h1 { margin: 26px 0 8px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.15; }
+        .topo p { margin: 0; max-width: 760px; color: rgba(255, 255, 255, .82); }
+        .pausar {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .6rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color .25s ease;
+        }
+        .pausar:hover { background: rgba(255, 255, 255, .16); }
+        .atalhos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+        .atalhos a {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .45rem .95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .92rem;
+            transition: background-color .25s ease, transform .25s var(--ease);
+        }
+        .atalhos a:hover { background: rgba(255, 255, 255, .2); transform: translateY(-2px); }
+        .atalhos a::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+
+        /* ---------- Seções e cartões de opção ---------- */
+        .secao { padding: 48px 0 8px; scroll-margin-top: 10px; }
+        .secao-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+        .secao-titulo .selo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #001832));
+            box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 35%, transparent);
+        }
+        .secao h2 { margin: 0; font-size: 1.6rem; }
+        .secao > .container > p { margin: 0 0 22px 62px; color: var(--texto-2); max-width: 820px; }
+        .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+        .opcao {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-radius: 24px;
+            background: #fff;
+            border: 1px solid var(--borda);
+            box-shadow: 0 10px 30px rgba(0, 24, 50, .06);
+        }
+        .opcao .rotulo {
+            align-self: flex-start;
+            padding: .25rem .7rem;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--c) 10%, #fff);
+            color: var(--c);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .opcao h3 { margin: 10px 0 4px; font-size: 1.15rem; }
+        .opcao .entende { margin: 0 0 14px; color: var(--texto-2); font-size: .93rem; }
+        .opcao .uso { margin: 14px 0 0; font-size: .84rem; color: var(--texto-2); display: flex; gap: .4rem; }
+        .opcao .uso i { color: var(--c); }
+
+        /* Palco: área fixa onde a animação roda. */
+        .palco {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f2f6f8 100%);
+            border: 1px solid #edf1f5;
+        }
+        .palco svg { display: block; }
+        .legenda {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            min-height: 54px;
+            padding: 7px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .92);
+            box-shadow: 0 6px 18px rgba(0, 24, 50, .08);
+            font-size: .84rem;
+            line-height: 1.35;
+            text-align: center;
+        }
+        .legenda strong { display: block; color: var(--lc, var(--texto)); font-size: .95rem; }
+        .legenda span { color: var(--texto-2); }
+        .legenda.entra { animation: entra .55s var(--ease); }
+        @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* ---------- DISC A: quadrantes ---------- */
+        .dq-grade { position: absolute; left: 50%; top: 22px; translate: -50% 0; display: grid; grid-template-columns: repeat(2, 104px); gap: 10px; }
+        .dq {
+            height: 104px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            border-radius: 20px;
+            color: #fff;
+            background: var(--c);
+            opacity: .32;
+            transform: scale(.92);
+            transition: opacity .6s ease, transform .6s var(--ease), box-shadow .6s ease;
+        }
+        .dq b { font-size: 2.3rem; line-height: 1; }
+        .dq span { font-size: .72rem; font-weight: 600; margin-top: 4px; }
+        .dq.ativo { opacity: 1; transform: scale(1.06); box-shadow: 0 16px 30px color-mix(in srgb, var(--c) 45%, transparent); }
+
+        /* ---------- Radar (DISC B e Big Five B) ---------- */
+        .radar { width: 100%; height: 222px; margin-top: 4px; }
+        .rd-grade { fill: none; stroke: #dfe6ed; stroke-width: 1; }
+        .rd-eixo { stroke: #dfe6ed; stroke-width: 1; }
+        .rd-forma { fill: rgba(1, 98, 87, .16); stroke: var(--verde); stroke-width: 2.5; stroke-linejoin: round; }
+        .rd-rotulo text { fill: #fff; font-size: 13px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+
+        /* ---------- DISC C: desafio ---------- */
+        .dc-linhas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .dc-linhas line { stroke: #d6dee6; stroke-width: .6; stroke-dasharray: 2 2; transition: stroke .4s ease; }
+        .dc-linhas line.ativo { stroke: var(--c); stroke-width: .9; animation: flui 1s linear infinite; }
+        @keyframes flui { to { stroke-dashoffset: -8; } }
+        .dc-centro, .dc-no { position: absolute; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; }
+        .dc-centro {
+            left: 50%;
+            top: 38%;
+            width: 84px;
+            height: 84px;
+            background: var(--navy);
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 700;
+            animation: pulso 2.2s ease-out infinite;
+        }
+        .dc-centro i { font-size: 1.3rem; color: var(--ouro-claro); display: block; text-align: center; }
+        @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 24, 50, .35); } 100% { box-shadow: 0 0 0 22px rgba(0, 24, 50, 0); } }
+        .dc-no {
+            width: 58px;
+            height: 58px;
+            background: #fff;
+            color: var(--c);
+            border: 2px solid color-mix(in srgb, var(--c) 30%, #fff);
+            font-size: 1.35rem;
+            transition: transform .5s var(--ease), background-color .4s ease, color .4s ease;
+        }
+        .dc-no b { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-size: .72rem; }
+        .dc-no.ativo { transform: scale(1.18); background: var(--c); color: #fff; }
+
+        /* ---------- Big Five A: intensidades ---------- */
+        .b5-lista { position: absolute; left: 18px; right: 18px; top: 12px; display: grid; gap: 7px; }
+        .b5-regua { display: flex; justify-content: space-between; margin-left: 168px; /* selo 28 + nome 120 + dois espaços de 10 */ font-size: .7rem; font-weight: 700; color: #8a97a6; text-transform: uppercase; letter-spacing: .06em; }
+        .b5-linha { display: grid; grid-template-columns: 28px 120px 1fr; align-items: center; gap: 10px; }
+        .b5-linha b { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--c); color: #fff; font-size: .85rem; }
+        .b5-linha span { font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .trilho { position: relative; height: 10px; border-radius: 10px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, #fff), color-mix(in srgb, var(--c) 45%, #fff)); }
+        .trilho i {
+            position: absolute;
+            top: 50%;
+            left: var(--de);
+            width: 20px;
+            height: 20px;
+            translate: -50% -50%;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid var(--c);
+            box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 40%, transparent);
+            animation: desliza var(--d) ease-in-out var(--atraso) infinite alternate;
+        }
+        @keyframes desliza { from { left: var(--de); } to { left: var(--ate); } }
+
+        /* ---------- Big Five C e Eneagrama C: carrossel ---------- */
+        .oc-letras { position: absolute; left: 0; right: 0; top: 40px; display: flex; justify-content: center; gap: 12px; }
+        .oc {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: var(--c);
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 800;
+            opacity: .35;
+            transform: translateY(0) scale(.9);
+            transition: opacity .5s ease, transform .6s var(--ease), box-shadow .5s ease;
+        }
+        .oc.ativo { opacity: 1; transform: translateY(-10px) scale(1.25); box-shadow: 0 16px 28px color-mix(in srgb, var(--c) 45%, transparent); }
+        .oc-nome { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 1.5rem; font-weight: 800; color: var(--lc); }
+
+        /* ---------- PVQ A: círculo dos valores ---------- */
+        .roda { width: 100%; height: 250px; }
+        .fatia { opacity: .28; transition: opacity .45s ease, transform .45s var(--ease); transform-origin: 200px 128px; }
+        .fatia.ativo { opacity: 1; transform: scale(1.07); }
+        .roda text { font-size: 10px; font-weight: 600; fill: #6a7889; transition: fill .4s ease; }
+        .roda text.ativo { fill: var(--texto); font-weight: 800; }
+        .oposicao { stroke: #c4ced8; stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; transition: opacity .5s ease; }
+        .oposicao.ativo { opacity: 1; stroke: var(--navy); animation: flui-roda 1s linear infinite; }
+        @keyframes flui-roda { to { stroke-dashoffset: -18; } }
+
+        /* ---------- PVQ C: bússola ---------- */
+        .bussola { position: absolute; left: 50%; top: 14px; width: 210px; height: 210px; translate: -50% 0; }
+        .bussola svg { width: 100%; height: 100%; }
+        .bq { opacity: .3; transition: opacity .5s ease; }
+        .bq.ativo { opacity: 1; }
+        .agulha { transform-origin: 105px 105px; transition: transform 1s cubic-bezier(.34, 1.45, .5, 1); }
+        .bq-icone { position: absolute; translate: -50% -50%; color: #fff; font-size: 1.35rem; pointer-events: none; }
+
+        /* ---------- Eneagrama A: símbolo ---------- */
+        .simbolo { width: 100%; height: 222px; margin-top: 4px; }
+        .en-linha { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1500; stroke-dashoffset: 1500; /* maior que o contorno das ligações (cerca de 1425) */ animation: traca 2.8s ease forwards; }
+        .en-linha.triangulo { stroke: #d9b45c; }
+        .en-linha.hexade { stroke: #9fb0c2; animation-delay: .6s; }
+        @keyframes traca { to { stroke-dashoffset: 0; } }
+        .en-num circle { stroke: #fff; stroke-width: 3; transition: transform .45s var(--ease); transform-box: fill-box; transform-origin: center; }
+        .en-num text { fill: #fff; font-size: 17px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+        .en-num.ativo circle { transform: scale(1.3); }
+
+        /* ---------- Eneagrama B: três centros ---------- */
+        .anel { position: absolute; left: 50%; top: 8px; width: 212px; height: 212px; translate: -50% 0; }
+        .anel svg { width: 100%; height: 100%; }
+        .arco { fill: none; stroke-width: 26; stroke-linecap: round; opacity: .28; transition: opacity .5s ease, stroke-width .5s var(--ease); }
+        .arco.ativo { opacity: 1; stroke-width: 34; }
+        .anel text { fill: #fff; font-size: 13px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+        .anel-centro { position: absolute; left: 50%; top: 50%; width: 120px; translate: -50% -50%; text-align: center; font-size: .78rem; color: var(--texto-2); }
+        .anel-centro strong { display: block; font-size: 1rem; color: var(--lc); }
+
+        /* ---------- Eneagrama C: carrossel dos nove tipos ---------- */
+        .trilha { position: absolute; left: 0; top: 34px; display: flex; gap: 14px; transition: transform .8s var(--ease); }
+        .tipo {
+            width: 176px;
+            height: 196px;
+            flex: none;
+            padding: 16px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid var(--borda);
+            box-shadow: 0 8px 20px rgba(0, 24, 50, .06);
+            opacity: .45;
+            transform: scale(.9);
+            transition: opacity .6s ease, transform .6s var(--ease), box-shadow .6s ease;
+        }
+        .tipo.ativo { opacity: 1; transform: scale(1); box-shadow: 0 18px 34px color-mix(in srgb, var(--c) 28%, transparent); }
+        .tipo b { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--c); color: #fff; font-size: 1.3rem; }
+        .tipo small { display: inline-block; margin-top: 10px; padding: .1rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 10%, #fff); color: var(--c); font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+        .tipo strong { display: block; margin-top: 6px; font-size: .98rem; }
+        .tipo span { display: block; margin-top: 4px; font-size: .78rem; color: var(--texto-2); }
+
+        /* ---------- Pausa e movimento reduzido ---------- */
+        body.pausado *, body.pausado *::before, body.pausado *::after { animation-play-state: paused !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .en-linha { animation: none; stroke-dashoffset: 0; }
+        }
+
+        .rodape { padding: 40px 0 50px; color: var(--texto-2); font-size: .88rem; }
+        @media (max-width: 420px) {
+            .grade { grid-template-columns: 1fr; }
+            .secao > .container > p { margin-left: 0; }
+            .b5-linha { grid-template-columns: 28px 88px 1fr; }
+            .b5-regua { margin-left: 126px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topo">
+    <div class="container">
+        <div class="topo-linha">
+            <img src="../static/imagens/integra_Branco.svg" alt="Integra">
+            <button class="pausar" type="button" id="pausar"><i class="bi bi-pause-fill" aria-hidden="true"></i><span>Pausar animações</span></button>
+        </div>
+        <h1>Animações dos mapeamentos</h1>
+        <p>Três opções para cada mapeamento. Todas rodam sozinhas, em loop, num lugar fixo da página, e usam os textos e as cores das próprias páginas do Integra. Escolha as que fazem mais sentido para levar ao site.</p>
+        <nav class="atalhos" aria-label="Mapeamentos">
+            <a href="#disc" style="--c:#b83c3c">DISC</a>
+            <a href="#big-five" style="--c:#7956a8">Big Five</a>
+            <a href="#pvq" style="--c:#26805c">PVQ</a>
+            <a href="#eneagrama" style="--c:#a34e39">Eneagrama</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- ===================== DISC ===================== -->
+    <section class="secao" id="disc" style="--c:#b83c3c">
+        <div class="container">
+            <div class="secao-titulo"><span class="selo"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></span><h2>DISC: perfil comportamental</h2></div>
+            <p>Mostrar que o DISC olha para quatro tendências de comportamento e que cada pessoa tem uma combinação delas.</p>
+            <div class="grade">
+
+                <article class="opcao" style="--c:#b83c3c">
+                    <span class="rotulo">Opção A</span>
+                    <h3>Os quatro perfis, um de cada vez</h3>
+                    <p class="entende">A pessoa vê os quatro quadrantes e cada um acende com o seu significado.</p>
+                    <div class="palco">
+                        <div class="dq-grade">
+                            <div class="dq" data-i="0" style="--c:#b83c3c"><b>D</b><span>Dominância</span></div>
+                            <div class="dq" data-i="1" style="--c:#9b7416"><b>I</b><span>Influência</span></div>
+                            <div class="dq" data-i="3" style="--c:#3264a2"><b>C</b><span>Conformidade</span></div>
+                            <div class="dq" data-i="2" style="--c:#26805c"><b>S</b><span>Estabilidade</span></div>
+                        </div>
+                        <div class="legenda" id="disc-a-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Hero da página do DISC, no lugar dos quadrantes parados.</p>
+                </article>
+
+                <article class="opcao" style="--c:#b83c3c">
+                    <span class="rotulo">Opção B</span>
+                    <h3>Cada perfil é uma combinação</h3>
+                    <p class="entende">Um losango muda de forma: as quatro dimensões estão sempre presentes, em intensidades diferentes.</p>
+                    <div class="palco">
+                        <svg class="radar" id="disc-b" viewBox="0 0 300 300" aria-hidden="true"></svg>
+                        <div class="legenda"><strong>Nenhum perfil é melhor que outro</strong><span>Todas as dimensões podem estar presentes em diferentes intensidades.</span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “Conheça os quatro perfis comportamentais DISC”.</p>
+                </article>
+
+                <article class="opcao" style="--c:#b83c3c">
+                    <span class="rotulo">Opção C</span>
+                    <h3>Diante de um desafio</h3>
+                    <p class="entende">O mesmo desafio no centro e a forma como cada perfil tende a responder a ele.</p>
+                    <div class="palco" id="disc-c">
+                        <svg class="dc-linhas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <line x1="50" y1="38" x2="18" y2="16" style="--c:#b83c3c"/>
+                            <line x1="50" y1="38" x2="82" y2="16" style="--c:#9b7416"/>
+                            <line x1="50" y1="38" x2="82" y2="62" style="--c:#26805c"/>
+                            <line x1="50" y1="38" x2="18" y2="62" style="--c:#3264a2"/>
+                        </svg>
+                        <div class="dc-centro"><span><i class="bi bi-flag-fill" aria-hidden="true"></i>Desafio</span></div>
+                        <div class="dc-no" style="--c:#b83c3c;left:18%;top:16%"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><b>D</b></div>
+                        <div class="dc-no" style="--c:#9b7416;left:82%;top:16%"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i><b>I</b></div>
+                        <div class="dc-no" style="--c:#26805c;left:82%;top:62%"><i class="bi bi-people-fill" aria-hidden="true"></i><b>S</b></div>
+                        <div class="dc-no" style="--c:#3264a2;left:18%;top:62%"><i class="bi bi-search" aria-hidden="true"></i><b>C</b></div>
+                        <div class="legenda" id="disc-c-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “Para que serve o mapeamento DISC?”.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== BIG FIVE ===================== -->
+    <section class="secao" id="big-five" style="--c:#7956a8">
+        <div class="container">
+            <div class="secao-titulo"><span class="selo"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span><h2>Big Five: os cinco grandes fatores</h2></div>
+            <p>Mostrar que o Big Five não coloca a pessoa num tipo: cada um dos cinco fatores tem uma intensidade, de menor a maior.</p>
+            <div class="grade">
+
+                <article class="opcao" style="--c:#7956a8">
+                    <span class="rotulo">Opção A</span>
+                    <h3>Cinco intensidades</h3>
+                    <p class="entende">Cinco controles deslizam entre “menor” e “maior”, cada um no seu ritmo.</p>
+                    <div class="palco">
+                        <div class="b5-lista">
+                            <div class="b5-regua"><span>menor</span><span>maior</span></div>
+                            <div class="b5-linha" style="--c:#7956a8;--d:4.6s;--atraso:-1s;--de:20%;--ate:85%"><b>O</b><span>Abertura</span><div class="trilho"><i></i></div></div>
+                            <div class="b5-linha" style="--c:#3264a2;--d:5.4s;--atraso:-3s;--de:35%;--ate:75%"><b>C</b><span>Conscienciosidade</span><div class="trilho"><i></i></div></div>
+                            <div class="b5-linha" style="--c:#a87921;--d:3.8s;--atraso:-2s;--de:12%;--ate:70%"><b>E</b><span>Extroversão</span><div class="trilho"><i></i></div></div>
+                            <div class="b5-linha" style="--c:#26805c;--d:6s;--atraso:-4s;--de:45%;--ate:92%"><b>A</b><span>Amabilidade</span><div class="trilho"><i></i></div></div>
+                            <div class="b5-linha" style="--c:#b85c48;--d:5s;--atraso:-.5s;--de:10%;--ate:60%"><b>N</b><span>Neuroticismo</span><div class="trilho"><i></i></div></div>
+                        </div>
+                        <div class="legenda"><strong>Não é um tipo, é uma combinação</strong><span>O que varia é a intensidade com que cada fator se manifesta.</span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Hero da página do Big Five, no lugar da lista parada.</p>
+                </article>
+
+                <article class="opcao" style="--c:#7956a8">
+                    <span class="rotulo">Opção B</span>
+                    <h3>O pentágono da personalidade</h3>
+                    <p class="entende">Um pentágono muda de forma mostrando combinações diferentes dos cinco fatores.</p>
+                    <div class="palco">
+                        <svg class="radar" id="b5-b" viewBox="0 0 300 300" aria-hidden="true"></svg>
+                        <div class="legenda"><strong>Combinações individuais</strong><span>Todas as pessoas têm os cinco fatores, em intensidades diferentes.</span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Ao lado de “O que é o teste Big Five?”.</p>
+                </article>
+
+                <article class="opcao" style="--c:#7956a8">
+                    <span class="rotulo">Opção C</span>
+                    <h3>O-C-E-A-N, letra por letra</h3>
+                    <p class="entende">As iniciais da sigla OCEAN se destacam uma a uma, com o nome e o significado.</p>
+                    <div class="palco" id="b5-c">
+                        <div class="oc-letras">
+                            <div class="oc" style="--c:#7956a8">O</div>
+                            <div class="oc" style="--c:#3264a2">C</div>
+                            <div class="oc" style="--c:#a87921">E</div>
+                            <div class="oc" style="--c:#26805c">A</div>
+                            <div class="oc" style="--c:#b85c48">N</div>
+                        </div>
+                        <div class="oc-nome" id="b5-c-nome"></div>
+                        <div class="legenda" id="b5-c-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “As cinco dimensões da personalidade Big Five”.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PVQ ===================== -->
+    <section class="secao" id="pvq" style="--c:#26805c">
+        <div class="container">
+            <div class="secao-titulo"><span class="selo"><i class="bi bi-compass" aria-hidden="true"></i></span><h2>PVQ: valores pessoais</h2></div>
+            <p>Mostrar que os valores formam um círculo: vizinhos se complementam, opostos podem entrar em tensão, e valores diferentes podem conviver.</p>
+            <div class="grade">
+
+                <article class="opcao" style="--c:#26805c">
+                    <span class="rotulo">Opção A</span>
+                    <h3>O círculo dos dez valores</h3>
+                    <p class="entende">Uma luz percorre os dez valores e depois liga os lados opostos do círculo.</p>
+                    <div class="palco">
+                        <svg class="roda" id="pvq-a" viewBox="0 0 400 256" aria-hidden="true"></svg>
+                        <div class="legenda" id="pvq-a-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “Conheça os dez valores humanos básicos”.</p>
+                </article>
+
+                <article class="opcao" style="--c:#26805c">
+                    <span class="rotulo">Opção B</span>
+                    <h3>A balança das prioridades</h3>
+                    <p class="entende">Dois valores na balança: ela oscila e se equilibra, porque os dois podem coexistir.</p>
+                    <div class="palco">
+                        <svg id="pvq-b" viewBox="0 0 400 240" style="width:100%;height:240px" aria-hidden="true">
+                            <polygon points="200,70 178,212 222,212" fill="#dfe6ed"/>
+                            <rect x="150" y="210" width="100" height="10" rx="5" fill="#cfd8e1"/>
+                            <g id="pvq-b-viga"><rect x="58" y="66" width="284" height="8" rx="4" fill="#001832"/></g>
+                            <circle cx="200" cy="70" r="9" fill="#cb9237"/>
+                            <g id="pvq-b-esq">
+                                <line x1="0" y1="0" x2="-34" y2="62" stroke="#9fb0c2" stroke-width="1.5"/>
+                                <line x1="0" y1="0" x2="34" y2="62" stroke="#9fb0c2" stroke-width="1.5"/>
+                                <rect x="-62" y="60" width="124" height="38" rx="19" id="pvq-b-esq-prato"/>
+                                <text x="0" y="79" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="13" font-weight="700" id="pvq-b-esq-texto"></text>
+                            </g>
+                            <g id="pvq-b-dir">
+                                <line x1="0" y1="0" x2="-34" y2="62" stroke="#9fb0c2" stroke-width="1.5"/>
+                                <line x1="0" y1="0" x2="34" y2="62" stroke="#9fb0c2" stroke-width="1.5"/>
+                                <rect x="-62" y="60" width="124" height="38" rx="19" id="pvq-b-dir-prato"/>
+                                <text x="0" y="79" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="13" font-weight="700" id="pvq-b-dir-texto"></text>
+                            </g>
+                        </svg>
+                        <div class="legenda"><strong>Valores diferentes podem coexistir</strong><span>O mapeamento ajuda a refletir sobre a importância relativa de cada prioridade.</span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Junto do aviso “Valores diferentes podem coexistir”.</p>
+                </article>
+
+                <article class="opcao" style="--c:#26805c">
+                    <span class="rotulo">Opção C</span>
+                    <h3>A bússola das quatro dimensões</h3>
+                    <p class="entende">Uma agulha aponta para cada grande dimensão dos valores e mostra o que ela valoriza.</p>
+                    <div class="palco">
+                        <div class="bussola">
+                            <svg viewBox="0 0 210 210" aria-hidden="true">
+                                <path class="bq" data-i="0" d="M105,105 L5,105 A100,100 0 0 1 105,5 Z" fill="#3264a2"/>
+                                <path class="bq" data-i="1" d="M105,105 L105,5 A100,100 0 0 1 205,105 Z" fill="#26805c"/>
+                                <path class="bq" data-i="2" d="M105,105 L205,105 A100,100 0 0 1 105,205 Z" fill="#7956a8"/>
+                                <path class="bq" data-i="3" d="M105,105 L105,205 A100,100 0 0 1 5,105 Z" fill="#946b20"/>
+                                <circle cx="105" cy="105" r="100" fill="none" stroke="#fff" stroke-width="4"/>
+                                <line x1="5" y1="105" x2="205" y2="105" stroke="#fff" stroke-width="4"/>
+                                <line x1="105" y1="5" x2="105" y2="205" stroke="#fff" stroke-width="4"/>
+                                <g class="agulha" id="pvq-c-agulha">
+                                    <polygon points="105,30 113,105 97,105" fill="#001832"/>
+                                    <polygon points="105,180 113,105 97,105" fill="#cfd8e1"/>
+                                </g>
+                                <circle cx="105" cy="105" r="10" fill="#cb9237" stroke="#fff" stroke-width="3"/>
+                            </svg>
+                            <i class="bi bi-compass bq-icone" style="left:27%;top:27%" aria-hidden="true"></i>
+                            <i class="bi bi-heart bq-icone" style="left:73%;top:27%" aria-hidden="true"></i>
+                            <i class="bi bi-shield-check bq-icone" style="left:73%;top:73%" aria-hidden="true"></i>
+                            <i class="bi bi-trophy bq-icone" style="left:27%;top:73%" aria-hidden="true"></i>
+                        </div>
+                        <div class="legenda" id="pvq-c-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Hero da página do PVQ, no lugar dos quatro quadros parados.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== ENEAGRAMA ===================== -->
+    <section class="secao" id="eneagrama" style="--c:#a34e39">
+        <div class="container">
+            <div class="secao-titulo"><span class="selo"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><h2>Eneagrama: motivações</h2></div>
+            <p>Mostrar os nove tipos, como eles se ligam no símbolo e como se organizam em três centros.</p>
+            <div class="grade">
+
+                <article class="opcao" style="--c:#a34e39">
+                    <span class="rotulo">Opção A</span>
+                    <h3>O símbolo ganhando vida</h3>
+                    <p class="entende">O símbolo se desenha, pontos de luz percorrem as ligações e cada tipo se apresenta.</p>
+                    <div class="palco">
+                        <svg class="simbolo" id="en-a" viewBox="0 0 400 400" aria-hidden="true">
+                            <circle cx="200" cy="200" r="150" fill="none" stroke="#dfe6ed" stroke-width="2"/>
+                            <path id="en-triangulo" class="en-linha triangulo" d="M200,50 L329.9,275 L70.1,275 Z"/>
+                            <path id="en-hexade" class="en-linha hexade" d="M296.4,85.1 L251.3,341 L347.7,174 L103.6,85.1 L148.7,341 L52.3,174 Z"/>
+                            <circle r="6" fill="#cb9237"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#en-triangulo"/></animateMotion></circle>
+                            <circle r="6" fill="#016257"><animateMotion dur="11s" repeatCount="indefinite"><mpath href="#en-hexade"/></animateMotion></circle>
+                            <g class="en-num" data-k="9"><circle cx="200" cy="50" r="22" fill="#a34e39"/><text x="200" y="50">9</text></g>
+                            <g class="en-num" data-k="1"><circle cx="296.4" cy="85.1" r="22" fill="#a34e39"/><text x="296.4" y="85.1">1</text></g>
+                            <g class="en-num" data-k="2"><circle cx="347.7" cy="174" r="22" fill="#26805c"/><text x="347.7" y="174">2</text></g>
+                            <g class="en-num" data-k="3"><circle cx="329.9" cy="275" r="22" fill="#26805c"/><text x="329.9" y="275">3</text></g>
+                            <g class="en-num" data-k="4"><circle cx="251.3" cy="341" r="22" fill="#26805c"/><text x="251.3" y="341">4</text></g>
+                            <g class="en-num" data-k="5"><circle cx="148.7" cy="341" r="22" fill="#3264a2"/><text x="148.7" y="341">5</text></g>
+                            <g class="en-num" data-k="6"><circle cx="70.1" cy="275" r="22" fill="#3264a2"/><text x="70.1" y="275">6</text></g>
+                            <g class="en-num" data-k="7"><circle cx="52.3" cy="174" r="22" fill="#3264a2"/><text x="52.3" y="174">7</text></g>
+                            <g class="en-num" data-k="8"><circle cx="103.6" cy="85.1" r="22" fill="#a34e39"/><text x="103.6" y="85.1">8</text></g>
+                        </svg>
+                        <div class="legenda" id="en-a-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Hero do Eneagrama, no lugar do símbolo parado.</p>
+                </article>
+
+                <article class="opcao" style="--c:#a34e39">
+                    <span class="rotulo">Opção B</span>
+                    <h3>Os três centros</h3>
+                    <p class="entende">O anel se divide em três centros; cada um acende com seus tipos e o que ele representa.</p>
+                    <div class="palco">
+                        <div class="anel">
+                            <svg viewBox="0 0 300 300" aria-hidden="true">
+                                <path class="arco" data-i="0" d="M57.7,90.1 A110,110 0 0 1 242.3,90.1" stroke="#a34e39"/>
+                                <path class="arco" data-i="1" d="M248,100.1 A110,110 0 0 1 155.8,259.8" stroke="#26805c"/>
+                                <path class="arco" data-i="2" d="M144.2,259.8 A110,110 0 0 1 52,100.1" stroke="#3264a2"/>
+                                <text x="150" y="40">9</text><text x="220.7" y="65.7">1</text><text x="79.3" y="65.7">8</text>
+                                <text x="258.3" y="130.9">2</text><text x="245.3" y="205">3</text><text x="187.6" y="253.4">4</text>
+                                <text x="112.4" y="253.4">5</text><text x="54.7" y="205">6</text><text x="41.7" y="130.9">7</text>
+                            </svg>
+                            <div class="anel-centro" id="en-b-centro"><strong></strong><span></span></div>
+                        </div>
+                        <div class="legenda" id="en-b-legenda"><strong></strong><span></span></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “Os três centros do Eneagrama”.</p>
+                </article>
+
+                <article class="opcao" style="--c:#a34e39">
+                    <span class="rotulo">Opção C</span>
+                    <h3>Os nove tipos em sequência</h3>
+                    <p class="entende">Os tipos passam como cartões, cada um com seu centro, nome e o que o move.</p>
+                    <div class="palco" id="en-c">
+                        <div class="trilha" id="en-c-trilha"></div>
+                    </div>
+                    <p class="uso"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Seção “Conheça os nove tipos do Eneagrama”, acima dos cartões.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <div class="container">
+        Página de propostas, fora do menu e da busca. As animações param quando o sistema pede menos movimento, e o botão no topo pausa todas.
+    </div>
+</footer>
+
+<script>
+(function () {
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pausado = false;
+
+    // Troca o texto de uma legenda com uma entrada suave.
+    function legenda(el, titulo, texto, cor) {
+        if (!el) return;
+        el.querySelector("strong").textContent = titulo;
+        el.querySelector("span").textContent = texto;
+        if (cor) el.style.setProperty("--lc", cor);
+        el.classList.remove("entra");
+        void el.offsetWidth;
+        el.classList.add("entra");
+    }
+
+    // Roda os passos de uma animação em sequência; para enquanto estiver pausado.
+    function ciclo(total, intervalo, passo) {
+        var i = 0;
+        passo(0);
+        setInterval(function () {
+            if (pausado) return;
+            i = (i + 1) % total;
+            passo(i);
+        }, intervalo);
+    }
+
+    // ---------- DISC ----------
+    var disc = [
+        { l: "D", n: "Dominância", t: "Resultados, iniciativa e desafios.", r: "Iniciativa diante de desafios.", c: "#b83c3c" },
+        { l: "I", n: "Influência", t: "Comunicação, entusiasmo e relacionamento.", r: "Entusiasmo diante de novas ideias.", c: "#9b7416" },
+        { l: "S", n: "Estabilidade", t: "Cooperação, equilíbrio e constância.", r: "Escuta e disposição para cooperar.", c: "#26805c" },
+        { l: "C", n: "Conformidade", t: "Precisão, análise e qualidade.", r: "Análise cuidadosa das informações.", c: "#3264a2" }
+    ];
+    var quadros = document.querySelectorAll(".dq");
+    ciclo(4, 2400, function (i) {
+        quadros.forEach(function (q) { q.classList.toggle("ativo", +q.dataset.i === i); });
+        legenda(document.getElementById("disc-a-legenda"), disc[i].n, disc[i].t, disc[i].c);
+    });
+
+    var nos = document.querySelectorAll("#disc-c .dc-no"), linhas = document.querySelectorAll("#disc-c line");
+    ciclo(4, 2400, function (i) {
+        nos.forEach(function (n, k) { n.classList.toggle("ativo", k === i); });
+        linhas.forEach(function (l, k) { l.classList.toggle("ativo", k === i); });
+        legenda(document.getElementById("disc-c-legenda"), disc[i].n, disc[i].r, disc[i].c);
+    });
+
+    // Radar que muda de forma entre perfis de exemplo (DISC e Big Five).
+    function radar(svg, eixos, perfis) {
+        var cx = 150, cy = 150, r = 100, n = eixos.length, h = "";
+        function ponto(k, v) {
+            var a = -Math.PI / 2 + k * 2 * Math.PI / n;
+            return [(cx + r * v * Math.cos(a)).toFixed(1), (cy + r * v * Math.sin(a)).toFixed(1)];
+        }
+        function forma(v) { return v.map(function (x, k) { return ponto(k, x).join(","); }).join(" "); }
+        [1 / 3, 2 / 3, 1].forEach(function (f) { h += '<polygon class="rd-grade" points="' + forma(eixos.map(function () { return f; })) + '"/>'; });
+        eixos.forEach(function (e, k) { var p = ponto(k, 1); h += '<line class="rd-eixo" x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '"/>'; });
+        // Cada perfil fica parado 60% do tempo dele e muda de forma nos outros 40%.
+        var formas = perfis.map(forma), valores = [], tempos = [];
+        formas.forEach(function (f, i) {
+            valores.push(f, f);
+            tempos.push((i / formas.length).toFixed(4), ((i + .6) / formas.length).toFixed(4));
+        });
+        valores.push(formas[0]);
+        tempos.push("1");
+        var curvas = valores.slice(1).map(function () { return ".6 0 .4 1"; }).join(";");
+        h += '<polygon class="rd-forma" points="' + formas[0] + '"><animate attributeName="points" dur="' + (formas.length * 2.8) +
+            's" repeatCount="indefinite" values="' + valores.join(";") + '" keyTimes="' + tempos.join(";") +
+            '" calcMode="spline" keySplines="' + curvas + '"/></polygon>';
+        eixos.forEach(function (e, k) {
+            var p = ponto(k, 1.22);
+            h += '<g class="rd-rotulo"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" fill="' + e.c + '"/><text x="' + p[0] + '" y="' + p[1] + '">' + e.l + "</text></g>";
+        });
+        svg.innerHTML = h;
+    }
+    radar(document.getElementById("disc-b"),
+        disc.map(function (d) { return { l: d.l, c: d.c }; }),
+        [[.9, .5, .3, .6], [.4, .9, .6, .3], [.3, .5, .9, .7], [.6, .3, .5, .95]]);
+
+    // ---------- Big Five ----------
+    var b5 = [
+        { l: "O", n: "Abertura à experiência", t: "Curiosidade, criatividade e exploração.", c: "#7956a8" },
+        { l: "C", n: "Conscienciosidade", t: "Organização, disciplina e responsabilidade.", c: "#3264a2" },
+        { l: "E", n: "Extroversão", t: "Energia, sociabilidade e expressão.", c: "#a87921" },
+        { l: "A", n: "Amabilidade", t: "Cooperação, empatia e consideração.", c: "#26805c" },
+        { l: "N", n: "Neuroticismo", t: "Sensibilidade e reatividade emocional.", c: "#b85c48" }
+    ];
+    radar(document.getElementById("b5-b"),
+        b5.map(function (d) { return { l: d.l, c: d.c }; }),
+        [[.85, .5, .7, .6, .35], [.5, .9, .35, .75, .5], [.65, .4, .9, .5, .6], [.4, .7, .5, .95, .3]]);
+
+    var letras = document.querySelectorAll("#b5-c .oc"), nome = document.getElementById("b5-c-nome");
+    ciclo(5, 2200, function (i) {
+        letras.forEach(function (l, k) { l.classList.toggle("ativo", k === i); });
+        nome.textContent = b5[i].n;
+        nome.style.setProperty("--lc", b5[i].c);
+        legenda(document.getElementById("b5-c-legenda"), b5[i].l + " de OCEAN", b5[i].t, b5[i].c);
+    });
+
+    // ---------- PVQ ----------
+    var grupos = {
+        abertura: { n: "Abertura à mudança", c: "#3264a2" },
+        autopromocao: { n: "Autopromoção", c: "#946b20" },
+        conservacao: { n: "Conservação", c: "#7956a8" },
+        autotranscendencia: { n: "Autotranscendência", c: "#26805c" },
+        hedonismo: { n: "Abertura à mudança e Autopromoção", c: "#a05b32" }
+    };
+    var valoresPvq = [
+        ["Autodeterminação", "abertura"], ["Estimulação", "abertura"], ["Hedonismo", "hedonismo"],
+        ["Realização", "autopromocao"], ["Poder", "autopromocao"], ["Segurança", "conservacao"],
+        ["Conformidade", "conservacao"], ["Tradição", "conservacao"], ["Benevolência", "autotranscendencia"],
+        ["Universalismo", "autotranscendencia"]
+    ];
+    (function () {
+        var svg = document.getElementById("pvq-a"), cx = 200, cy = 128, ri = 34, re = 80, h = "";
+        function p(raio, graus) { var a = graus * Math.PI / 180; return [(cx + raio * Math.cos(a)).toFixed(1), (cy + raio * Math.sin(a)).toFixed(1)]; }
+        valoresPvq.forEach(function (v, i) {
+            var meio = -90 + i * 36, a0 = meio - 17, a1 = meio + 17;
+            var d = "M" + p(re, a0) + " A" + re + "," + re + " 0 0 1 " + p(re, a1) + " L" + p(ri, a1) + " A" + ri + "," + ri + " 0 0 0 " + p(ri, a0) + " Z";
+            h += '<path class="fatia" data-i="' + i + '" d="' + d + '" fill="' + grupos[v[1]].c + '"/>';
+            var t = p(re + 10, meio), cos = Math.cos(meio * Math.PI / 180);
+            var ancora = cos > .3 ? "start" : cos < -.3 ? "end" : "middle";
+            var dy = Math.sin(meio * Math.PI / 180) < -.8 ? -4 : Math.sin(meio * Math.PI / 180) > .8 ? 10 : 3;
+            h += '<text data-i="' + i + '" x="' + t[0] + '" y="' + (+t[1] + dy) + '" text-anchor="' + ancora + '">' + v[0] + "</text>";
+        });
+        // Linhas entre os lados opostos do círculo.
+        var o1 = [p(70, -90 + .5 * 36), p(70, -90 + 6 * 36)], o2 = [p(70, -90 + 3.5 * 36), p(70, -90 + 8.5 * 36)];
+        h += '<line class="oposicao" id="pvq-o1" x1="' + o1[0][0] + '" y1="' + o1[0][1] + '" x2="' + o1[1][0] + '" y2="' + o1[1][1] + '"/>';
+        h += '<line class="oposicao" id="pvq-o2" x1="' + o2[0][0] + '" y1="' + o2[0][1] + '" x2="' + o2[1][0] + '" y2="' + o2[1][1] + '"/>';
+        h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (ri - 4) + '" fill="#fff"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#001832">Valores</text>';
+        svg.innerHTML = h;
+
+        var passos = valoresPvq.map(function (v, i) { return { tipo: "valor", i: i }; }).concat([{ tipo: "o1" }, { tipo: "o1" }, { tipo: "o2" }, { tipo: "o2" }]);
+        var leg = document.getElementById("pvq-a-legenda");
+        ciclo(passos.length, 1500, function (k) {
+            var s = passos[k];
+            svg.querySelectorAll(".fatia, text[data-i]").forEach(function (el) {
+                var i = +el.dataset.i;
+                var acende = s.tipo === "valor" ? i === s.i :
+                    s.tipo === "o1" ? ["abertura", "conservacao"].indexOf(valoresPvq[i][1]) >= 0 :
+                    ["autopromocao", "autotranscendencia"].indexOf(valoresPvq[i][1]) >= 0;
+                el.classList.toggle("ativo", acende);
+            });
+            svg.querySelector("#pvq-o1").classList.toggle("ativo", s.tipo === "o1");
+            svg.querySelector("#pvq-o2").classList.toggle("ativo", s.tipo === "o2");
+            var anterior = passos[(k + passos.length - 1) % passos.length];
+            if (s.tipo === "valor") {
+                var g = grupos[valoresPvq[s.i][1]];
+                legenda(leg, valoresPvq[s.i][0], g.n, g.c);
+            } else if (anterior.tipo !== s.tipo) {
+                legenda(leg, s.tipo === "o1" ? "Abertura à mudança × Conservação" : "Autopromoção × Autotranscendência",
+                    "Lados opostos do círculo: prioridades que podem entrar em tensão.", "#001832");
+            }
+        });
+    })();
+
+    // Balança: oscila e se equilibra; a cada volta troca o par de valores.
+    (function () {
+        var pares = [
+            [["Autonomia", "#3264a2"], ["Segurança", "#7956a8"]],
+            [["Realização pessoal", "#946b20"], ["Bem-estar coletivo", "#26805c"]]
+        ];
+        var viga = document.getElementById("pvq-b-viga"), esq = document.getElementById("pvq-b-esq"), dir = document.getElementById("pvq-b-dir");
+        var par = -1, inicio = 0, decorrido = 0, ultimo = 0, volta = 7000;
+        function trocar() {
+            par = (par + 1) % pares.length;
+            document.getElementById("pvq-b-esq-prato").setAttribute("fill", pares[par][0][1]);
+            document.getElementById("pvq-b-dir-prato").setAttribute("fill", pares[par][1][1]);
+            document.getElementById("pvq-b-esq-texto").textContent = pares[par][0][0];
+            document.getElementById("pvq-b-dir-texto").textContent = pares[par][1][0];
+        }
+        function desenhar(t) {
+            var s = t / 1000;
+            var graus = reduzido ? 0 : 13 * Math.exp(-s / 1.5) * Math.sin(s * 2.6 + .6);
+            var a = graus * Math.PI / 180, L = 138;
+            viga.setAttribute("transform", "rotate(" + graus.toFixed(2) + " 200 70)");
+            esq.setAttribute("transform", "translate(" + (200 - L * Math.cos(a)).toFixed(1) + " " + (70 - L * Math.sin(a)).toFixed(1) + ")");
+            dir.setAttribute("transform", "translate(" + (200 + L * Math.cos(a)).toFixed(1) + " " + (70 + L * Math.sin(a)).toFixed(1) + ")");
+        }
+        function quadro(agora) {
+            if (!ultimo) ultimo = agora;
+            if (!pausado) decorrido += agora - ultimo;
+            ultimo = agora;
+            if (decorrido >= volta || par < 0) { decorrido = 0; trocar(); }
+            desenhar(decorrido);
+            requestAnimationFrame(quadro);
+        }
+        trocar();
+        desenhar(0);
+        requestAnimationFrame(quadro);
+    })();
+
+    // Bússola: a agulha gira até cada dimensão.
+    (function () {
+        var dims = [
+            { n: "Abertura à mudança", t: "Autonomia, liberdade e exploração.", c: "#3264a2", g: -45 },
+            { n: "Autotranscendência", t: "Cooperação, cuidado e bem-estar coletivo.", c: "#26805c", g: 45 },
+            { n: "Conservação", t: "Segurança, estabilidade e continuidade.", c: "#7956a8", g: 135 },
+            { n: "Autopromoção", t: "Conquistas, influência e reconhecimento.", c: "#946b20", g: 225 }
+        ];
+        var agulha = document.getElementById("pvq-c-agulha"), partes = document.querySelectorAll(".bq");
+        ciclo(4, 2400, function (i) {
+            agulha.style.transform = "rotate(" + dims[i].g + "deg)";
+            partes.forEach(function (q) { q.classList.toggle("ativo", +q.dataset.i === i); });
+            legenda(document.getElementById("pvq-c-legenda"), dims[i].n, dims[i].t, dims[i].c);
+        });
+    })();
+
+    // ---------- Eneagrama ----------
+    var centros = {
+        instintivo: { n: "Centro instintivo", c: "#a34e39" },
+        emocional: { n: "Centro emocional", c: "#26805c" },
+        mental: { n: "Centro mental", c: "#3264a2" }
+    };
+    var tipos = [
+        [1, "O Reformador", "Integridade, responsabilidade e aperfeiçoamento.", "instintivo"],
+        [2, "O Prestativo", "Cuidado, conexão e contribuição.", "emocional"],
+        [3, "O Realizador", "Conquistas, desempenho e reconhecimento.", "emocional"],
+        [4, "O Individualista", "Autenticidade, identidade e expressão.", "emocional"],
+        [5, "O Investigador", "Conhecimento, compreensão e autonomia.", "mental"],
+        [6, "O Leal", "Segurança, confiança e responsabilidade.", "mental"],
+        [7, "O Entusiasta", "Liberdade, possibilidades e experiências.", "mental"],
+        [8, "O Desafiador", "Autonomia, força e proteção.", "instintivo"],
+        [9, "O Pacificador", "Harmonia, estabilidade e compreensão.", "instintivo"]
+    ];
+    var numeros = document.querySelectorAll("#en-a .en-num");
+    ciclo(9, 2000, function (i) {
+        numeros.forEach(function (g) { g.classList.toggle("ativo", +g.dataset.k === tipos[i][0]); });
+        legenda(document.getElementById("en-a-legenda"), "Tipo " + tipos[i][0] + " — " + tipos[i][1], tipos[i][2], centros[tipos[i][3]].c);
+    });
+
+    var trioCentros = [
+        { n: "Centro instintivo", tipos: "Tipos 8, 9 e 1", t: "Relacionado à ação, autonomia, limites, controle e à maneira de lidar com o ambiente.", c: "#a34e39" },
+        { n: "Centro emocional", tipos: "Tipos 2, 3 e 4", t: "Relacionado à identidade, aos relacionamentos, à imagem pessoal e à necessidade de reconhecimento.", c: "#26805c" },
+        { n: "Centro mental", tipos: "Tipos 5, 6 e 7", t: "Relacionado ao pensamento, à antecipação de situações, à segurança e à busca por possibilidades.", c: "#3264a2" }
+    ];
+    var arcos = document.querySelectorAll(".arco"), meioAnel = document.getElementById("en-b-centro");
+    ciclo(3, 3200, function (i) {
+        arcos.forEach(function (a) { a.classList.toggle("ativo", +a.dataset.i === i); });
+        meioAnel.querySelector("strong").textContent = trioCentros[i].n;
+        meioAnel.querySelector("span").textContent = trioCentros[i].tipos;
+        meioAnel.style.setProperty("--lc", trioCentros[i].c);
+        legenda(document.getElementById("en-b-legenda"), trioCentros[i].n, trioCentros[i].t, trioCentros[i].c);
+    });
+
+    // Carrossel: cartões dos nove tipos, o ativo vem para o centro.
+    (function () {
+        var trilha = document.getElementById("en-c-trilha"), palco = document.getElementById("en-c");
+        trilha.innerHTML = tipos.map(function (t) {
+            var c = centros[t[3]];
+            return '<div class="tipo" style="--c:' + c.c + '"><b>' + t[0] + "</b><small>" + c.n + "</small><strong>Tipo " + t[0] + " — " + t[1] + "</strong><span>" + t[2] + "</span></div>";
+        }).join("");
+        var cartoes = trilha.children;
+        ciclo(9, 2200, function (i) {
+            for (var k = 0; k < cartoes.length; k++) cartoes[k].classList.toggle("ativo", k === i);
+            var largura = cartoes[0].offsetWidth + 14;
+            trilha.style.transform = "translateX(" + ((palco.clientWidth - cartoes[0].offsetWidth) / 2 - i * largura) + "px)";
+        });
+    })();
+
+    // ---------- Pausar e retomar ----------
+    var botao = document.getElementById("pausar");
+    function pausar(sim) {
+        pausado = sim;
+        document.body.classList.toggle("pausado", sim);
+        document.querySelectorAll("svg").forEach(function (s) { if (s.pauseAnimations) sim ? s.pauseAnimations() : s.unpauseAnimations(); });
+        botao.querySelector("i").className = sim ? "bi bi-play-fill" : "bi bi-pause-fill";
+        botao.querySelector("span").textContent = sim ? "Retomar animações" : "Pausar animações";
+    }
+    botao.addEventListener("click", function () { pausar(!pausado); });
+    if (reduzido) pausar(true);
+})();
+</script>
+</body>
+</html>
