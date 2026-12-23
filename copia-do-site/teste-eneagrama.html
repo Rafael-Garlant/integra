@@ -512,10 +512,10 @@
 .js :where(.im-revela:not(.im-visivel)) { opacity: 0; }
 .js :where(.im-r-texto:not(.im-visivel)) { transform: translateY(22px); }
 .js :where(.im-r-cartao:not(.im-visivel)) { transform: translateY(36px) scale(.97); }
-.js :where(.im-r-midia:not(.im-visivel)) { transform: scale(.94); filter: blur(6px); }
+.js :where(.im-r-midia:not(.im-visivel)) { transform: scale(.94); }
 /* A transição da entrada vale até ela terminar (.im-fim); depois o bloco volta às transições dele. */
 .js .im-revela:not(.im-fim) {
-    transition: opacity .8s var(--im-ease), transform .8s var(--im-ease), filter .8s ease;
+    transition: opacity .8s var(--im-ease), transform .8s var(--im-ease);
     transition-delay: var(--im-atraso, 0ms);
 }
 
@@ -895,7 +895,7 @@ i.pf-selo::before { color: #fff; }
 
 /* ---------- Cabeçalho flutuante de vidro ---------- */
 
-header.sticky-top, header:has(> .navbar) {
+body > header {
     position: sticky !important;
     top: 0;
     z-index: 1030;
@@ -990,7 +990,8 @@ header .btn-primary::after, header .btn-gold::after {
 
 /* ---------- Botões: onda no clique ---------- */
 
-.btn { position: relative; overflow: hidden; }
+/* Botões com aparência de link (como "Esqueci minha senha") ficam fora: o recorte cortaria o texto em duas linhas. */
+.btn:not(.btn-link) { position: relative; overflow: hidden; }
 .btn-primary, .btn-premium, .btn-gold, .btn-integra { transition: transform .25s var(--iv-ease), box-shadow .25s ease, background-color .25s ease; }
 .btn-primary:hover, .btn-integra:hover { box-shadow: 0 12px 28px rgba(1, 98, 87, .28); }
 .btn-premium:hover, .btn-gold:hover { box-shadow: 0 12px 28px rgba(203, 146, 55, .35); }
@@ -1049,33 +1050,33 @@ header .btn-primary::after, header .btn-gold::after {
     box-shadow: 0 24px 60px rgba(0, 24, 50, .10);
 }
 .trust-item { padding: 12px 14px; border-radius: 18px; transition: background-color .3s ease, transform .3s var(--iv-ease); }
-.trust-item:hover { background: #eef7f4; transform: translateY(-2px); }
+@media (hover: hover) { .trust-item:hover { background: #eef7f4; transform: translateY(-2px); } }
 
 /* ---------- Home: benefícios em mosaico ---------- */
 
 @media (min-width: 992px) {
-    #beneficios .row:has(> * > .feature-card) {
+    #beneficios .im-mosaico {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 22px;
         margin: 0;
     }
-    #beneficios .row:has(> * > .feature-card) > * { width: auto; max-width: none; margin: 0; padding: 0; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(2) { grid-column: 3; grid-row: 1; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(3) { grid-column: 4; grid-row: 1; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(4) { grid-column: 3 / span 2; grid-row: 2; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(5) { grid-column: 1 / span 2; grid-row: 3; }
-    #beneficios .row:has(> * > .feature-card) > :nth-child(6) { grid-column: 3 / span 2; grid-row: 3; }
+    #beneficios .im-mosaico > * { width: auto; max-width: none; margin: 0; padding: 0; }
+    #beneficios .im-mosaico > :nth-child(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+    #beneficios .im-mosaico > :nth-child(2) { grid-column: 3; grid-row: 1; }
+    #beneficios .im-mosaico > :nth-child(3) { grid-column: 4; grid-row: 1; }
+    #beneficios .im-mosaico > :nth-child(4) { grid-column: 3 / span 2; grid-row: 2; }
+    #beneficios .im-mosaico > :nth-child(5) { grid-column: 1 / span 2; grid-row: 3; }
+    #beneficios .im-mosaico > :nth-child(6) { grid-column: 3 / span 2; grid-row: 3; }
 
     /* Cartões largos: ícone ao lado do texto. */
-    #beneficios .row > :is(:nth-child(4), :nth-child(5), :nth-child(6)) .feature-card {
+    #beneficios .im-mosaico > :is(:nth-child(4), :nth-child(5), :nth-child(6)) .feature-card {
         display: grid;
         grid-template-columns: auto 1fr;
         column-gap: 22px;
         align-content: center;
     }
-    #beneficios .row > :is(:nth-child(4), :nth-child(5), :nth-child(6)) .feature-icon { grid-row: span 2; margin-bottom: 0; }
+    #beneficios .im-mosaico > :is(:nth-child(4), :nth-child(5), :nth-child(6)) .feature-icon { grid-row: span 2; margin-bottom: 0; }
 }
 /* Cartão de destaque. */
 #beneficios .row > :nth-child(1) .feature-card {
@@ -1117,17 +1118,17 @@ header .btn-primary::after, header .btn-gold::after {
 /* ---------- Dúvidas: duas colunas e perguntas em cartões ---------- */
 
 @media (min-width: 992px) {
-    section:has(.accordion) > .container {
+    .iv-duvidas > .container {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         column-gap: 64px;
         align-items: start;
     }
-    section:has(.accordion) > .container > .section-header { grid-column: 1; grid-row: 1; margin: 0; text-align: left; }
-    section:has(.accordion) > .container > .section-header .lead,
-    section:has(.accordion) > .container > .section-header p { margin-left: 0; }
-    section:has(.accordion) > .container > .row:has(.accordion) { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-    section:has(.accordion) > .container > .row > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: none; padding: 0; }
+    .iv-duvidas > .container > .section-header { grid-column: 1; grid-row: 1; margin: 0; text-align: left; }
+    .iv-duvidas > .container > .section-header .lead,
+    .iv-duvidas > .container > .section-header p { margin-left: 0; }
+    .iv-duvidas > .container > .iv-duvidas-lista { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+    .iv-duvidas > .container > .row > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: none; padding: 0; }
 }
 .accordion { --bs-accordion-border-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .accordion .accordion-item {
@@ -1137,7 +1138,7 @@ header .btn-primary::after, header .btn-gold::after {
     background: #fff;
     transition: transform .3s var(--iv-ease), box-shadow .3s ease, border-color .3s ease, background-color .3s ease;
 }
-.accordion .accordion-item:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 24, 50, .08); }
+@media (hover: hover) { .accordion .accordion-item:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 24, 50, .08); } }
 .accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
     border-color: rgba(1, 98, 87, .35) !important;
     background: linear-gradient(180deg, #f3faf8, #ffffff 70%);
@@ -1176,10 +1177,11 @@ header .btn-primary::after, header .btn-gold::after {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
     mask-image: linear-gradient(90deg, transparent, #000 60%);
 }
-.iv-malha span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; animation: iv-mancha 16s ease-in-out infinite; }
-.iv-malha span:nth-child(1) { width: 420px; height: 420px; top: -140px; right: 10%; background: #0b8a78; }
-.iv-malha span:nth-child(2) { width: 340px; height: 340px; bottom: -160px; left: 20%; background: #cb9237; opacity: .25; animation-delay: -5s; }
-.iv-malha span:nth-child(3) { width: 260px; height: 260px; top: 30%; left: -80px; background: #2b5ea8; opacity: .3; animation-delay: -10s; }
+/* Degradê radial no lugar de filter: blur, que pesa no celular. */
+.iv-malha span { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--cor) 0%, transparent 68%); opacity: .55; animation: iv-mancha 16s ease-in-out infinite; }
+.iv-malha span:nth-child(1) { --cor: #0b8a78; width: 560px; height: 560px; top: -220px; right: 5%; }
+.iv-malha span:nth-child(2) { --cor: #cb9237; width: 460px; height: 460px; bottom: -240px; left: 15%; opacity: .35; animation-delay: -5s; }
+.iv-malha span:nth-child(3) { --cor: #2b5ea8; width: 380px; height: 380px; top: 20%; left: -140px; opacity: .4; animation-delay: -10s; }
 
 /* "O que o teste ajuda" acompanha a rolagem ao lado do texto. */
 @media (min-width: 992px) {
@@ -1208,7 +1210,7 @@ header .btn-primary::after, header .btn-gold::after {
     transition: opacity .35s ease, transform .45s var(--iv-ease);
 }
 .iv-topo.iv-mostra { opacity: 1; transform: none; pointer-events: auto; }
-.iv-topo:hover { transform: translateY(-3px); }
+@media (hover: hover) { .iv-topo:hover { transform: translateY(-3px); } }
 .iv-topo svg.iv-anel { position: absolute; inset: 0; transform: rotate(-90deg); }
 .iv-topo .iv-anel circle { fill: none; stroke-width: 3; }
 .iv-topo .iv-anel .iv-trilho { stroke: #e2e8ef; }
@@ -1218,6 +1220,21 @@ header .btn-primary::after, header .btn-gold::after {
 
 footer a { transition: color .2s ease, padding-left .25s var(--iv-ease); }
 footer a:hover { color: #f0c987 !important; padding-left: 4px; }
+
+/* ---------- Desempenho: seção fora da tela fica com as animações paradas ---------- */
+
+.iv-pausa, .iv-pausa *, .iv-pausa *::before, .iv-pausa *::after { animation-play-state: paused !important; }
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 575.98px) {
+    body > header { padding: 8px 8px 0; }
+    header .navbar { padding: 8px 12px; border-radius: 18px; }
+    .iv-topo { right: 14px; bottom: 14px; width: 46px; height: 46px; }
+    .hero { padding-bottom: 120px !important; }
+    .trust-strip { margin-top: -70px; }
+    .trust-item { flex-direction: column; justify-content: flex-start; text-align: center; gap: 6px; font-size: .84rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .iv-luz { transition: none; }
@@ -3601,6 +3618,12 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         });
     });
 
+    // ---------- Dúvidas: marca a seção e a lista para o layout em duas colunas (sem depender de :has) ----------
+    document.querySelectorAll(".accordion").forEach(function (a) {
+        var secao = a.closest("section"), linha = a.closest(".row");
+        if (secao && linha) { secao.classList.add("iv-duvidas"); linha.classList.add("iv-duvidas-lista"); }
+    });
+
     // ---------- Hero das páginas de teste: manchas de cor e trama de pontos ----------
     document.querySelectorAll(".institutional-hero").forEach(function (hero) {
         var malha = document.createElement("div");
@@ -3708,7 +3731,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
 
     // ---------- Botões: onda no clique e leve atração pelo mouse ----------
     document.addEventListener("pointerdown", function (e) {
-        var b = e.target.closest && e.target.closest(".btn");
+        var b = e.target.closest && e.target.closest(".btn:not(.btn-link)");
         if (!b) return;
         var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
         var onda = document.createElement("span");
@@ -3743,6 +3766,21 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         });
     }
 })();
+// Desempenho: animações de uma seção só rodam quando ela está perto da tela (CSS e desenhos SVG animados).
+(function () {
+    if (!("IntersectionObserver" in window)) return;
+    var secoes = document.querySelectorAll("main > section, main > div > section, body > footer");
+    var vigia = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            e.target.classList.toggle("iv-pausa", !e.isIntersecting);
+            e.target.querySelectorAll("svg").forEach(function (s) {
+                if (!s.pauseAnimations) return;
+                if (e.isIntersecting) s.unpauseAnimations(); else s.pauseAnimations();
+            });
+        });
+    }, { rootMargin: "200px 0px" });
+    secoes.forEach(function (s) { vigia.observe(s); });
+})();
     </script>
     <script id="im-anim-script">
 // Animacao do mapeamento (area so visual: os textos dela ja estao na pagina).
@@ -3765,6 +3803,8 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         passo(0);
         if (reduzido) return;
         if ("IntersectionObserver" in window) {
+            var r = alvo.getBoundingClientRect();
+            visivel = r.top < window.innerHeight && r.bottom > 0;
             new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(alvo);
         } else {
             visivel = true;
@@ -3859,10 +3899,16 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     var aoSairLoader = []; // o que espera a tela sair, como a entrada do topo da página
     var loader = document.querySelector(".im-loader");
     var inicio = Date.now();
+    // Logo completa só na primeira página da visita; nas seguintes, a tela sai rápido.
+    var minimo = 1300;
+    try {
+        if (sessionStorage.getItem("im-logo-vista")) minimo = 350;
+        sessionStorage.setItem("im-logo-vista", "1");
+    } catch (e) { /* navegação privada sem armazenamento: mantém a logo completa */ }
     function tirarLoader() {
         if (!loader || loader.classList.contains("im-saiu")) return;
         // Tempo mínimo para a logo terminar de se montar.
-        var espera = Math.max(0, 1300 - (Date.now() - inicio));
+        var espera = Math.max(0, minimo - (Date.now() - inicio));
         setTimeout(function () {
             loader.classList.add("im-saiu");
             aoSairLoader.splice(0).forEach(function (f) { f(); });
