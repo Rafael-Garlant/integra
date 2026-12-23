@@ -753,7 +753,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
 }
     </style>
     <style id="im-acesso-estilo">
-/* Telas de acesso (entrar e cadastro) com a identidade do site. Só estilo: textos, campos e envios iguais. */
+/* Telas de acesso (entrar, cadastro e recuperar senha) com a identidade do site. Só estilo: textos, campos e envios iguais. */
 
 @keyframes ac-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes ac-gira { to { transform: rotate(360deg); } }
@@ -991,6 +991,10 @@ input.form-control.ac-ok:not(:focus) {
 #main-content .card { border: 1px solid rgba(226, 232, 239, .9) !important; border-radius: 24px !important; box-shadow: 0 24px 60px rgba(0, 24, 50, .10) !important; overflow: hidden; }
 #main-content .card-body { padding: 36px !important; }
 #main-content .form-group.text-right .btn-primary { min-width: 240px; padding: 0 28px; }
+/* Recuperar senha: o botão "Enviar" fica solto no formulário. */
+#main-content form > .btn-primary { min-width: 220px; padding: 0 28px; }
+#main-content form > .btn-primary ~ br { display: none; } /* as quebras depois do botão só deixavam o cartão vazio embaixo */
+#content > .row > .col-md-6 { padding-top: 7vh; }
 .custom-control-input:checked ~ .custom-control-label::before { background-color: #016257 !important; border-color: #016257 !important; }
 .custom-control-input { accent-color: #016257; }
 .site-footer.fixed-footer {
@@ -1014,7 +1018,7 @@ input.form-control.ac-ok:not(:focus) {
     /* Margens do cartão e do corpo somadas deixavam o formulário estreito. */
     #main-content .card { padding: 0 !important; margin: 0 0 32px !important; }
     #main-content .card-body { padding: 22px 18px !important; }
-    #main-content .form-group.text-right .btn-primary { width: 100%; }
+    #main-content .form-group.text-right .btn-primary, #main-content form > .btn-primary { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

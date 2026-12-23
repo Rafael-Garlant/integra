@@ -661,6 +661,279 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-acesso-estilo">
+/* Telas de acesso (entrar, cadastro e recuperar senha) com a identidade do site. Só estilo: textos, campos e envios iguais. */
+
+@keyframes ac-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ac-gira { to { transform: rotate(360deg); } }
+@keyframes ac-mancha { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.1); } }
+@keyframes ac-roda { to { transform: rotate(360deg); } }
+
+/* ---------- Fundo: cores do Integra com manchas suaves (degradê, sem desfoque) ---------- */
+
+body { background: #f4f7f9 !important; }
+.ac-fundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ac-fundo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(1, 98, 87, .10) 1px, transparent 1.5px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%);
+}
+.ac-fundo span { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--cor) 0%, transparent 68%); animation: ac-mancha 18s ease-in-out infinite; }
+.ac-fundo span:nth-child(1) { --cor: rgba(11, 138, 120, .28); width: 720px; height: 720px; top: -300px; left: -220px; }
+.ac-fundo span:nth-child(2) { --cor: rgba(203, 146, 55, .22); width: 620px; height: 620px; bottom: -280px; right: -180px; animation-delay: -6s; }
+.ac-fundo span:nth-child(3) { --cor: rgba(43, 94, 168, .14); width: 480px; height: 480px; top: 35%; right: 25%; animation-delay: -12s; }
+.login-container, #main-content { position: relative; z-index: 1; }
+
+/* ---------- Campos ---------- */
+
+.form-group label { font-weight: 600; font-size: .88rem; color: #33425a; margin-bottom: .4rem; }
+.form-control {
+    height: 52px !important;
+    padding-left: 46px !important;
+    border: 1.5px solid #dbe3ea !important;
+    border-radius: 14px !important;
+    background-color: #f8fafb !important;
+    background-image: var(--ac-icone, none);
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    background-size: 18px 18px;
+    color: #182336;
+    transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.form-control::placeholder { color: #9aa7b5; }
+.form-control:focus { border-color: #016257 !important; background-color: #fff !important; box-shadow: 0 0 0 4px rgba(1, 98, 87, .12) !important; outline: 0; }
+/* Visto verde quando o campo está preenchido certo (senha e lista ficam de fora: lá há o olho e a seta). */
+/* CPF e telefone têm máscara (o campo nunca fica vazio): o script decide o visto deles (.ac-ok). */
+input.form-control:not([type="password"]):not(#cpf):not(#telefone):not(:placeholder-shown):valid:not(:focus),
+input.form-control.ac-ok:not(:focus) {
+    background-image: var(--ac-icone, none), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23016257' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+    background-position: 15px center, right 15px center;
+    background-size: 18px 18px, 16px 16px;
+    padding-right: 40px;
+}
+.form-control:user-invalid { border-color: #c0392b !important; }
+
+/* Ícone de cada campo (cinza azulado). */
+#email { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+#password, #senha, #repetir_senha { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+#nome { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); }
+#cpf { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M14 10h4M14 14h4M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2'/%3E%3C/svg%3E"); }
+#telefone { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E"); }
+#data_nascimento { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E"); }
+#genero { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 20c0-3 3-5 6-5s6 2 6 5'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M15.5 14.5c3 0 5.5 1.5 5.5 4.5'/%3E%3C/svg%3E"); }
+#profissao { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'/%3E%3C/svg%3E"); }
+#cargo { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z'/%3E%3C/svg%3E"); }
+
+/* Mostrar e ocultar a senha. */
+.ac-senha { position: relative; display: block; }
+.ac-senha .form-control { padding-right: 50px !important; }
+.ac-olho {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #78889a;
+    translate: 0 -50%;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+.ac-olho:hover, .ac-olho:focus-visible { background: #eef7f4; color: #016257; outline: 0; }
+.ac-olho svg { width: 20px; height: 20px; }
+.ac-olho .ac-risco { display: none; }
+.ac-olho[aria-pressed="true"] .ac-risco { display: inline; }
+
+/* ---------- Botões e links ---------- */
+
+.login-form .btn-primary, #main-content .btn-primary {
+    height: 52px;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #016257 0%, #0b8a78 100%) !important;
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: .01em;
+    box-shadow: 0 12px 26px rgba(1, 98, 87, .28);
+}
+.login-form .btn-primary:hover, #main-content .btn-primary:hover { filter: brightness(1.06); }
+.login-form .btn-primary:focus-visible, #main-content .btn-primary:focus-visible { box-shadow: 0 0 0 4px rgba(1, 98, 87, .25); }
+/* Enviando: indicador girando e sem segundo clique. */
+.ac-enviando { pointer-events: none; opacity: .88; }
+.ac-enviando::before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-right: .55rem;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: ac-roda .7s linear infinite;
+}
+.login-form .btn-light {
+    height: 52px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #dbe3ea !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    font-weight: 600;
+    color: #182336 !important;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.login-form .btn-light:hover { border-color: #016257 !important; box-shadow: 0 8px 20px rgba(0, 24, 50, .08); }
+.login-form a:not(.btn), #main-content a:not(.btn) { color: #016257; font-weight: 600; text-decoration: none; }
+.login-form a:not(.btn):hover, #main-content a:not(.btn):hover { text-decoration: underline; }
+.login-form .btn-link { padding: 0; color: #016257 !important; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.login-form .btn-link:hover { text-decoration: underline; }
+
+/* ---------- Entrar ---------- */
+
+.login-container {
+    max-width: 1040px !important;
+    min-height: 600px;
+    border-radius: 28px !important;
+    border: 1px solid rgba(226, 232, 239, .9);
+    background: rgba(255, 255, 255, .9) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px rgba(0, 24, 50, .14) !important;
+}
+.login-image {
+    position: relative;
+    overflow: hidden;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(160deg, #e6f3ef 0%, #f6fbfa 55%, #fbf3e4 100%) !important;
+}
+.login-image .logo { position: relative; z-index: 1; max-width: 330px; animation: ac-flutua 6s ease-in-out infinite; }
+.login-form { padding: 48px !important; }
+.login-form h3 { font-weight: 800; font-size: 1.75rem; color: #001832; }
+/* "Lembre-me" e "Esqueci minha Senha" na mesma linha. */
+.login-form .form-group.d-md-flex { display: flex !important; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.login-form .form-group.d-md-flex > .w-50 { width: auto !important; }
+.checkbox-wrap { display: inline-flex !important; flex-direction: row-reverse; align-items: center; gap: .5rem; cursor: pointer; font-weight: 600; color: #33425a; }
+.checkbox-wrap input { width: 18px; height: 18px; margin: 0; accent-color: #016257; cursor: pointer; }
+.checkbox-wrap .checkmark { display: none; }
+.login-form small { line-height: 1.45; }
+
+/* Os quatro mapeamentos girando em volta da logo. */
+.ac-orbita { position: absolute; inset: 6%; pointer-events: none; }
+.ac-orbita::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(88%, 420px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(1, 98, 87, .2);
+    animation: ac-gira 70s linear infinite;
+}
+.ac-selo {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .42rem .85rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(0, 24, 50, .10);
+    font-size: .8rem;
+    font-weight: 700;
+    color: #182336;
+    white-space: nowrap;
+    animation: ac-flutua 5s ease-in-out infinite;
+}
+.ac-selo i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+.ac-selo:nth-child(1) { top: 10%; left: 6%; }
+.ac-selo:nth-child(2) { top: 16%; right: 2%; animation-delay: -1.2s; }
+.ac-selo:nth-child(3) { bottom: 16%; left: 2%; animation-delay: -2.4s; }
+.ac-selo:nth-child(4) { bottom: 10%; right: 6%; animation-delay: -3.6s; }
+
+/* ---------- Cadastro ---------- */
+
+.cabecalho-pagina {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 38px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(135deg, #001832 0%, #014d4a 60%, #016257 100%) !important;
+    box-shadow: 0 24px 50px rgba(0, 24, 50, .18);
+}
+.cabecalho-pagina::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    top: -160px;
+    right: -90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240, 201, 135, .28), transparent 68%);
+    pointer-events: none;
+}
+.cabecalho-pagina h1 { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 800 !important; }
+.cabecalho-pagina h1 i {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .12);
+    color: #f0c987;
+    font-size: 1.5rem;
+}
+.cabecalho-pagina p { position: relative; z-index: 1; color: rgba(255, 255, 255, .82); margin-left: 66px; }
+#main-content .card { border: 1px solid rgba(226, 232, 239, .9) !important; border-radius: 24px !important; box-shadow: 0 24px 60px rgba(0, 24, 50, .10) !important; overflow: hidden; }
+#main-content .card-body { padding: 36px !important; }
+#main-content .form-group.text-right .btn-primary { min-width: 240px; padding: 0 28px; }
+/* Recuperar senha: o botão "Enviar" fica solto no formulário. */
+#main-content form > .btn-primary { min-width: 220px; padding: 0 28px; }
+#main-content form > .btn-primary ~ br { display: none; } /* as quebras depois do botão só deixavam o cartão vazio embaixo */
+#content > .row > .col-md-6 { padding-top: 7vh; }
+.custom-control-input:checked ~ .custom-control-label::before { background-color: #016257 !important; border-color: #016257 !important; }
+.custom-control-input { accent-color: #016257; }
+.site-footer.fixed-footer {
+    background: rgba(255, 255, 255, .82) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 0 !important;
+    box-shadow: 0 -8px 24px rgba(0, 24, 50, .06);
+}
+.site-footer a { color: #016257 !important; font-weight: 600; }
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 767.98px) {
+    .ac-orbita { display: none; }
+    .login-container { border-radius: 22px !important; min-height: 0; }
+    .login-image .logo { max-width: 240px; }
+    .login-form { padding: 26px 22px !important; }
+    .cabecalho-pagina { padding: 24px !important; margin-top: 18px !important; }
+    .cabecalho-pagina p { margin-left: 0; margin-top: 8px; }
+    /* Margens do cartão e do corpo somadas deixavam o formulário estreito. */
+    #main-content .card { padding: 0 !important; margin: 0 0 32px !important; }
+    #main-content .card-body { padding: 22px 18px !important; }
+    #main-content .form-group.text-right .btn-primary, #main-content form > .btn-primary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-fundo span, .login-image .logo, .ac-orbita::before, .ac-selo { animation: none !important; }
+}
+    </style>
 </head>
 <!DOCTYPE html>
 <html lang="en">
@@ -2010,6 +2283,80 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         });
     }, { rootMargin: "200px 0px" });
     secoes.forEach(function (s) { vigia.observe(s); });
+})();
+    </script>
+    <script id="im-acesso-script">
+// Telas de acesso: fundo com manchas, mapeamentos em volta da logo, olho para a senha e botão "enviando".
+// Os campos e o envio do formulário não mudam.
+(function () {
+    function enfeite(classe, html) {
+        var el = document.createElement("div");
+        el.className = classe;
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = html;
+        return el;
+    }
+    document.body.insertBefore(enfeite("ac-fundo", "<span></span><span></span><span></span>"), document.body.firstChild);
+
+    // Entrar: os quatro mapeamentos em volta da logo.
+    var lado = document.querySelector(".login-image");
+    if (lado) {
+        var selos = [["DISC", "#b83c3c"], ["Big Five", "#7956a8"], ["PVQ", "#26805c"], ["Eneagrama", "#a34e39"]];
+        lado.appendChild(enfeite("ac-orbita", selos.map(function (s) {
+            return '<span class="ac-selo" style="--c:' + s[1] + '"><i></i>' + s[0] + "</span>";
+        }).join("")));
+    }
+
+    // Olho para mostrar ou ocultar a senha.
+    var olho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="ac-risco" d="M4 4l16 16"/></svg>';
+    document.querySelectorAll('input[type="password"].form-control').forEach(function (campo) {
+        var caixa = document.createElement("span");
+        caixa.className = "ac-senha";
+        campo.parentNode.insertBefore(caixa, campo);
+        caixa.appendChild(campo);
+        var botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "ac-olho";
+        botao.setAttribute("aria-label", "Mostrar senha");
+        botao.setAttribute("aria-pressed", "false");
+        botao.innerHTML = olho;
+        caixa.appendChild(botao);
+        botao.addEventListener("click", function () {
+            var mostrar = campo.type === "password";
+            campo.type = mostrar ? "text" : "password";
+            botao.setAttribute("aria-pressed", mostrar ? "true" : "false");
+            botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+            campo.focus();
+        });
+    });
+
+    // Visto do CPF e do telefone: pela quantidade de dígitos, porque a máscara nunca deixa o campo vazio.
+    var erroCpf = document.getElementById("cpfError");
+    [["cpf", function (d) { return d.length === 11 && !(erroCpf && erroCpf.style.display !== "none"); }],
+     ["telefone", function (d) { return d.length >= 10; }]].forEach(function (par) {
+        var campo = document.getElementById(par[0]);
+        if (!campo) return;
+        function conferir() { campo.classList.toggle("ac-ok", par[1](campo.value.replace(/\D/g, ""))); }
+        campo.addEventListener("input", conferir);
+        campo.addEventListener("blur", conferir);
+        conferir();
+    });
+
+    // Ao enviar: indicador girando no botão, que fica sem segundo clique.
+    // Espera um instante para respeitar as checagens da própria página (se ela cancelar o envio, nada muda).
+    document.querySelectorAll("form").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+            var botao = form.querySelector('button[type="submit"]');
+            setTimeout(function () {
+                if (!e.defaultPrevented && botao) botao.classList.add("ac-enviando");
+            }, 0);
+        });
+    });
+    // Ao voltar para a página pelo histórico, o botão volta ao normal.
+    window.addEventListener("pageshow", function () {
+        document.querySelectorAll(".ac-enviando").forEach(function (b) { b.classList.remove("ac-enviando"); });
+    });
 })();
     </script>
     <script>
