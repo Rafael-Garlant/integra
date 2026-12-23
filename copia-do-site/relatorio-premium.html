@@ -1049,6 +1049,132 @@ i.pf-selo::before { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
     .premium-preview, .premium-preview::after, .js .premium-preview-item, .premium-integration i, .bi-cpu { animation: none !important; opacity: 1 !important; }
 }
+
+/* ================= Visual premium: dourado, mosaico, cores por método ================= */
+
+@keyframes pm-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pm-faisca { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes pm-halo { 0% { box-shadow: 0 0 0 0 rgba(240, 201, 135, .45); } 100% { box-shadow: 0 0 0 26px rgba(240, 201, 135, 0); } }
+
+/* Faíscas douradas (hero e chamada final). */
+.pm-faiscas { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.pm-faiscas i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #f0c987;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: pm-faisca 4s ease-in-out infinite;
+}
+
+/* ---------- Hero: selos em volta da prévia do relatório ---------- */
+.premium-visual { position: relative; }
+.pm-selos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pm-selo {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .96);
+    color: #182336;
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+    animation: pm-flutua 5s ease-in-out infinite;
+    pointer-events: none;
+}
+.pm-selo i { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: linear-gradient(135deg, #f0c987, #cb9237); color: #001832; font-size: .85rem; }
+.pm-selos .pm-selo:nth-child(1) { top: -3%; left: -12%; }
+.pm-selos .pm-selo:nth-child(2) { top: 46%; right: -11%; animation-delay: -1.7s; }
+.pm-selos .pm-selo:nth-child(3) { bottom: -1%; left: -9%; animation-delay: -3.4s; }
+
+/* ---------- Integração: cada método na sua cor ---------- */
+.integration-item > i {
+    display: inline-grid !important;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .08);
+    background: color-mix(in srgb, var(--pm-cor, #cb9237) 24%, transparent);
+    color: #f0c987 !important;
+    color: color-mix(in srgb, var(--pm-cor, #cb9237) 50%, #fff) !important;
+}
+.premium-integration .bi-stars.fs-1 { display: inline-grid !important; place-items: center; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: rgba(240, 201, 135, .12); animation: im-pisca 2.2s ease-in-out infinite, pm-halo 2.2s ease-out infinite; }
+
+/* ---------- "O que você encontra": mosaico com destaque ---------- */
+@media (min-width: 992px) {
+    .pm-mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; }
+    .pm-mosaico > * { width: auto; max-width: none; margin: 0; padding: 0; }
+    .pm-mosaico > :nth-child(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+    .pm-mosaico > :nth-child(6) { grid-column: 1 / span 2; }
+    .pm-mosaico > :nth-child(6) .premium-card { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-content: center; }
+    .pm-mosaico > :nth-child(6) .premium-icon { grid-row: span 2; margin-bottom: 0; }
+}
+.pm-mosaico > :nth-child(1) .premium-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100%;
+    padding: 38px;
+    border-color: transparent !important;
+    background: linear-gradient(150deg, #001832 0%, #1d2a22 55%, #5c4417 100%) !important;
+    color: rgba(255, 255, 255, .82);
+}
+.pm-mosaico > :nth-child(1) .premium-card h3 { color: #fff; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.pm-mosaico > :nth-child(1) .premium-card p { color: rgba(255, 255, 255, .82); font-size: 1.05rem; }
+.pm-mosaico > :nth-child(1) .premium-icon { width: 74px; height: 74px; font-size: 2rem; border-radius: 22px; background: rgba(240, 201, 135, .14) !important; color: #f0c987 !important; }
+
+/* ---------- Exemplo: cada dimensão na cor do método; reflexão em dourado ---------- */
+.premium-example {
+    border: 0 !important;
+    border-radius: 16px !important;
+    background: #f1f5f9;
+    background: color-mix(in srgb, var(--pm-cor, #016257) 8%, #fff) !important;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.premium-example h4 i { color: var(--pm-cor, #016257); }
+@media (hover: hover) { .premium-example:hover { transform: translateX(4px); } }
+.premium-card .premium-note {
+    border: 1px solid rgba(203, 146, 55, .35) !important;
+    background: linear-gradient(135deg, #fbf3e4 0%, #ffffff 80%) !important;
+}
+.premium-card .premium-note strong { color: #8a5b15; }
+.premium-card .premium-note strong i { margin-right: .4rem; color: #cb9237; }
+
+/* ---------- "Para quem é": ícones em círculos coloridos ---------- */
+section[aria-labelledby="publico-premium-title"] .content-card > i.feature-icon {
+    width: 3rem;
+    height: 3rem;
+    display: inline-grid !important;
+    place-items: center;
+    border-radius: 50%;
+    background: #f1f5f9;
+    background: color-mix(in srgb, currentColor 12%, #fff);
+    font-size: 1.3rem;
+}
+
+/* ---------- Tabela: coluna do Premium em dourado ---------- */
+.premium-comparison thead th:nth-child(3) { background: linear-gradient(135deg, #001832 0%, #5c4417 100%) !important; color: #fff !important; }
+.premium-comparison thead th:nth-child(3) .bi-stars { color: #f0c987; }
+.premium-comparison tbody td:nth-child(3) { background: rgba(203, 146, 55, .08) !important; }
+.premium-comparison tbody td:nth-child(3) .comparison-check { color: #cb9237 !important; }
+.premium-comparison tbody tr:nth-child(even) > :not(:nth-child(3)) { background: #f9fbfc; }
+
+/* ---------- Chamada final com faíscas ---------- */
+.pm-cta { position: relative; overflow: hidden; isolation: isolate; }
+
+@media (max-width: 767.98px) {
+    .pm-selo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pm-faiscas i, .pm-selo, .premium-integration .bi-stars.fs-1 { animation: none !important; }
+    .pm-faiscas i { opacity: .6; }
+}
     </style>
     <style id="im-visual-estilo">
 /* Visual novo do Integra: cabeçalho flutuante, luz na cor do método no lugar das barras, layouts e interações.
@@ -4323,6 +4449,53 @@ html {
     tabela.querySelectorAll("tbody tr").forEach(function (linha, i) {
         linha.style.setProperty("--im-linha", i);
     });
+})();
+// Visual premium: faíscas, selos em volta da prévia, cores por método, mosaico e chamada final.
+(function () {
+    function faiscas(qtd) {
+        var el = document.createElement("div");
+        el.className = "pm-faiscas";
+        el.setAttribute("aria-hidden", "true");
+        var h = "";
+        for (var i = 0; i < qtd; i++) {
+            h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;top:" + (Math.random() * 100).toFixed(1) +
+                "%;animation-delay:-" + (Math.random() * 4).toFixed(2) + "s;scale:" + (.6 + Math.random() * .9).toFixed(2) + '"></i>';
+        }
+        el.innerHTML = h;
+        return el;
+    }
+    var hero = document.querySelector(".institutional-hero");
+    if (hero) hero.appendChild(faiscas(14));
+
+    // Selos com textos que a página já tem.
+    var visual = document.querySelector(".premium-visual");
+    if (visual) {
+        var selos = document.createElement("div");
+        selos.className = "pm-selos";
+        selos.setAttribute("aria-hidden", "true");
+        selos.innerHTML = [["bi-stars", "Análise integrada"], ["bi-list-check", "Plano de ação"], ["bi-filetype-pdf", "Relatório em PDF"]]
+            .map(function (s) { return '<span class="pm-selo"><i class="bi ' + s[0] + '"></i>' + s[1] + "</span>"; }).join("");
+        visual.appendChild(selos);
+    }
+
+    // DISC, Big Five, PVQ, Eneagrama e Anamnese, na ordem em que aparecem na página.
+    var cores = ["#b83c3c", "#7956a8", "#26805c", "#a34e39", "#cb9237"];
+    document.querySelectorAll(".integration-item").forEach(function (el, i) { el.style.setProperty("--pm-cor", cores[i] || "#cb9237"); });
+    document.querySelectorAll(".premium-example").forEach(function (el, i) { el.style.setProperty("--pm-cor", cores[i] || "#016257"); });
+    var reflexao = document.querySelector(".premium-card .premium-note strong");
+    if (reflexao) {
+        var estrela = document.createElement("i");
+        estrela.className = "bi bi-stars";
+        estrela.setAttribute("aria-hidden", "true");
+        reflexao.insertBefore(estrela, reflexao.firstChild);
+    }
+
+    var conteudo = document.querySelector('section[aria-labelledby="conteudo-premium-title"] .row');
+    if (conteudo) conteudo.classList.add("pm-mosaico");
+
+    var fim = document.querySelector('section[aria-labelledby="comecar-premium-title"] .final-cta') ||
+        document.querySelector('section[aria-labelledby="comecar-premium-title"]');
+    if (fim) { fim.classList.add("pm-cta"); fim.appendChild(faiscas(12)); }
 })();
     </script>
     <script id="im-visual-script">
