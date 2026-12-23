@@ -277,11 +277,9 @@
 }
 @media (hover: hover) {
     .js .feature-card:hover, .js .method-card:hover, .js .step-card:hover, .js .plan-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 20px 50px rgba(0, 24, 50, .12);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(0, 24, 50, .08);
     }
-    .js .feature-card:hover .feature-icon, .js .method-card:hover .method-icon { transform: scale(1.08) rotate(-4deg); }
-    .js .trust-item:hover i { transform: translateY(-3px); }
 }
 .js .feature-icon, .js .method-icon, .js .trust-item i { transition: transform .35s var(--im-ease); display: inline-flex; }
 
@@ -363,7 +361,6 @@
 
 @keyframes iv-gira-ang { to { --iv-ang: 360deg; } }
 @keyframes iv-onda { to { transform: scale(1); opacity: 0; } }
-@keyframes iv-reflexo { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
 @keyframes iv-texto { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes iv-pulso { 0% { box-shadow: 0 0 0 0 rgba(1, 98, 87, .45); } 100% { box-shadow: 0 0 0 10px rgba(1, 98, 87, 0); } }
 @keyframes iv-menu { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
@@ -393,11 +390,11 @@
     border-radius: inherit;
     pointer-events: none;
     background: radial-gradient(380px circle at var(--mx) var(--my), var(--iv-cor-suave, rgba(1, 98, 87, .16)), transparent 60%);
-    transition: --mx .45s var(--iv-ease), --my .45s var(--iv-ease);
 }
-.iv-aura { transition: transform .4s var(--iv-ease), box-shadow .4s var(--iv-ease); }
+/* Hover simples: o cartão sobe um pouco e ganha contorno fino na cor do método. */
+.iv-aura { transition: transform .25s ease, box-shadow .25s ease; }
 @media (hover: hover) {
-    .iv-aura:hover { box-shadow: 0 0 0 1px var(--iv-cor-borda, rgba(1, 98, 87, .3)), 0 22px 50px rgba(0, 24, 50, .12) !important; }
+    .iv-aura:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--iv-cor-borda, rgba(1, 98, 87, .3)), 0 10px 24px rgba(0, 24, 50, .08) !important; }
 }
 
 /* ---------- Cabeçalho flutuante de vidro ---------- */
@@ -418,7 +415,7 @@ header .navbar {
     margin: 0 auto;
     padding: 10px 18px;
     border-radius: 22px;
-    background: rgba(255, 255, 255, .78) !important;
+    background: rgba(255, 255, 255, .92) !important;
     -webkit-backdrop-filter: saturate(1.8) blur(18px);
     backdrop-filter: saturate(1.8) blur(18px);
     border: 1px solid rgba(226, 232, 239, .9);
@@ -426,8 +423,8 @@ header .navbar {
     transition: max-width .5s var(--iv-ease), padding .4s var(--iv-ease), box-shadow .4s ease;
 }
 header .navbar > .container { max-width: none; padding-left: 0; padding-right: 0; }
-header .navbar-institucional { background: rgba(0, 24, 50, .84) !important; border-color: rgba(255, 255, 255, .08); box-shadow: 0 10px 30px rgba(0, 24, 50, .25); }
-header.im-rolou .navbar { max-width: 1100px; padding-top: 6px; padding-bottom: 6px; box-shadow: 0 16px 40px rgba(0, 24, 50, .16); }
+header .navbar-institucional { background: rgba(0, 24, 50, .94) !important; border-color: rgba(255, 255, 255, .08); box-shadow: 0 10px 30px rgba(0, 24, 50, .25); }
+header.im-rolou .navbar { padding-top: 6px; padding-bottom: 6px; box-shadow: 0 16px 40px rgba(0, 24, 50, .16); }
 header .navbar-brand img { transition: transform .5s var(--iv-ease); }
 header .navbar-brand:hover img { transform: scale(1.04); }
 
@@ -473,17 +470,6 @@ header .dropdown-menu.show { animation: iv-menu .3s var(--iv-ease); }
 header .dropdown-item { border-radius: 12px; padding: .55rem .9rem; transition: background-color .2s ease, transform .25s var(--iv-ease), color .2s ease; }
 header .dropdown-item:hover, header .dropdown-item:focus { background: #eef7f4; color: #016257; transform: translateX(4px); }
 
-/* Botão de destaque do cabeçalho com um reflexo passando de tempos em tempos. */
-header .btn-primary, header .btn-gold { position: relative; overflow: hidden; }
-header .btn-primary::after, header .btn-gold::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
-    animation: iv-reflexo 4.5s ease-in-out infinite;
-    pointer-events: none;
-}
 
 @media (max-width: 991.98px) {
     .iv-indicador { display: none; }
@@ -500,8 +486,8 @@ header .btn-primary::after, header .btn-gold::after {
 /* Botões com aparência de link (como "Esqueci minha senha") ficam fora: o recorte cortaria o texto em duas linhas. */
 .btn:not(.btn-link) { position: relative; overflow: hidden; }
 .btn-primary, .btn-premium, .btn-gold, .btn-integra { transition: transform .25s var(--iv-ease), box-shadow .25s ease, background-color .25s ease; }
-.btn-primary:hover, .btn-integra:hover { box-shadow: 0 12px 28px rgba(1, 98, 87, .28); }
-.btn-premium:hover, .btn-gold:hover { box-shadow: 0 12px 28px rgba(203, 146, 55, .35); }
+.btn-primary:hover, .btn-integra:hover { box-shadow: 0 6px 16px rgba(1, 98, 87, .22); }
+.btn-premium:hover, .btn-gold:hover { box-shadow: 0 6px 16px rgba(203, 146, 55, .28); }
 .iv-onda {
     position: absolute;
     border-radius: 50%;
@@ -795,8 +781,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .iv-luz { transition: none; }
-    header .btn-primary::after, header .btn-gold::after, .section-header .eyebrow::before,
+    .section-header .eyebrow::before,
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
@@ -1611,10 +1596,9 @@ body > footer.site-footer { align-self: stretch; }
 
     <script id="im-visual-script">
 // Visual novo do Integra: luz na cor do método, cabeçalho com pílula que segue o mouse e marca a seção,
-// voltar ao topo com anel de leitura, onda e ímã nos botões, inclinação 3D nas ilustrações.
+// voltar ao topo com anel de leitura, onda no clique dos botões.
 (function () {
     var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     // ---------- Luz na cor do método ----------
     function rgb(s) {
@@ -1654,16 +1638,6 @@ body > footer.site-footer { align-self: stretch; }
         luz.className = "iv-luz";
         luz.setAttribute("aria-hidden", "true");
         el.insertBefore(luz, el.firstChild);
-        if (!mouse || reduzido) return;
-        el.addEventListener("pointermove", function (e) {
-            var r = el.getBoundingClientRect();
-            luz.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-            luz.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-        });
-        el.addEventListener("pointerleave", function () {
-            luz.style.removeProperty("--mx");
-            luz.style.removeProperty("--my");
-        });
     });
 
     // ---------- Dúvidas: marca a seção e a lista para o layout em duas colunas (sem depender de :has) ----------
@@ -1779,7 +1753,7 @@ body > footer.site-footer { align-self: stretch; }
 
     if (reduzido) return;
 
-    // ---------- Botões: onda no clique e leve atração pelo mouse ----------
+    // ---------- Botões: onda no clique ----------
     document.addEventListener("pointerdown", function (e) {
         var b = e.target.closest && e.target.closest(".btn:not(.btn-link)");
         if (!b) return;
@@ -1792,29 +1766,7 @@ body > footer.site-footer { align-self: stretch; }
         b.appendChild(onda);
         setTimeout(function () { onda.remove(); }, 700);
     });
-    if (mouse) {
-        document.querySelectorAll(".btn-lg, header .btn-primary, header .btn-gold, .final-cta .btn").forEach(function (b) {
-            b.addEventListener("pointermove", function (e) {
-                var r = b.getBoundingClientRect();
-                var x = (e.clientX - r.left - r.width / 2) * .18, y = (e.clientY - r.top - r.height / 2) * .3;
-                b.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
-            });
-            b.addEventListener("pointerleave", function () { b.style.translate = ""; });
-        });
 
-        // ---------- Ilustrações inclinam em 3D conforme o mouse ----------
-        // Inclina o elemento de cima, que não tem animação própria; perspectiva só durante a inclinação.
-        document.querySelectorAll(".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview, .hero-visual").forEach(function (el) {
-            var alvo = el.parentElement;
-            alvo.style.transition = "transform .35s cubic-bezier(.22, 1, .36, 1)";
-            el.addEventListener("pointermove", function (e) {
-                var r = el.getBoundingClientRect();
-                var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-                alvo.style.transform = "perspective(900px) rotateX(" + (-y * 10).toFixed(1) + "deg) rotateY(" + (x * 12).toFixed(1) + "deg)";
-            });
-            el.addEventListener("pointerleave", function () { alvo.style.transform = ""; });
-        });
-    }
 })();
 // Desempenho: animações de uma seção só rodam quando ela está perto da tela (CSS e desenhos SVG animados).
 (function () {
