@@ -1363,11 +1363,11 @@ html {
     </style>
     <style id="im-rodape-estilo">
 /* Rodapé igual ao da home: estilo copiado de lá (com as cores já resolvidas) para valer em qualquer página. */
-footer.site-footer { position: relative; padding: 28px 0 16px; background-color: #001832; color: #c9d4df; text-align: left; }
+footer.site-footer { position: relative; padding: 28px 0 16px; background-color: #001832; color: #c9d4df; text-align: left; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; }
 footer.site-footer .footer-brand { display: inline-block; margin-bottom: 20px; }
 footer.site-footer .footer-brand img { display: block; width: 180px; height: auto; }
 footer.site-footer .footer-description { max-width: 340px; font-size: .95rem; line-height: 1.75; color: #c9d4df; }
-footer.site-footer .footer-title { margin-bottom: 20px; color: #fff; font-size: 1rem; font-weight: 600; }
+footer.site-footer .footer-title { margin-bottom: 20px; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.22; }
 footer.site-footer .footer-links { list-style: none; margin: 0; padding: 0; }
 footer.site-footer .footer-links li { margin-bottom: 10px; }
 footer.site-footer a { color: #c9d4df; font-size: .9rem; text-decoration: none; }
@@ -1398,18 +1398,9 @@ footer.site-footer .method-tag {
     font-size: .85rem;
     font-weight: 600;
 }
-/* Utilitários do Bootstrap 5 que a tela de entrar (Bootstrap 4) não tem. */
-footer.site-footer .gap-2 { gap: .5rem; }
-footer.site-footer .gap-3 { gap: 1rem; }
-/* Classes do Bootstrap 5 que a tela de entrar (Bootstrap 4) não tem; mesmos valores, então nada muda nas outras páginas. */
-footer.site-footer .row.g-4 { --rg: 1.5rem; margin-top: calc(-1 * var(--rg)); margin-right: calc(-.5 * var(--rg)); margin-left: calc(-.5 * var(--rg)); }
-footer.site-footer .row.g-4 > * { padding-right: calc(.5 * var(--rg)); padding-left: calc(.5 * var(--rg)); margin-top: var(--rg); }
-@media (min-width: 992px) { footer.site-footer .row.g-lg-5 { --rg: 3rem; } }
-footer.site-footer .fw-semibold { font-weight: 600; }
-footer.site-footer .ms-1 { margin-left: .25rem; }
-footer.site-footer .container { padding-right: .75rem; padding-left: .75rem; }
-@media (min-width: 1400px) { footer.site-footer .container { max-width: 1320px; } }
-@media (max-width: 575.98px) { footer.site-footer .container { padding-right: 20px; padding-left: 20px; } }
+/* Sem o botão de cookies (páginas sem o painel), o direito autoral continua à direita, como na home. */
+@media (min-width: 576px) { footer.site-footer .footer-bottom > :last-child { margin-left: auto; } }
+@media (max-width: 575.98px) { footer.site-footer { font-size: 15px; } footer.site-footer .container { padding-right: 20px; padding-left: 20px; } }
 /* Em páginas com o corpo em coluna flexível (telas de acesso), o rodapé ocupa a largura toda. */
 body > footer.site-footer { align-self: stretch; }
 @media (max-width: 575.98px) {
