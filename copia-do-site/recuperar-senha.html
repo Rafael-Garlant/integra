@@ -957,14 +957,10 @@ input.form-control.ac-ok:not(:focus) {
 #content > .row > .col-md-6 { padding-top: 7vh; }
 .custom-control-input:checked ~ .custom-control-label::before { background-color: #016257 !important; border-color: #016257 !important; }
 .custom-control-input { accent-color: #016257; }
-.site-footer.fixed-footer {
-    background: rgba(255, 255, 255, .82) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-top: 0 !important;
-    box-shadow: 0 -8px 24px rgba(0, 24, 50, .06);
-}
-.site-footer a { color: #016257 !important; font-weight: 600; }
+/* Rodapé igual ao da home, abaixo do cartão. Na tela de entrar o corpo passa a empilhar (antes centralizava só o cartão). */
+body { flex-direction: column; justify-content: flex-start !important; }
+.login-container { margin-top: auto !important; margin-bottom: auto !important; }
+body > footer.site-footer { margin-top: 48px; }
 
 /* ---------- Celular ---------- */
 
@@ -983,6 +979,63 @@ input.form-control.ac-ok:not(:focus) {
 
 @media (prefers-reduced-motion: reduce) {
     .ac-fundo span, .login-image .logo, .ac-orbita::before, .ac-selo { animation: none !important; }
+}
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style id="im-rodape-estilo">
+/* Rodapé igual ao da home: estilo copiado de lá (com as cores já resolvidas) para valer em qualquer página. */
+footer.site-footer { position: relative; padding: 28px 0 16px; background-color: #001832; color: #c9d4df; text-align: left; }
+footer.site-footer .footer-brand { display: inline-block; margin-bottom: 20px; }
+footer.site-footer .footer-brand img { display: block; width: 180px; height: auto; }
+footer.site-footer .footer-description { max-width: 340px; font-size: .95rem; line-height: 1.75; color: #c9d4df; }
+footer.site-footer .footer-title { margin-bottom: 20px; color: #fff; font-size: 1rem; font-weight: 600; }
+footer.site-footer .footer-links { list-style: none; margin: 0; padding: 0; }
+footer.site-footer .footer-links li { margin-bottom: 10px; }
+footer.site-footer a { color: #c9d4df; font-size: .9rem; text-decoration: none; }
+footer.site-footer a:hover { color: #fff; text-decoration: underline; }
+footer.site-footer :focus-visible { outline-color: #f0c987; }
+footer.site-footer .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    font-size: .85rem;
+    color: #c9d4df;
+}
+footer.site-footer .method-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid #e2e8ef;
+    border-radius: 50px;
+    background-color: #fff;
+    color: #001832;
+    font-size: .85rem;
+    font-weight: 600;
+}
+/* Utilitários do Bootstrap 5 que a tela de entrar (Bootstrap 4) não tem. */
+footer.site-footer .gap-2 { gap: .5rem; }
+footer.site-footer .gap-3 { gap: 1rem; }
+/* Classes do Bootstrap 5 que a tela de entrar (Bootstrap 4) não tem; mesmos valores, então nada muda nas outras páginas. */
+footer.site-footer .row.g-4 { --rg: 1.5rem; margin-top: calc(-1 * var(--rg)); margin-right: calc(-.5 * var(--rg)); margin-left: calc(-.5 * var(--rg)); }
+footer.site-footer .row.g-4 > * { padding-right: calc(.5 * var(--rg)); padding-left: calc(.5 * var(--rg)); margin-top: var(--rg); }
+@media (min-width: 992px) { footer.site-footer .row.g-lg-5 { --rg: 3rem; } }
+footer.site-footer .fw-semibold { font-weight: 600; }
+footer.site-footer .ms-1 { margin-left: .25rem; }
+footer.site-footer .container { padding-right: .75rem; padding-left: .75rem; }
+@media (min-width: 1400px) { footer.site-footer .container { max-width: 1320px; } }
+@media (max-width: 575.98px) { footer.site-footer .container { padding-right: 20px; padding-left: 20px; } }
+/* Em páginas com o corpo em coluna flexível (telas de acesso), o rodapé ocupa a largura toda. */
+body > footer.site-footer { align-self: stretch; }
+@media (max-width: 575.98px) {
+    footer.site-footer .method-tag { padding: 6px 12px; font-size: .8rem; }
+    footer.site-footer .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
     </style>
 </head>
@@ -2104,16 +2157,408 @@ input.form-control.ac-ok:not(:focus) {
         </div>
     </div>
 
-    <footer class="site-footer fixed-footer">
-      <div class="container text-center d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <img src="../static/imagens/integra_marcadagua.svg" style="height: calc(var(--footer-height) * 0.5)"  alt="Integra">
-        <div>© 2026 Integra • Todos os direitos reservados.</div>
- <!--<div class="d-flex gap-3">
-   <img src="../static/imagens/integra_marcadagua.svg" style="height: calc(var(--footer-height) * 0.5)"  alt="Integra">
-   <a href="entrar.html" class="link-secondary text-decoration-none">Entrar</a>
-   <a href="cadastro.html" class="link-secondary text-decoration-none">Cadastrar</a>
-      </div>-->
-          </div>
+    <footer class="site-footer"
+            aria-label="Rodapé institucional">
+
+        <div class="container">
+
+
+            <!-- Conteúdo principal do rodapé -->
+
+            <div class="row g-4 g-lg-5">
+
+
+                <!-- =============================================
+                     15.01 - MARCA E POSICIONAMENTO
+                ============================================== -->
+
+                <div class="col-lg-4">
+
+                    <a href="index.html"
+                       class="footer-brand"
+                       aria-label="Integra - Página inicial">
+
+                        <img src="../static/imagens/integra_Branco.svg"
+                             alt="Integra"
+                             title="Integra"
+                             loading="lazy"
+                             decoding="async"
+                             class="img-fluid"
+                             style="max-width: 200px;">
+
+                    </a>
+
+                    <p class="fw-semibold mt-3 mb-3">
+
+                        Autoconhecimento e desenvolvimento humano.
+
+                    </p>
+
+                    <p class="footer-description">
+
+                        Uma plataforma que conecta diferentes
+                        perspectivas de comportamento,
+                        personalidade, valores e motivações
+                        para apoiar o desenvolvimento
+                        pessoal e profissional.
+
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+
+                        <span class="method-tag">
+                            DISC
+                        </span>
+
+                        <span class="method-tag">
+                            Big Five
+                        </span>
+
+                        <span class="method-tag">
+                            PVQ
+                        </span>
+
+                        <span class="method-tag">
+                            Eneagrama
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     15.02 - NAVEGAÇÃO INSTITUCIONAL
+                ============================================== -->
+
+                <div class="col-6 col-lg-2">
+
+                    <nav aria-label="Conheça o Integra">
+
+                        <h2 class="footer-title">
+
+                            O Integra
+
+                        </h2>
+
+                        <ul class="footer-links">
+
+                            <li>
+
+                                <a href="index.html#beneficios">
+
+                                    Benefícios
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#mapeamento">
+
+                                    Nosso diferencial
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#como-funciona">
+
+                                    Como funciona
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#premium">
+
+                                    Relatório Premium
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#comparativo">
+
+                                    Gratuito e Premium
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+
+                <!-- =============================================
+                     15.03 - METODOLOGIAS
+                ============================================== -->
+
+                <div class="col-6 col-lg-3">
+
+                    <nav aria-label="Metodologias de mapeamento">
+
+                        <h2 class="footer-title">
+
+                            Mapeamentos
+
+                        </h2>
+
+                        <ul class="footer-links">
+
+                            <li>
+
+                                <a href="index.html#metodo-disc">
+
+                                    DISC
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#metodo-bigfive">
+
+                                    Big Five
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#metodo-pvq">
+
+                                    PVQ
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#metodo-eneagrama">
+
+                                    Eneagrama
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="index.html#metodo-anamnese">
+
+                                    Anamnese de Desenvolvimento
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+
+                <!-- =============================================
+                     15.04 - ACESSO E INFORMAÇÕES
+                ============================================== -->
+
+                <div class="col-6 col-lg-3">
+
+                    <nav aria-label="Acesso e informações">
+
+                        <h2 class="footer-title">
+
+                            Acesso e informações
+
+                        </h2>
+
+                        <ul class="footer-links">
+
+                            
+
+                                <li>
+
+                                    <a href="cadastro.html"
+                                       data-cta="cadastro"
+                                       data-location="footer">
+
+                                        Criar conta gratuita
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a href="entrar.html"
+                                       data-cta="login"
+                                       data-location="footer">
+
+                                        Entrar
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a href="recuperar-senha.html">
+
+                                        Recuperar senha
+
+                                    </a>
+
+                                </li>
+
+                            
+
+                            <li>
+
+                                <a href="index.html#faq">
+
+                                    Perguntas frequentes
+
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="politica-de-privacidade.html">
+
+
+                                    Privacidade e responsabilidade
+
+                                </a>
+
+                            </li>
+
+                            <!--
+                                LINKS INSTITUCIONAIS FUTUROS
+
+                                Inserir os links abaixo somente após
+                                a criação das respectivas páginas:
+
+                                - Política de Privacidade
+                                - Termos de Uso
+                                - Política de Cookies
+
+                            -->
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 15.05 - INFORMAÇÕES LEGAIS E RESPONSABILIDADE
+            ============================================== -->
+
+            <div class="border-top mt-5 pt-4">
+
+                <p class="small footer-description mb-4">
+
+                    O Integra é uma plataforma de autoconhecimento
+                    e desenvolvimento humano. Seus mapeamentos,
+                    análises e recomendações possuem finalidade
+                    informativa e de desenvolvimento, não
+                    constituindo diagnóstico clínico, laudo
+                    psicológico ou substituto de avaliação
+                    profissional especializada.
+
+                </p>
+
+            </div>
+
+
+            <!-- =============================================
+                 15.06 - COPYRIGHT E RETORNO AO TOPO
+            ============================================== -->
+
+            <div class="footer-bottom">
+
+                <button type="button"
+                        class="integra-cookie-preferences"
+                        onclick="integraOpenCookiePreferences()">
+
+                    Preferências de cookies
+
+                </button>
+
+                <div class="d-flex flex-column flex-md-row
+                            align-items-center
+                            justify-content-between
+                            gap-3">
+
+
+                    <!-- Direitos autorais -->
+
+                    <div class="d-flex flex-wrap
+                                align-items-center
+                                justify-content-center gap-3">
+
+                        <img src="../static/imagens/elemento-branco.png"
+                             alt="Integra"
+                            title="Integra"
+                             aria-hidden="true"
+                             loading="lazy"
+                             decoding="async"
+                             style="max-width: 90px;
+                                    max-height: 30px;">
+
+                        <span class="small">
+
+                            &copy;
+
+                            <span id="copyright-year">
+                                2026
+                            </span>
+
+                            Integra. Todos os direitos reservados.
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Retornar ao início -->
+
+                    <a href="#"
+                       class="small fw-semibold"
+                       aria-label="Voltar ao início da página">
+
+                        Voltar ao topo
+
+                        <i class="bi bi-arrow-up ms-1"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </footer>
     <script id="im-visual-script">
 // Visual novo do Integra: luz na cor do método, cabeçalho com pílula que segue o mouse e marca a seção,
@@ -2412,6 +2857,26 @@ input.form-control.ac-ok:not(:focus) {
     });
 })();
     </script>
+    <script id="im-rodape-script">
+// Rodapé igual ao da home: ano atual, rodapé de ponta a ponta e "Preferências de cookies" só onde a página tem essa função.
+(function () {
+    var rodape = document.querySelector("footer.site-footer");
+    if (!rodape) return;
+    var ano = document.getElementById("copyright-year");
+    if (ano) ano.textContent = new Date().getFullYear();
+    // Telas de acesso têm folga no corpo da página: o rodapé a cancela para ir de ponta a ponta.
+    var corpo = getComputedStyle(document.body);
+    rodape.style.marginLeft = "-" + corpo.paddingLeft;
+    rodape.style.marginRight = "-" + corpo.paddingRight;
+    rodape.style.marginBottom = "-" + corpo.paddingBottom;
+    // A função vem de um script carregado com defer: confere depois que a página carrega.
+    window.addEventListener("load", function () {
+        if (typeof window.integraOpenCookiePreferences !== "function") {
+            rodape.querySelectorAll(".integra-cookie-preferences").forEach(function (b) { b.hidden = true; });
+        }
+    });
+})();
+    </script>
     <script>
 // Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
 // Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.
@@ -2547,5 +3012,5 @@ input.form-control.ac-ok:not(:focus) {
     else comecar();
 })();
     </script>
-</body>
+    </body>
 </html>
