@@ -1248,6 +1248,48 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-anim-estilo">
+/* Animação do mapeamento: área fixa com legenda. Os textos da legenda já existem na página; a área é só visual. */
+
+.an-palco {
+    position: relative;
+    height: 340px;
+    margin: 0 auto 36px;
+    max-width: 760px;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f2f6f8 100%);
+    border: 1px solid #e2e8ef;
+    box-shadow: 0 18px 44px rgba(0, 24, 50, .08);
+}
+.an-palco svg { display: block; }
+.an-legenda {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    min-height: 54px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 6px 18px rgba(0, 24, 50, .08);
+    font-size: .9rem;
+    line-height: 1.35;
+    text-align: center;
+}
+.an-legenda strong { display: block; font-size: 1rem; color: var(--lc, #182336); }
+.an-legenda span { color: #49566a; }
+.an-legenda.entra { animation: an-entra .55s cubic-bezier(.22, 1, .36, 1); }
+@keyframes an-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Big Five: pentágono que muda de forma entre combinações dos cinco fatores. */
+.an-palco.an-lado { height: 330px; margin: 0 0 20px; max-width: none; }
+.an-radar { width: 100%; height: 240px; margin-top: 6px; }
+.rd-grade { fill: none; stroke: #dfe6ed; stroke-width: 1; }
+.rd-eixo { stroke: #dfe6ed; stroke-width: 1; }
+.rd-forma { fill: rgba(121, 86, 168, .16); stroke: #7956a8; stroke-width: 2.5; stroke-linejoin: round; }
+.rd-rotulo text { fill: #fff; font-size: 13px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+    </style>
 </head>
 
 <body>
@@ -3180,6 +3222,79 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
             el.addEventListener("pointerleave", function () { alvo.style.transform = ""; });
         });
     }
+})();
+    </script>
+    <script id="im-anim-script">
+// Animacao do mapeamento (area so visual: os textos dela ja estao na pagina).
+(function () {
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Troca o texto da legenda com uma entrada suave.
+    function legenda(el, titulo, texto, cor) {
+        el.querySelector("strong").textContent = titulo;
+        el.querySelector("span").textContent = texto;
+        if (cor) el.style.setProperty("--lc", cor);
+        el.classList.remove("entra");
+        void el.offsetWidth;
+        el.classList.add("entra");
+    }
+
+    // Roda os passos em sequência só enquanto a animação está na tela.
+    function ciclo(alvo, total, intervalo, passo, espera) {
+        var i = 0, visivel = false;
+        passo(0);
+        if (reduzido) return;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(alvo);
+        } else {
+            visivel = true;
+        }
+        setTimeout(function () {
+            setInterval(function () {
+                if (!visivel) return;
+                i = (i + 1) % total;
+                passo(i);
+            }, intervalo);
+        }, espera || 0);
+    }
+
+    // Big Five: pentágono ao lado de "O que é o teste Big Five?", acima do cartão "O que o Big Five ajuda a compreender?".
+    var titulo = document.getElementById("sobre-bigfive-title");
+    var coluna = titulo && titulo.closest(".row") && titulo.closest(".row").querySelector(".col-lg-5");
+    if (!coluna) return;
+    var fatores = [["O", "#7956a8"], ["C", "#3264a2"], ["E", "#a87921"], ["A", "#26805c"], ["N", "#b85c48"]];
+    // Combinações de exemplo: cada pessoa tem os cinco fatores, em intensidades diferentes.
+    var perfis = [[.85, .5, .7, .6, .35], [.5, .9, .35, .75, .5], [.65, .4, .9, .5, .6], [.4, .7, .5, .95, .3]];
+    var cx = 150, cy = 150, r = 100, h = "";
+    function ponto(k, v) {
+        var a = -Math.PI / 2 + k * 2 * Math.PI / 5;
+        return [(cx + r * v * Math.cos(a)).toFixed(1), (cy + r * v * Math.sin(a)).toFixed(1)];
+    }
+    function forma(v) { return v.map(function (x, k) { return ponto(k, x).join(","); }).join(" "); }
+    [1 / 3, 2 / 3, 1].forEach(function (f) { h += '<polygon class="rd-grade" points="' + forma([f, f, f, f, f]) + '"/>'; });
+    fatores.forEach(function (f, k) { var p = ponto(k, 1); h += '<line class="rd-eixo" x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '"/>'; });
+    // Cada combinação fica parada 60% do tempo dela e muda de forma nos outros 40%.
+    var formas = perfis.map(forma), valores = [], tempos = [];
+    formas.forEach(function (f, i) {
+        valores.push(f, f);
+        tempos.push((i / formas.length).toFixed(4), ((i + .6) / formas.length).toFixed(4));
+    });
+    valores.push(formas[0]);
+    tempos.push("1");
+    var curvas = valores.slice(1).map(function () { return ".6 0 .4 1"; }).join(";");
+    h += '<polygon class="rd-forma" points="' + formas[0] + '">' + (reduzido ? "" :
+        '<animate attributeName="points" dur="' + (formas.length * 2.8) + 's" repeatCount="indefinite" values="' + valores.join(";") +
+        '" keyTimes="' + tempos.join(";") + '" calcMode="spline" keySplines="' + curvas + '"/>') + "</polygon>";
+    fatores.forEach(function (f, k) {
+        var p = ponto(k, 1.22);
+        h += '<g class="rd-rotulo"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" fill="' + f[1] + '"/><text x="' + p[0] + '" y="' + p[1] + '">' + f[0] + "</text></g>";
+    });
+    var palco = document.createElement("div");
+    palco.className = "an-palco an-lado";
+    palco.setAttribute("aria-hidden", "true");
+    palco.innerHTML = '<svg class="an-radar" viewBox="0 0 300 300">' + h + "</svg>" +
+        '<div class="an-legenda"><strong>O que varia é a intensidade</strong><span>Todas as pessoas apresentam características relacionadas às cinco dimensões.</span></div>';
+    coluna.insertBefore(palco, coluna.firstChild);
 })();
     </script>
     <script>

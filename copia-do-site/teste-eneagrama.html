@@ -1222,6 +1222,63 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-anim-estilo">
+/* Animação do mapeamento: área fixa com legenda. Os textos da legenda já existem na página; a área é só visual. */
+
+.an-palco {
+    position: relative;
+    height: 340px;
+    margin: 0 auto 36px;
+    max-width: 760px;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f2f6f8 100%);
+    border: 1px solid #e2e8ef;
+    box-shadow: 0 18px 44px rgba(0, 24, 50, .08);
+}
+.an-palco svg { display: block; }
+.an-legenda {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    min-height: 54px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 6px 18px rgba(0, 24, 50, .08);
+    font-size: .9rem;
+    line-height: 1.35;
+    text-align: center;
+}
+.an-legenda strong { display: block; font-size: 1rem; color: var(--lc, #182336); }
+.an-legenda span { color: #49566a; }
+.an-legenda.entra { animation: an-entra .55s cubic-bezier(.22, 1, .36, 1); }
+@keyframes an-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Eneagrama: o símbolo do hero ganha pontos de luz e apresenta cada tipo. */
+.eneagrama-visual circle, .eneagrama-visual text { transition: scale .45s cubic-bezier(.22, 1, .36, 1), filter .45s ease; }
+.eneagrama-visual circle.an-ativo { scale: 1.22; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .55)); }
+.eneagrama-visual text.an-ativo { scale: 1.22; }
+.an-legenda-escura {
+    max-width: 360px;
+    min-height: 66px;
+    margin: 14px auto 0;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    text-align: center;
+    line-height: 1.35;
+}
+.an-legenda-escura strong { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: 1rem; }
+.an-legenda-escura strong::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--lc, #f0c987); }
+.an-legenda-escura span { color: rgba(255, 255, 255, .78); font-size: .88rem; }
+.an-legenda-escura.entra { animation: an-entra .55s cubic-bezier(.22, 1, .36, 1); }
+    </style>
 </head>
 
 <body>
@@ -3682,6 +3739,111 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
             el.addEventListener("pointerleave", function () { alvo.style.transform = ""; });
         });
     }
+})();
+    </script>
+    <script id="im-anim-script">
+// Animacao do mapeamento (area so visual: os textos dela ja estao na pagina).
+(function () {
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Troca o texto da legenda com uma entrada suave.
+    function legenda(el, titulo, texto, cor) {
+        el.querySelector("strong").textContent = titulo;
+        el.querySelector("span").textContent = texto;
+        if (cor) el.style.setProperty("--lc", cor);
+        el.classList.remove("entra");
+        void el.offsetWidth;
+        el.classList.add("entra");
+    }
+
+    // Roda os passos em sequência só enquanto a animação está na tela.
+    function ciclo(alvo, total, intervalo, passo, espera) {
+        var i = 0, visivel = false;
+        passo(0);
+        if (reduzido) return;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(alvo);
+        } else {
+            visivel = true;
+        }
+        setTimeout(function () {
+            setInterval(function () {
+                if (!visivel) return;
+                i = (i + 1) % total;
+                passo(i);
+            }, intervalo);
+        }, espera || 0);
+    }
+
+    // Eneagrama: anima o símbolo que já está no hero, sem trocá-lo.
+    var visual = document.querySelector(".eneagrama-visual");
+    var svg = visual && visual.querySelector("svg");
+    if (!svg) return;
+    var ns = "http://www.w3.org/2000/svg";
+    var linhas = svg.querySelectorAll("polygon");
+    var numeros = Array.prototype.filter.call(svg.querySelectorAll("circle"), function (c) { return c.getAttribute("r") === "25"; });
+    if (linhas.length < 2 || numeros.length < 9) return;
+
+    // Pontos de luz percorrem o triângulo (9-3-6) e a sequência (1-4-2-8-5-7), depois de o símbolo se desenhar.
+    if (!reduzido) {
+        [[linhas[0], "#f0c987", "7s"], [linhas[1], "#7fe0cf", "11s"]].forEach(function (l, i) {
+            var pontos = l[0].getAttribute("points").trim().split(/\s+/);
+            var trilho = document.createElementNS(ns, "path");
+            trilho.setAttribute("id", "an-trilho-" + i);
+            trilho.setAttribute("d", "M" + pontos.join(" L") + " Z");
+            trilho.setAttribute("fill", "none");
+            var luz = document.createElementNS(ns, "circle");
+            luz.setAttribute("r", "6");
+            luz.setAttribute("fill", l[1]);
+            var mov = document.createElementNS(ns, "animateMotion");
+            mov.setAttribute("dur", l[2]);
+            mov.setAttribute("begin", "2.6s");
+            mov.setAttribute("repeatCount", "indefinite");
+            var caminho = document.createElementNS(ns, "mpath");
+            caminho.setAttribute("href", "#an-trilho-" + i);
+            caminho.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#an-trilho-" + i);
+            mov.appendChild(caminho);
+            luz.appendChild(mov);
+            svg.insertBefore(trilho, numeros[0]);
+            svg.insertBefore(luz, numeros[0]);
+        });
+    }
+
+    // Cada bolinha recebe o número do tipo pela posição no círculo (9 no topo, de 40 em 40 graus).
+    var porTipo = {};
+    numeros.forEach(function (c) {
+        var x = +c.getAttribute("cx"), y = +c.getAttribute("cy");
+        var k = Math.round((Math.atan2(y - 200, x - 200) * 180 / Math.PI + 90) / 40);
+        k = ((k % 9) + 9) % 9 || 9;
+        var texto = Array.prototype.filter.call(svg.querySelectorAll("text"), function (t) { return t.getAttribute("x") === c.getAttribute("cx"); })[0];
+        porTipo[k] = [c, texto];
+    });
+
+    var centros = { instintivo: "#e0907c", emocional: "#5cc49a", mental: "#7fa7e0" };
+    var tipos = [
+        [1, "O Reformador", "Integridade, responsabilidade e aperfeiçoamento.", "instintivo"],
+        [2, "O Prestativo", "Cuidado, conexão e contribuição.", "emocional"],
+        [3, "O Realizador", "Conquistas, desempenho e reconhecimento.", "emocional"],
+        [4, "O Individualista", "Autenticidade, identidade e expressão.", "emocional"],
+        [5, "O Investigador", "Conhecimento, compreensão e autonomia.", "mental"],
+        [6, "O Leal", "Segurança, confiança e responsabilidade.", "mental"],
+        [7, "O Entusiasta", "Liberdade, possibilidades e experiências.", "mental"],
+        [8, "O Desafiador", "Autonomia, força e proteção.", "instintivo"],
+        [9, "O Pacificador", "Harmonia, estabilidade e compreensão.", "instintivo"]
+    ];
+    var leg = document.createElement("div");
+    leg.className = "an-legenda-escura";
+    leg.setAttribute("aria-hidden", "true");
+    leg.innerHTML = "<strong></strong><span></span>";
+    svg.insertAdjacentElement("afterend", leg);
+
+    var ativo = null;
+    ciclo(visual, 9, 2200, function (i) {
+        if (ativo) ativo.forEach(function (el) { if (el) el.classList.remove("an-ativo"); });
+        ativo = porTipo[tipos[i][0]] || null;
+        if (ativo) ativo.forEach(function (el) { if (el) el.classList.add("an-ativo"); });
+        legenda(leg, "Tipo " + tipos[i][0] + " — " + tipos[i][1], tipos[i][2], centros[tipos[i][3]]);
+    }, 2600);
 })();
     </script>
     <script>

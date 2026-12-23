@@ -1251,6 +1251,51 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-anim-estilo">
+/* Animação do mapeamento: área fixa com legenda. Os textos da legenda já existem na página; a área é só visual. */
+
+.an-palco {
+    position: relative;
+    height: 340px;
+    margin: 0 auto 36px;
+    max-width: 760px;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f2f6f8 100%);
+    border: 1px solid #e2e8ef;
+    box-shadow: 0 18px 44px rgba(0, 24, 50, .08);
+}
+.an-palco svg { display: block; }
+.an-legenda {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    min-height: 54px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 6px 18px rgba(0, 24, 50, .08);
+    font-size: .9rem;
+    line-height: 1.35;
+    text-align: center;
+}
+.an-legenda strong { display: block; font-size: 1rem; color: var(--lc, #182336); }
+.an-legenda span { color: #49566a; }
+.an-legenda.entra { animation: an-entra .55s cubic-bezier(.22, 1, .36, 1); }
+@keyframes an-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* PVQ: círculo dos dez valores; opostos ligados por uma linha. */
+.an-palco.an-roda { max-width: 680px; }
+.an-roda svg { width: 100%; height: 262px; }
+.fatia { opacity: .28; transition: opacity .45s ease, transform .45s cubic-bezier(.22, 1, .36, 1); transform-origin: 200px 128px; }
+.fatia.ativo { opacity: 1; transform: scale(1.07); }
+.an-roda text { font-size: 10px; font-weight: 600; fill: #6a7889; transition: fill .4s ease; }
+.an-roda text.ativo { fill: #182336; font-weight: 800; }
+.oposicao { stroke: #c4ced8; stroke-width: 2; stroke-dasharray: 5 4; opacity: 0; transition: opacity .5s ease; }
+.oposicao.ativo { opacity: 1; stroke: #001832; animation: pvq-flui 1s linear infinite; }
+@keyframes pvq-flui { to { stroke-dashoffset: -18; } }
+    </style>
 </head>
 
 <body>
@@ -3498,6 +3543,102 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
             el.addEventListener("pointerleave", function () { alvo.style.transform = ""; });
         });
     }
+})();
+    </script>
+    <script id="im-anim-script">
+// Animacao do mapeamento (area so visual: os textos dela ja estao na pagina).
+(function () {
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Troca o texto da legenda com uma entrada suave.
+    function legenda(el, titulo, texto, cor) {
+        el.querySelector("strong").textContent = titulo;
+        el.querySelector("span").textContent = texto;
+        if (cor) el.style.setProperty("--lc", cor);
+        el.classList.remove("entra");
+        void el.offsetWidth;
+        el.classList.add("entra");
+    }
+
+    // Roda os passos em sequência só enquanto a animação está na tela.
+    function ciclo(alvo, total, intervalo, passo, espera) {
+        var i = 0, visivel = false;
+        passo(0);
+        if (reduzido) return;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(alvo);
+        } else {
+            visivel = true;
+        }
+        setTimeout(function () {
+            setInterval(function () {
+                if (!visivel) return;
+                i = (i + 1) % total;
+                passo(i);
+            }, intervalo);
+        }, espera || 0);
+    }
+
+    // PVQ: círculo dos dez valores, abaixo do título "Conheça os dez valores humanos básicos".
+    var titulo = document.getElementById("valores-pvq-title");
+    var cabeca = titulo && titulo.closest(".section-header");
+    if (!cabeca) return;
+    var grupos = {
+        abertura: ["Abertura à mudança", "#3264a2"],
+        autopromocao: ["Autopromoção", "#946b20"],
+        conservacao: ["Conservação", "#7956a8"],
+        autotranscendencia: ["Autotranscendência", "#26805c"],
+        hedonismo: ["Abertura à mudança e Autopromoção", "#a05b32"]
+    };
+    // Na ordem do círculo de Schwartz, como nos cartões da página.
+    var valores = [
+        ["Autodeterminação", "abertura"], ["Estimulação", "abertura"], ["Hedonismo", "hedonismo"],
+        ["Realização", "autopromocao"], ["Poder", "autopromocao"], ["Segurança", "conservacao"],
+        ["Conformidade", "conservacao"], ["Tradição", "conservacao"], ["Benevolência", "autotranscendencia"],
+        ["Universalismo", "autotranscendencia"]
+    ];
+    var cx = 200, cy = 128, ri = 34, re = 80, h = "";
+    function p(raio, graus) { var a = graus * Math.PI / 180; return [(cx + raio * Math.cos(a)).toFixed(1), (cy + raio * Math.sin(a)).toFixed(1)]; }
+    valores.forEach(function (v, i) {
+        var meio = -90 + i * 36, a0 = meio - 17, a1 = meio + 17;
+        h += '<path class="fatia" data-i="' + i + '" fill="' + grupos[v[1]][1] + '" d="M' + p(re, a0) + " A" + re + "," + re + " 0 0 1 " + p(re, a1) +
+            " L" + p(ri, a1) + " A" + ri + "," + ri + " 0 0 0 " + p(ri, a0) + ' Z"/>';
+        var t = p(re + 10, meio), cos = Math.cos(meio * Math.PI / 180), sen = Math.sin(meio * Math.PI / 180);
+        var ancora = cos > .3 ? "start" : cos < -.3 ? "end" : "middle";
+        h += '<text data-i="' + i + '" x="' + t[0] + '" y="' + (+t[1] + (sen < -.8 ? -4 : sen > .8 ? 10 : 3)) + '" text-anchor="' + ancora + '">' + v[0] + "</text>";
+    });
+    // Linhas entre os lados opostos do círculo.
+    var o1 = [p(70, -72), p(70, 126)], o2 = [p(70, 36), p(70, 216)];
+    h += '<line class="oposicao" data-o="1" x1="' + o1[0][0] + '" y1="' + o1[0][1] + '" x2="' + o1[1][0] + '" y2="' + o1[1][1] + '"/>';
+    h += '<line class="oposicao" data-o="2" x1="' + o2[0][0] + '" y1="' + o2[0][1] + '" x2="' + o2[1][0] + '" y2="' + o2[1][1] + '"/>';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (ri - 4) + '" fill="#fff"/><text x="' + cx + '" y="' + (cy + 4) +
+        '" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#001832">Valores</text>';
+
+    var palco = document.createElement("div");
+    palco.className = "an-palco an-roda";
+    palco.setAttribute("aria-hidden", "true");
+    palco.innerHTML = '<svg viewBox="0 0 400 256">' + h + '</svg><div class="an-legenda"><strong></strong><span></span></div>';
+    cabeca.insertAdjacentElement("afterend", palco);
+
+    var svg = palco.querySelector("svg"), leg = palco.querySelector(".an-legenda");
+    // Primeiro uma volta pelos dez valores; depois os dois pares de lados opostos.
+    var passos = valores.map(function (v, i) { return { valor: i }; }).concat([{ par: 1 }, { par: 1 }, { par: 2 }, { par: 2 }]);
+    var pares = { 1: ["abertura", "conservacao"], 2: ["autopromocao", "autotranscendencia"] };
+    ciclo(palco, passos.length, 1500, function (k) {
+        var s = passos[k];
+        svg.querySelectorAll(".fatia, text[data-i]").forEach(function (el) {
+            var i = +el.dataset.i;
+            el.classList.toggle("ativo", s.par ? pares[s.par].indexOf(valores[i][1]) >= 0 : i === s.valor);
+        });
+        svg.querySelectorAll(".oposicao").forEach(function (l) { l.classList.toggle("ativo", +l.dataset.o === s.par); });
+        if (!s.par) {
+            var g = grupos[valores[s.valor][1]];
+            legenda(leg, valores[s.valor][0], g[0], g[1]);
+        } else if (passos[k - 1] && passos[k - 1].par !== s.par) {
+            legenda(leg, s.par === 1 ? "Abertura à mudança × Conservação" : "Autopromoção × Autotranscendência",
+                "Interesses potencialmente conflitantes, em lados opostos do círculo.", "#001832");
+        }
+    });
 })();
     </script>
     <script>

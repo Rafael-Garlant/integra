@@ -1221,6 +1221,72 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-anim-estilo">
+/* Animação do mapeamento: área fixa com legenda. Os textos da legenda já existem na página; a área é só visual. */
+
+.an-palco {
+    position: relative;
+    height: 340px;
+    margin: 0 auto 36px;
+    max-width: 760px;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f2f6f8 100%);
+    border: 1px solid #e2e8ef;
+    box-shadow: 0 18px 44px rgba(0, 24, 50, .08);
+}
+.an-palco svg { display: block; }
+.an-legenda {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    min-height: 54px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 6px 18px rgba(0, 24, 50, .08);
+    font-size: .9rem;
+    line-height: 1.35;
+    text-align: center;
+}
+.an-legenda strong { display: block; font-size: 1rem; color: var(--lc, #182336); }
+.an-legenda span { color: #49566a; }
+.an-legenda.entra { animation: an-entra .55s cubic-bezier(.22, 1, .36, 1); }
+@keyframes an-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* DISC: diante de um desafio, cada perfil tende a responder de um jeito. */
+.dc-linhas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dc-linhas line { stroke: #d6dee6; stroke-width: .6; stroke-dasharray: 2 2; transition: stroke .4s ease; }
+.dc-linhas line.ativo { stroke: var(--c); stroke-width: .9; animation: dc-flui 1s linear infinite; }
+@keyframes dc-flui { to { stroke-dashoffset: -8; } }
+.dc-centro, .dc-no { position: absolute; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; text-align: center; }
+.dc-centro {
+    left: 50%;
+    top: 37%;
+    width: 92px;
+    height: 92px;
+    background: #001832;
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+    animation: dc-pulso 2.2s ease-out infinite;
+}
+.dc-centro i { display: block; font-size: 1.4rem; color: #f0c987; }
+@keyframes dc-pulso { 0% { box-shadow: 0 0 0 0 rgba(0, 24, 50, .35); } 100% { box-shadow: 0 0 0 24px rgba(0, 24, 50, 0); } }
+.dc-no {
+    width: 64px;
+    height: 64px;
+    background: #fff;
+    color: var(--c);
+    border: 2px solid color-mix(in srgb, var(--c) 30%, #fff);
+    font-size: 1.45rem;
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1), background-color .4s ease, color .4s ease, box-shadow .4s ease;
+}
+.dc-no b { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-size: .78rem; }
+.dc-no.ativo { transform: scale(1.18); background: var(--c); color: #fff; box-shadow: 0 14px 28px color-mix(in srgb, var(--c) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .dc-centro, .dc-linhas line.ativo { animation: none; } }
+    </style>
 </head>
 
 <body>
@@ -2890,6 +2956,71 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
             el.addEventListener("pointerleave", function () { alvo.style.transform = ""; });
         });
     }
+})();
+    </script>
+    <script id="im-anim-script">
+// Animacao do mapeamento (area so visual: os textos dela ja estao na pagina).
+(function () {
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Troca o texto da legenda com uma entrada suave.
+    function legenda(el, titulo, texto, cor) {
+        el.querySelector("strong").textContent = titulo;
+        el.querySelector("span").textContent = texto;
+        if (cor) el.style.setProperty("--lc", cor);
+        el.classList.remove("entra");
+        void el.offsetWidth;
+        el.classList.add("entra");
+    }
+
+    // Roda os passos em sequência só enquanto a animação está na tela.
+    function ciclo(alvo, total, intervalo, passo, espera) {
+        var i = 0, visivel = false;
+        passo(0);
+        if (reduzido) return;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(alvo);
+        } else {
+            visivel = true;
+        }
+        setTimeout(function () {
+            setInterval(function () {
+                if (!visivel) return;
+                i = (i + 1) % total;
+                passo(i);
+            }, intervalo);
+        }, espera || 0);
+    }
+
+    // DISC: o mesmo desafio no centro e a tendência de cada perfil (textos das listas da página).
+    var titulo = document.getElementById("beneficios-disc-title");
+    var cabeca = titulo && titulo.closest(".section-header");
+    if (!cabeca) return;
+    var perfis = [
+        { l: "D", n: "Dominância", r: "Iniciativa diante de desafios.", c: "#b83c3c", i: "bi-lightning-charge-fill", x: 18, y: 16 },
+        { l: "I", n: "Influência", r: "Entusiasmo diante de novas ideias.", c: "#9b7416", i: "bi-chat-dots-fill", x: 82, y: 16 },
+        { l: "S", n: "Estabilidade", r: "Escuta e disposição para cooperar.", c: "#26805c", i: "bi-people-fill", x: 82, y: 60 },
+        { l: "C", n: "Conformidade", r: "Análise cuidadosa das informações.", c: "#3264a2", i: "bi-search", x: 18, y: 60 }
+    ];
+    var palco = document.createElement("div");
+    palco.className = "an-palco";
+    palco.setAttribute("aria-hidden", "true");
+    palco.innerHTML =
+        '<svg class="dc-linhas" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+        perfis.map(function (p) { return '<line x1="50" y1="37" x2="' + p.x + '" y2="' + p.y + '" style="--c:' + p.c + '"/>'; }).join("") + "</svg>" +
+        '<div class="dc-centro"><span><i class="bi bi-flag-fill"></i>Desafio</span></div>' +
+        perfis.map(function (p) {
+            return '<div class="dc-no" style="--c:' + p.c + ";left:" + p.x + "%;top:" + p.y + '%"><i class="bi ' + p.i + '"></i><b>' + p.l + "</b></div>";
+        }).join("") +
+        '<div class="an-legenda"><strong></strong><span></span></div>';
+    cabeca.insertAdjacentElement("afterend", palco);
+
+    var nos = palco.querySelectorAll(".dc-no"), linhas = palco.querySelectorAll("line"), leg = palco.querySelector(".an-legenda");
+    ciclo(palco, 4, 2600, function (i) {
+        nos.forEach(function (n, k) { n.classList.toggle("ativo", k === i); });
+        linhas.forEach(function (l, k) { l.classList.toggle("ativo", k === i); });
+        legenda(leg, perfis[i].n, perfis[i].r, perfis[i].c);
+    });
 })();
     </script>
     <script>
