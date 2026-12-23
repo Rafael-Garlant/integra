@@ -1,5 +1,5 @@
 
-﻿
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -761,6 +761,113 @@
     .js .eneagrama-visual polygon, .js .eneagrama-visual circle, .js .eneagrama-visual text {
         animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important;
     }
+}
+
+/* ---------- Cartões dos perfis (DISC, Big Five, PVQ, Eneagrama) ---------- */
+
+.pf-cartao {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 18px;
+    align-content: start;
+    border-radius: 26px !important;
+    padding: 30px !important;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
+}
+.pf-cartao > * { grid-column: 1 / -1; }
+/* Selo ao lado do título, do subtítulo e da etiqueta de grupo. */
+.pf-cartao > .pf-selo { grid-column: 1; grid-row: 1 / span var(--pf-linhas, 2); align-self: center; margin: 0 !important; }
+.pf-cartao > .pf-topo { grid-column: 2; margin: 0 !important; }
+.pf-cartao > .pf-topo + :not(.pf-topo) { margin-top: 18px; }
+.pf-selo {
+    width: 64px !important;
+    height: 64px !important;
+    display: grid !important;
+    place-items: center;
+    border-radius: 20px !important;
+    background-color: var(--pf-cor) !important;
+    background-image: linear-gradient(135deg, var(--pf-cor), color-mix(in srgb, var(--pf-cor) 62%, #001832)) !important;
+    color: #fff !important;
+    font-size: 1.7rem !important;
+    font-weight: 800;
+    box-shadow: 0 12px 26px var(--pf-sombra);
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.pf-selo i { color: #fff !important; }
+/* Centros do Eneagrama: o selo é o próprio ícone; a cor dele continua sendo a do centro. */
+i.pf-selo { color: var(--pf-cor) !important; }
+i.pf-selo::before { color: #fff; }
+.pf-cartao > h3.pf-topo { font-size: 1.3rem; }
+.pf-cartao > p.fw-semibold.pf-topo { color: var(--pf-cor); font-size: .92rem; }
+.pf-cartao > .eneagrama-group, .pf-cartao > .pvq-group-label {
+    justify-self: start;
+    display: inline-flex;
+    margin-bottom: 4px !important;
+    padding: .22rem .65rem;
+    border-radius: 999px;
+    background: var(--pf-suave);
+    color: var(--pf-cor) !important;
+    font-size: .68rem;
+    letter-spacing: .06em;
+}
+.pf-cartao > h4 {
+    margin: 22px 0 10px !important;
+    font-size: .74rem !important;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #5e6b7b;
+}
+.pf-cartao > h4 + p:last-child { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--pf-suave); }
+
+/* Letra, número ou ícone gigante e suave ao fundo. */
+.pf-marca {
+    position: absolute;
+    right: -8px;
+    bottom: -38px;
+    z-index: -1;
+    font-size: 10rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--pf-cor);
+    opacity: .06;
+    pointer-events: none;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+}
+.pf-marca[data-letra]::before { content: attr(data-letra); }
+@media (hover: hover) {
+    .pf-cartao:hover { transform: translateY(-6px); }
+    .pf-cartao:hover .pf-selo { transform: rotate(-6deg) scale(1.06); }
+    .pf-cartao:hover .pf-marca { transform: translate(-10px, -10px) rotate(-6deg); opacity: .1; }
+}
+
+/* DISC: tendências em quadrinhos de duas colunas. */
+.disc-profile-card.pf-cartao > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.disc-profile-card.pf-cartao > ul > li { margin: 0 !important; padding: .6rem .7rem .6rem 2.3rem !important; border-radius: 12px; background: var(--pf-suave); font-size: .9rem; }
+.disc-profile-card.pf-cartao > ul > li::before { left: .7rem !important; top: .72rem !important; background: var(--pf-cor) !important; }
+
+/* Big Five: "Maior" e "Menor" em dois quadros, sem a linha entre eles. */
+.pf-cartao .dimension-range { display: grid; margin-top: 18px; padding: 0 !important; background: transparent !important; }
+.pf-cartao .dimension-divider { display: none; }
+.pf-cartao .dimension-range h4 { margin: 0 !important; padding: 14px 16px 4px; border-radius: 16px 16px 0 0; font-size: .95rem; }
+.pf-cartao .dimension-range p { margin: 0 0 10px !important; padding: 0 16px 14px; border-radius: 0 0 16px 16px; }
+.pf-cartao .dimension-range h4:first-of-type, .pf-cartao .dimension-range h4:first-of-type + p { background: var(--pf-media); }
+.pf-cartao .dimension-range h4:last-of-type, .pf-cartao .dimension-range h4:last-of-type + p { background: #f1f4f7; }
+.pf-cartao .dimension-range h4::before { position: static !important; display: inline-grid !important; vertical-align: -1px; margin-right: .45rem; }
+.pf-cartao .dimension-range h4:first-of-type::before { background: var(--pf-cor) !important; }
+
+/* Eneagrama: os três detalhes em quadros separados, sem as linhas entre eles. */
+.pf-cartao .eneagrama-detail { margin-top: 18px; padding: 0 !important; background: transparent !important; border: 0 !important; }
+.pf-cartao .eneagrama-divider { display: none; }
+.pf-cartao .eneagrama-detail h4 { margin: 0 !important; padding: 12px 14px 2px; border-radius: 14px 14px 0 0; background: var(--pf-suave); color: var(--pf-cor); font-size: .82rem; }
+.pf-cartao .eneagrama-detail p { margin: 0 0 8px !important; padding: 0 14px 12px; border-radius: 0 0 14px 14px; background: var(--pf-suave); }
+
+/* PVQ: exemplo num quadro na cor do grupo. */
+.pf-cartao .pvq-example { margin-top: 18px; background: var(--pf-suave) !important; border: 0 !important; border-radius: 16px !important; }
+.pf-cartao .pvq-example strong { color: var(--pf-cor); }
+
+@media (max-width: 575.98px) {
+    .pf-cartao { padding: 22px !important; }
+    .disc-profile-card.pf-cartao > ul { grid-template-columns: 1fr; }
 }
     </style>
     <style id="im-visual-estilo">
@@ -3058,7 +3165,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     </footer>
 
     <!-- Banner de consentimento de cookies -->
-    ﻿<!-- =====================================================
+    <!-- =====================================================
      INTEGRA - CONSENTIMENTO DE COOKIES
 ====================================================== -->
 
@@ -3149,6 +3256,47 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         var cartao = faixa.closest(".content-card");
         var letra = cartao && cartao.querySelector(".bigfive-letter");
         if (letra) faixa.style.setProperty("--im-cor", getComputedStyle(letra).backgroundColor);
+    });
+})();
+// Cartões dos perfis: cor do perfil, linhas do cabeçalho ao lado do selo e a marca grande ao fundo.
+(function () {
+    document.querySelectorAll(".disc-profile-card, .bigfive-card, .pvq-card, .eneagrama-card").forEach(function (c) {
+        var selo = c.querySelector(":scope > .disc-letter, :scope > .bigfive-letter, :scope > .pvq-value-icon, :scope > .eneagrama-number, :scope > i.feature-icon");
+        if (!selo) return;
+        var cs = getComputedStyle(selo);
+        var m = cs.backgroundColor.match(/[\d.]+/g);
+        // Selo sem fundo (ícone dos centros do Eneagrama): usa a cor do próprio ícone.
+        if (!m || (m.length > 3 && +m[3] < .5)) m = cs.color.match(/[\d.]+/g);
+        var base = m[0] + "," + m[1] + "," + m[2];
+        c.style.setProperty("--pf-cor", "rgb(" + base + ")");
+        c.style.setProperty("--pf-suave", "rgba(" + base + ",.08)");
+        c.style.setProperty("--pf-media", "rgba(" + base + ",.15)");
+        c.style.setProperty("--pf-sombra", "rgba(" + base + ",.32)");
+        c.classList.add("pf-cartao");
+        selo.classList.add("pf-selo");
+
+        var linhas = 0, el = selo.nextElementSibling;
+        while (el && el.matches(".eneagrama-group, .pvq-group-label, h3, p.fw-semibold")) {
+            el.classList.add("pf-topo");
+            linhas++;
+            if (el.tagName === "P") break;
+            el = el.nextElementSibling;
+        }
+        c.style.setProperty("--pf-linhas", Math.max(linhas, 1));
+
+        var marca = document.createElement("span");
+        marca.className = "pf-marca";
+        marca.setAttribute("aria-hidden", "true");
+        var icone = selo.tagName === "I" ? selo : selo.querySelector("i");
+        if (icone) {
+            var i = document.createElement("i");
+            i.className = icone.className.replace(/\b(feature-icon|pf-selo)\b/g, "").trim();
+            marca.appendChild(i);
+        } else {
+            // A letra/número vai como atributo, mostrada pelo CSS: não entra como texto na página.
+            marca.setAttribute("data-letra", selo.textContent.trim());
+        }
+        c.insertBefore(marca, c.firstChild);
     });
 })();
     </script>
@@ -3294,6 +3442,22 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     window.addEventListener("scroll", function () {
         if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); }
     }, { passive: true });
+
+    // ---------- Cabeçalho flutua sobre o começo da página ----------
+    // O fundo da primeira faixa passa por trás dele, sem a faixa branca em cima.
+    var proximo = cabecalho && cabecalho.nextElementSibling;
+    var primeira = proximo && proximo.tagName === "MAIN" ? proximo.firstElementChild : proximo;
+    var folgaOriginal = primeira ? parseFloat(getComputedStyle(primeira).paddingTop) || 0 : 0;
+    function encaixar() {
+        // Mede só com o cabeçalho no tamanho cheio, para a folga não mudar ao rolar.
+        if (!primeira || cabecalho.classList.contains("im-rolou")) return;
+        var altura = cabecalho.offsetHeight;
+        cabecalho.style.marginBottom = -altura + "px";
+        primeira.style.setProperty("padding-top", (folgaOriginal + altura) + "px", "important");
+    }
+    encaixar();
+    window.addEventListener("load", encaixar);
+    window.addEventListener("resize", encaixar);
     aoRolar();
 
     if (reduzido) return;
