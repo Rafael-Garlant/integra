@@ -254,15 +254,19 @@
 @keyframes im-escreve { to { clip-path: inset(0 0 0 0); } }
 @keyframes im-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @keyframes im-corre { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
 /* ---------- Entrada na rolagem ---------- */
 
-.js .im-revela {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .7s var(--im-ease), transform .7s var(--im-ease);
+/* Escondido com peso baixo (:where), para não travar o transform dos cartões depois que aparecem. */
+.js :where(.im-revela:not(.im-visivel)) { opacity: 0; }
+.js :where(.im-r-texto:not(.im-visivel)) { transform: translateY(22px); }
+.js :where(.im-r-cartao:not(.im-visivel)) { transform: translateY(36px) scale(.97); }
+.js :where(.im-r-midia:not(.im-visivel)) { transform: scale(.94); filter: blur(6px); }
+/* A transição da entrada vale até ela terminar (.im-fim); depois o bloco volta às transições dele. */
+.js .im-revela:not(.im-fim) {
+    transition: opacity .8s var(--im-ease), transform .8s var(--im-ease), filter .8s ease;
     transition-delay: var(--im-atraso, 0ms);
 }
-.js .im-revela.im-visivel { opacity: 1; transform: none; }
 
 /* ---------- Cabeçalho compacto ao rolar ---------- */
 
@@ -344,7 +348,6 @@
 /* ---------- Movimento reduzido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .js .im-revela { opacity: 1; transform: none; transition: none; }
     .im-simbolo, .im-simbolo path, .im-palavra, .im-loader-barra::after { animation: none !important; opacity: 1; clip-path: none; }
     .im-trilha > *::after { opacity: 1 !important; transform: none !important; transition: none !important; }
     .js .feature-card, .js .method-card, .js .step-card, .js .plan-card { transition: none; }
@@ -2367,37 +2370,25 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
 // Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
 // Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.
 (function () {
-    var doc = document.documentElement;
     var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ---------- Tela de carregamento ----------
+    var aoSairLoader = []; // o que espera a tela sair, como a entrada do topo da página
     var loader = document.querySelector(".im-loader");
     var inicio = Date.now();
     function tirarLoader() {
         if (!loader || loader.classList.contains("im-saiu")) return;
-        // Tempo mínimo para a animação não piscar em conexão rápida.
+        // Tempo mínimo para a logo terminar de se montar.
         var espera = Math.max(0, 1300 - (Date.now() - inicio));
         setTimeout(function () {
             loader.classList.add("im-saiu");
+            aoSairLoader.splice(0).forEach(function (f) { f(); });
             setTimeout(function () { loader.remove(); }, 600);
         }, reduzido ? 0 : espera);
     }
     if (document.readyState === "complete") tirarLoader();
     else window.addEventListener("load", tirarLoader);
     setTimeout(tirarLoader, 4000); // imagem lenta não segura a página
-
-    // ---------- Rolagem e cabeçalho ----------
-    var cabecalho = document.querySelector("header.sticky-top");
-    var agendado = false;
-    function aoRolar() {
-        agendado = false;
-        var total = doc.scrollHeight - window.innerHeight;
-        if (cabecalho) cabecalho.classList.toggle("im-rolou", window.scrollY > 10);
-    }
-    window.addEventListener("scroll", function () {
-        if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); }
-    }, { passive: true });
-    aoRolar();
 
     // ---------- Dimensões dos métodos: ficha com a inicial ----------
     document.querySelectorAll(".method-card ul, main article ul").forEach(function (lista) {
@@ -2430,37 +2421,78 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
         if (linha.querySelectorAll(":scope > * > .step-card").length >= 3) linha.classList.add("im-trilha");
     });
 
-    // ---------- Entrada na rolagem ----------
+    // ---------- Entrada na rolagem: o conteúdo aparece conforme a página desce ----------
     if (reduzido || !("IntersectionObserver" in window)) return;
-    var seletor = [
-        ".section-header", ".hero-content", ".hero-visual", ".trust-item",
-        ".feature-card", ".method-card", ".context-card", ".step-card", ".plan-card",
-        ".accordion-item", "main section h2", "main section .lead", "main article",
-        ".im-trilha"
-    ].join(",");
-    var vistos = new Set();
-    document.querySelectorAll(seletor).forEach(function (el) {
-        // Não anima dentro de algo que já anima.
-        if (el.parentElement && el.parentElement.closest(".im-revela")) return;
-        if (el.classList.contains("im-trilha")) { vistos.add(el); return; }
-        el.classList.add("im-revela");
-        vistos.add(el);
-    });
-    // Irmãos aparecem em sequência.
-    document.querySelectorAll(".row").forEach(function (linha) {
-        var i = 0;
-        linha.querySelectorAll(":scope > * > .im-revela").forEach(function (el) {
-            el.style.setProperty("--im-atraso", Math.min(i++ * 90, 450) + "ms");
+    // Blocos que entram inteiros (cartões, quadros, mídia) e textos que entram um a um.
+    var inteiros = ".feature-card, .method-card, .context-card, .step-card, .plan-card, .content-card, .premium-card, " +
+        ".disc-profile-card, .pvq-card, .eneagrama-card, .bigfive-card, .integration-item, .privacy-panel, .trust-item, " +
+        ".accordion-item, .disclaimer, .privacy-summary, .premium-note, .bigfive-note, .disc-note, .eneagrama-note, .pvq-note, " +
+        ".final-cta, .rounded-4, .card, form, .hero-visual, .an-palco, figure, table, img";
+    var midia = ".hero-visual, .an-palco, figure, table, img";
+    var textos = "h1, h2, h3, h4, h5, h6, p, ul, ol, .eyebrow, .premium-label, .cta-group, .cta-note, .hero-methods, .btn";
+    // Partes que não devem sumir ou que já têm entrada própria.
+    var fora = "header, .navbar, .dropdown-menu, .breadcrumb, .im-loader, [class*='cookie'], .iv-topo, .accordion-collapse, " +
+        ".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview";
+    // Páginas sem <main> (cadastro, entrar): a página inteira.
+    var raizes = document.querySelector("main") ? document.querySelectorAll("main, footer") : [document.body];
+    var escolhidos = [];
+    Array.prototype.forEach.call(raizes, function (raiz) {
+        raiz.querySelectorAll(inteiros + ", " + textos).forEach(function (el) {
+            if (el.closest(fora)) return;
+            // Dentro de um bloco que já entra, não anima de novo.
+            if (el.parentElement && el.parentElement.closest(".im-revela")) return;
+            el.classList.add("im-revela", el.matches(midia) ? "im-r-midia" : el.matches(inteiros) ? "im-r-cartao" : "im-r-texto");
+            escolhidos.push(el);
         });
     });
+    // O que aparece junto entra em cascata.
+    function mostrar(el, ordem) {
+        el.style.setProperty("--im-atraso", Math.min(ordem * 70, 560) + "ms");
+        el.classList.add("im-visivel");
+    }
+    var pendentes = new Set();
     var observador = new IntersectionObserver(function (entradas) {
+        var k = 0;
         entradas.forEach(function (e) {
             if (!e.isIntersecting) return;
-            e.target.classList.add("im-visivel");
+            mostrar(e.target, k++);
             observador.unobserve(e.target);
+            pendentes.delete(e.target);
         });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 }); // 0: bloco muito alto nunca chegaria a 8% visível
-    vistos.forEach(function (el) { observador.observe(el); });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 }); // 0: bloco muito alto nunca chegaria a uma fração visível
+    // No fim da página, o que estiver na faixa de baixo da tela (que a margem acima ignora) aparece também.
+    function noFim() {
+        if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 2) return;
+        var k = 0;
+        pendentes.forEach(function (el) {
+            if (el.getBoundingClientRect().top >= window.innerHeight) return;
+            mostrar(el, k++);
+            observador.unobserve(el);
+            pendentes.delete(el);
+        });
+    }
+    window.addEventListener("scroll", noFim, { passive: true });
+    // Terminada a entrada, o bloco volta às transições dele (como subir ao passar o mouse).
+    document.addEventListener("transitionend", function (e) {
+        var el = e.target;
+        if (e.propertyName === "transform" && el.classList && el.classList.contains("im-visivel")) el.classList.add("im-fim");
+    });
+    function comecar() {
+        // O que já está na tela aparece na hora, sem depender do observador (tela de login, por exemplo).
+        var altura = window.innerHeight * .94;
+        var naTela = escolhidos.map(function (el) { var r = el.getBoundingClientRect(); return r.top < altura && r.bottom > 0; });
+        var k = 0;
+        escolhidos.forEach(function (el, i) {
+            if (naTela[i]) { mostrar(el, k++); return; }
+            pendentes.add(el);
+            observador.observe(el);
+        });
+        document.querySelectorAll(".im-trilha").forEach(function (el) { observador.observe(el); });
+        noFim();
+    }
+    // O topo da página entra quando a tela de carregamento sai.
+    if (loader && !loader.classList.contains("im-saiu")) aoSairLoader.push(comecar);
+    else comecar();
 })();
     </script>
 </body>
