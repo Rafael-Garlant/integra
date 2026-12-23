@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada | Integra</title>
+    <meta name="robots" content="noindex">
+    <!-- Esta página aparece em qualquer endereço que não existe; por isso os caminhos começam em /integra/ (Pages). No Flask: /static/... e as rotas. -->
+    <link rel="icon" href="/integra/static/imagens/favicon.ico">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --navy: #001832;
+            --verde: #016257;
+            --verde-2: #0b8a78;
+            --ouro: #cb9237;
+            --texto: #182336;
+            --texto-2: #49566a;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--texto);
+            background: #f4f7f9;
+            overflow-x: hidden;
+        }
+
+        /* ---------- Fundo: manchas nas cores do Integra e trama de pontos ---------- */
+        .fundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .fundo::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(1, 98, 87, .10) 1px, transparent 1.5px);
+            background-size: 26px 26px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 75%);
+        }
+        .fundo span { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--cor) 0%, transparent 68%); animation: mancha 18s ease-in-out infinite; }
+        .fundo span:nth-child(1) { --cor: rgba(11, 138, 120, .26); width: 720px; height: 720px; top: -300px; left: -220px; }
+        .fundo span:nth-child(2) { --cor: rgba(203, 146, 55, .22); width: 620px; height: 620px; bottom: -280px; right: -180px; animation-delay: -6s; }
+        @keyframes mancha { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.1); } }
+
+        /* ---------- Cabeçalho ---------- */
+        header { position: relative; z-index: 2; padding: 12px; }
+        .barra {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, .8);
+            -webkit-backdrop-filter: saturate(1.8) blur(16px);
+            backdrop-filter: saturate(1.8) blur(16px);
+            border: 1px solid rgba(226, 232, 239, .9);
+            box-shadow: 0 8px 28px rgba(0, 24, 50, .08);
+        }
+        .barra img { height: 34px; display: block; }
+        .botao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            min-height: 48px;
+            padding: .7rem 1.35rem;
+            border-radius: 14px;
+            border: 1.5px solid transparent;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: transform .25s var(--ease), box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+        }
+        .botao-principal { background: linear-gradient(135deg, var(--verde), var(--verde-2)); color: #fff; box-shadow: 0 12px 26px rgba(1, 98, 87, .28); }
+        .botao-contorno { border-color: #cfd8e1; background: #fff; color: var(--verde); }
+        .botao:focus-visible, .chip:focus-visible { outline: 3px solid rgba(1, 98, 87, .35); outline-offset: 3px; }
+        @media (hover: hover) {
+            .botao:hover { transform: translateY(-2px); }
+            .botao-contorno:hover { border-color: var(--verde); }
+        }
+        .barra .botao { min-height: 42px; padding: .5rem 1rem; }
+
+        /* ---------- Conteúdo ---------- */
+        main { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 24px 20px 48px; }
+        .centro { max-width: 680px; text-align: center; }
+        .entra { opacity: 0; transform: translateY(18px); animation: entra .8s var(--ease) forwards; }
+        .entra:nth-child(2) { animation-delay: .1s; }
+        .entra:nth-child(3) { animation-delay: .2s; }
+        .entra:nth-child(4) { animation-delay: .3s; }
+        .entra:nth-child(5) { animation-delay: .4s; }
+        .entra:nth-child(6) { animation-delay: .5s; }
+        @keyframes entra { to { opacity: 1; transform: none; } }
+
+        /* "404" com o zero feito de quatro anéis, um por mapeamento, girando em volta de uma bússola. */
+        .numero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .06em;
+            font-size: clamp(6rem, 22vw, 11rem);
+            font-weight: 900;
+            line-height: 1;
+            color: var(--navy);
+            letter-spacing: -.04em;
+        }
+        .numero > b { background: linear-gradient(160deg, #001832 0%, #014d4a 60%, #016257 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .zero { position: relative; width: .78em; height: .98em; }
+        .zero svg { width: 100%; height: 100%; overflow: visible; }
+        .contorno { fill: none; stroke: url(#tinta); stroke-width: 13; }
+        /* Os quatro mapeamentos giram juntos, como uma roda, dentro do zero. */
+        .roda { transform-origin: 50px 62px; animation: gira 6s linear infinite; }
+        .roda ellipse { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 38 167; }
+        @keyframes gira { to { transform: rotate(360deg); } }
+        .bussola { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: .17em; color: var(--navy); animation: procura 3s ease-in-out infinite; }
+        @keyframes procura { 0%, 100% { transform: rotate(-25deg); } 50% { transform: rotate(25deg); } }
+
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 18px;
+            padding: .4rem .95rem;
+            border-radius: 999px;
+            background: rgba(1, 98, 87, .08);
+            color: var(--verde);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        h1 { margin: 14px 0 10px; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; color: var(--navy); }
+        .frase { margin: 0 auto; max-width: 460px; font-size: 1.08rem; line-height: 1.6; color: var(--texto-2); }
+        .acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .mapeamentos { margin-top: 34px; }
+        .mapeamentos p { margin: 0 0 12px; font-size: .9rem; font-weight: 600; color: var(--texto-2); }
+        .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .55rem 1rem;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #e2e8ef;
+            color: var(--texto);
+            font-weight: 700;
+            font-size: .9rem;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(0, 24, 50, .06);
+            transition: transform .25s var(--ease), border-color .25s ease, box-shadow .25s ease;
+        }
+        .chip::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+        @media (hover: hover) { .chip:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 12px 24px rgba(0, 24, 50, .1); } }
+
+        footer { position: relative; z-index: 1; padding: 0 20px 22px; text-align: center; font-size: .85rem; color: var(--texto-2); }
+        footer a { color: var(--verde); font-weight: 600; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .barra { padding: 8px 12px; }
+            .barra img { height: 28px; }
+            .acoes .botao { flex: 1 1 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fundo span, .roda, .bussola { animation: none; }
+            .entra { opacity: 1; transform: none; animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fundo" aria-hidden="true"><span></span><span></span></div>
+
+    <header>
+        <div class="barra">
+            <a href="/integra/copia-do-site/index.html" aria-label="Integra, página inicial"><img src="/integra/static/imagens/integra.svg" alt="Integra"></a>
+            <a class="botao botao-contorno" href="/integra/copia-do-site/entrar.html"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Entrar</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="centro">
+            <div class="numero entra" aria-hidden="true">
+                <b>4</b>
+                <span class="zero">
+                    <svg viewBox="0 0 100 124">
+                        <defs>
+                            <linearGradient id="tinta" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#001832"/><stop offset=".6" stop-color="#014d4a"/><stop offset="1" stop-color="#016257"/>
+                            </linearGradient>
+                        </defs>
+                        <ellipse class="contorno" cx="50" cy="62" rx="40" ry="54"/>
+                        <g class="roda">
+                            <ellipse cx="50" cy="62" rx="24" ry="34" stroke="#b83c3c" stroke-dashoffset="0"/>
+                            <ellipse cx="50" cy="62" rx="24" ry="34" stroke="#7956a8" stroke-dashoffset="-51"/>
+                            <ellipse cx="50" cy="62" rx="24" ry="34" stroke="#26805c" stroke-dashoffset="-102"/>
+                            <ellipse cx="50" cy="62" rx="24" ry="34" stroke="#a34e39" stroke-dashoffset="-153"/>
+                        </g>
+                    </svg>
+                    <i class="bi bi-compass bussola"></i>
+                </span>
+                <b>4</b>
+            </div>
+            <span class="etiqueta entra"><i class="bi bi-signpost-split" aria-hidden="true"></i>Erro 404</span>
+            <h1 class="entra">Página não encontrada</h1>
+            <p class="frase entra">O endereço pode estar errado ou a página mudou de lugar.</p>
+            <div class="acoes entra">
+                <a class="botao botao-principal" href="/integra/copia-do-site/index.html"><i class="bi bi-house-door" aria-hidden="true"></i>Voltar ao início</a>
+                <a class="botao botao-contorno" href="/integra/copia-do-site/cadastro.html">Começar gratuitamente<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <nav class="mapeamentos entra" aria-label="Mapeamentos">
+                <p>Ou conheça um mapeamento:</p>
+                <div class="chips">
+                    <a class="chip" style="--c:#b83c3c" href="/integra/copia-do-site/teste-disc.html">DISC</a>
+                    <a class="chip" style="--c:#7956a8" href="/integra/copia-do-site/teste-big-five.html">Big Five</a>
+                    <a class="chip" style="--c:#26805c" href="/integra/copia-do-site/teste-pvq.html">PVQ</a>
+                    <a class="chip" style="--c:#a34e39" href="/integra/copia-do-site/teste-eneagrama.html">Eneagrama</a>
+                </div>
+            </nav>
+        </div>
+    </main>
+
+    <footer>© Integra · <a href="/integra/copia-do-site/politica-de-privacidade.html">Política de Privacidade</a></footer>
+</body>
+</html>

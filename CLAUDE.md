@@ -1,6 +1,6 @@
 # Integra
 
-Site oficial: https://integraperfil.com.br. `copia-do-site\` guarda as páginas públicas como vieram do site no ar. `moldes-flask\` guarda os moldes do Flask como vieram, sem mudança. Na raiz, `index.html` e `teste_*.html` só levam para a página certa de `copia-do-site`, para quem abre o Pages.
+Site oficial: https://integraperfil.com.br. `copia-do-site\` guarda as páginas públicas como vieram do site no ar. `moldes-flask\` guarda os moldes do Flask como vieram, sem mudança. Na raiz, `index.html` e `teste_*.html` só levam para a página certa de `copia-do-site`, para quem abre o Pages. `404.html` (raiz) é a página de endereço não encontrado: o Pages a mostra em qualquer caminho que não existe, por isso os caminhos dela começam em `/integra/`; no Flask, virar molde do `errorhandler(404)` com `/static/` e as rotas.
 
 ## Regras
 1. Manter os textos das páginas.
