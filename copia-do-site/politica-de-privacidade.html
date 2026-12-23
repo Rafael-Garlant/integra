@@ -882,6 +882,152 @@ html {
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-politica-estilo">
+/* Política de privacidade: índice que acompanha a leitura e seções em cartões. Só estilo e organização: nenhum texto muda. */
+
+/* ---------- Layout: índice ao lado do texto ---------- */
+
+.privacy-document { max-width: none; margin: 0; }
+@media (min-width: 992px) {
+    .pp-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 44px; align-items: start; }
+}
+
+/* ---------- Índice ---------- */
+
+.pp-indice { position: sticky; top: 104px; margin-bottom: 24px; }
+.pp-indice details {
+    border: 1px solid #e2e8ef;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 24, 50, .06);
+    overflow: hidden;
+}
+.pp-indice summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 800;
+    color: #001832;
+}
+.pp-indice summary::-webkit-details-marker { display: none; }
+.pp-indice summary > i { width: 38px; height: 38px; display: grid; place-items: center; flex: none; border-radius: 12px; background: #eaf5f2; color: #016257; font-size: 1.05rem; }
+.pp-indice summary small { display: block; font-weight: 600; color: #6a7889; font-size: .78rem; }
+.pp-indice summary::after { content: "+"; margin-left: auto; font-size: 1.3rem; color: #016257; transition: transform .3s ease; }
+.pp-indice details[open] summary::after { transform: rotate(45deg); }
+.pp-indice ol { list-style: none; margin: 0; padding: 0 10px 14px; max-height: calc(100vh - 230px); overflow-y: auto; }
+.pp-indice li { margin: 0; }
+.pp-indice a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: #49566a;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color .25s ease, color .25s ease;
+}
+.pp-indice a:hover { background: #f3f7f8; color: #016257; }
+.pp-indice a b {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef2f5;
+    color: #49566a;
+    font-size: .74rem;
+    transition: background-color .25s ease, color .25s ease;
+}
+/* Seção atual em destaque; as que já passaram ganham um visto. */
+.pp-indice a.pp-atual { background: #eaf5f2; color: #016257; }
+.pp-indice a.pp-atual b { background: #016257; color: #fff; }
+.pp-indice a.pp-lida b { background: #d6ede6; color: transparent; position: relative; }
+.pp-indice a.pp-lida b::after { content: "\2713"; position: absolute; color: #016257; font-size: .8rem; }
+
+/* ---------- Seções em cartões ---------- */
+
+.pp-secao {
+    scroll-margin-top: 110px;
+    margin-bottom: 18px;
+    padding: 30px 34px;
+    border: 1px solid #e6ecf1;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 24, 50, .04);
+}
+.privacy-document .pp-secao h2 { display: flex; align-items: center; gap: 14px; margin-top: 0; }
+.pp-icone {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #eaf5f2, #d6ede6);
+    color: #016257;
+    font-size: 1.25rem;
+}
+.privacy-document h3 { color: #016257 !important; }
+.privacy-document ul { list-style: none; padding-left: 0 !important; }
+.privacy-document ul > li { position: relative; padding-left: 1.6rem; }
+.privacy-document ul > li::before {
+    content: "";
+    position: absolute;
+    left: .45rem;
+    top: .72em;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: #0b8a78;
+}
+
+/* Resumo e controladora com visual de ficha. */
+.privacy-summary { padding: 26px 30px !important; margin-bottom: 18px !important; }
+.privacy-controller { padding: 22px 26px !important; border-radius: 18px !important; background: #f7f9fb !important; border-color: #e6ecf1 !important; }
+
+/* Contato: cartão escuro com o e-mail em destaque. */
+.privacy-contact.pp-secao {
+    border: 0;
+    background: linear-gradient(135deg, #001832 0%, #014d4a 60%, #016257 100%);
+    color: rgba(255, 255, 255, .85);
+    box-shadow: 0 24px 50px rgba(0, 24, 50, .18);
+}
+.privacy-document .privacy-contact h2 { color: #fff; }
+.privacy-contact .pp-icone { background: rgba(255, 255, 255, .12); color: #f0c987; }
+.privacy-contact p.fw-bold { margin: 8px 0 18px; }
+.privacy-contact p.fw-bold a {
+    display: inline-flex;
+    align-items: center;
+    padding: .75rem 1.3rem;
+    border-radius: 14px;
+    background: #fff;
+    color: #016257 !important;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.privacy-contact p.fw-bold a:hover { transform: translateY(-2px); }
+.privacy-contact p.fw-bold > i { color: #f0c987; }
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 991.98px) {
+    .pp-indice { position: static; }
+    .pp-indice ol { max-height: none; }
+}
+@media (max-width: 575.98px) {
+    .pp-secao { padding: 22px 18px; border-radius: 20px; }
+    .privacy-document .pp-secao h2 { gap: 10px; }
+    .pp-icone { width: 40px; height: 40px; font-size: 1.1rem; }
+}
+    </style>
 </head>
 
 <body>
@@ -2493,6 +2639,8 @@ html {
     // O fundo da primeira faixa passa por trás dele, sem a faixa branca em cima.
     var proximo = cabecalho && cabecalho.nextElementSibling;
     var primeira = proximo && proximo.tagName === "MAIN" ? proximo.firstElementChild : proximo;
+    // Pula o que não aparece na tela (a política tem um <style> logo no começo do <main>).
+    while (primeira && /^(STYLE|SCRIPT|LINK|TEMPLATE)$/.test(primeira.tagName)) primeira = primeira.nextElementSibling;
     var folgaOriginal = primeira ? parseFloat(getComputedStyle(primeira).paddingTop) || 0 : 0;
     function encaixar() {
         // Mede só com o cabeçalho no tamanho cheio, para a folga não mudar ao rolar.
@@ -2559,6 +2707,98 @@ html {
         });
     }, { rootMargin: "200px 0px" });
     secoes.forEach(function (s) { vigia.observe(s); });
+})();
+    </script>
+    <script id="im-politica-script">
+// Política de privacidade: agrupa cada título com o texto dele num cartão, põe um ícone do assunto
+// e monta o índice que acompanha a leitura. Os textos não mudam; só ganham uma caixa em volta.
+(function () {
+    var doc = document.querySelector(".privacy-document");
+    if (!doc) return;
+
+    var icones = [
+        [/quem somos/i, "bi-building"], [/dados pessoais tratamos/i, "bi-database"], [/finalidades/i, "bi-bullseye"],
+        [/bases legais/i, "bi-journal-check"], [/intelig/i, "bi-stars"], [/compartilhamento/i, "bi-share"],
+        [/transfer/i, "bi-globe2"], [/cookies/i, "bi-toggles"], [/armazenamento/i, "bi-archive"],
+        [/segurança/i, "bi-shield-lock"], [/direitos/i, "bi-person-check"], [/altera/i, "bi-arrow-repeat"],
+        [/contato/i, "bi-envelope"]
+    ];
+    function iconeDe(texto) {
+        for (var i = 0; i < icones.length; i++) if (icones[i][0].test(texto)) return icones[i][1];
+        return "bi-file-text";
+    }
+
+    // Cada título (h2) e o que vem depois dele, até o próximo título, vão para um cartão.
+    var secoes = [];
+    Array.prototype.slice.call(doc.children).forEach(function (el) {
+        if (el.matches(".privacy-contact")) { secoes.push(el); return; }
+        if (el.tagName === "H2") {
+            var cartao = document.createElement("section");
+            doc.insertBefore(cartao, el);
+            secoes.push(cartao);
+        }
+        var atual = secoes[secoes.length - 1];
+        if (atual && atual.tagName === "SECTION" && el !== atual && !el.matches(".privacy-contact")) atual.appendChild(el);
+    });
+
+    var itens = [];
+    secoes.forEach(function (s, i) {
+        var titulo = s.querySelector("h2");
+        if (!titulo) return;
+        s.classList.add("pp-secao");
+        s.id = s.id || "secao-" + (i + 1);
+        var texto = titulo.textContent.trim().replace(/\s+/g, " ");
+        var icone = document.createElement("span");
+        icone.className = "pp-icone";
+        icone.setAttribute("aria-hidden", "true");
+        icone.innerHTML = '<i class="bi ' + iconeDe(texto) + '"></i>';
+        titulo.insertBefore(icone, titulo.firstChild);
+        var partes = texto.match(/^(\d+)\.\s*(.*)$/);
+        itens.push({ id: s.id, num: partes ? partes[1] : String(i + 1), nome: partes ? partes[2] : texto, secao: s });
+    });
+    if (!itens.length) return;
+
+    // Índice: número, nome e tempo de leitura (200 palavras por minuto).
+    var palavras = doc.textContent.trim().split(/\s+/).length;
+    var minutos = Math.max(1, Math.round(palavras / 200));
+    var indice = document.createElement("aside");
+    indice.className = "pp-indice";
+    indice.innerHTML = '<details open><summary><i class="bi bi-list-ul" aria-hidden="true"></i><span>Nesta página<small>' +
+        itens.length + " seções · cerca de " + minutos + ' min de leitura</small></span></summary><nav aria-label="Índice da política"><ol>' +
+        itens.map(function (it) {
+            return '<li><a href="#' + it.id + '"><b>' + it.num + "</b><span>" + it.nome + "</span></a></li>";
+        }).join("") + "</ol></nav></details>";
+    var conteiner = doc.parentElement;
+    conteiner.classList.add("pp-layout");
+    conteiner.insertBefore(indice, doc);
+    // No celular o índice começa fechado, para não empurrar o texto.
+    if (window.matchMedia("(max-width: 991.98px)").matches) indice.querySelector("details").removeAttribute("open");
+
+    // Seção atual em destaque e as anteriores marcadas como lidas.
+    var links = indice.querySelectorAll("a");
+    function marcar(atual) {
+        links.forEach(function (a, i) {
+            a.classList.toggle("pp-atual", i === atual);
+            a.classList.toggle("pp-lida", i < atual);
+            if (i === atual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+    }
+    var agendado = false;
+    function aoRolar() {
+        agendado = false;
+        var linha = window.innerHeight * .35, atual = 0;
+        itens.forEach(function (it, i) { if (it.secao.getBoundingClientRect().top <= linha) atual = i; });
+        marcar(atual);
+    }
+    window.addEventListener("scroll", function () {
+        if (!agendado) { agendado = true; requestAnimationFrame(aoRolar); }
+    }, { passive: true });
+    aoRolar();
+
+    // No celular, escolher uma seção fecha o índice.
+    indice.addEventListener("click", function (e) {
+        if (e.target.closest("a") && window.matchMedia("(max-width: 991.98px)").matches) indice.querySelector("details").removeAttribute("open");
+    });
 })();
     </script>
     <script>

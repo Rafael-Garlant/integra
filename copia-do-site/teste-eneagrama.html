@@ -3765,6 +3765,8 @@ html {
     // O fundo da primeira faixa passa por trás dele, sem a faixa branca em cima.
     var proximo = cabecalho && cabecalho.nextElementSibling;
     var primeira = proximo && proximo.tagName === "MAIN" ? proximo.firstElementChild : proximo;
+    // Pula o que não aparece na tela (a política tem um <style> logo no começo do <main>).
+    while (primeira && /^(STYLE|SCRIPT|LINK|TEMPLATE)$/.test(primeira.tagName)) primeira = primeira.nextElementSibling;
     var folgaOriginal = primeira ? parseFloat(getComputedStyle(primeira).paddingTop) || 0 : 0;
     function encaixar() {
         // Mede só com o cabeçalho no tamanho cheio, para a folga não mudar ao rolar.
