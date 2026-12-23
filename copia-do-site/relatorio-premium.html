@@ -4567,7 +4567,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     var textos = "h1, h2, h3, h4, h5, h6, p, ul, ol, .eyebrow, .premium-label, .cta-group, .cta-note, .hero-methods, .btn";
     // Partes que não devem sumir ou que já têm entrada própria.
     var fora = "header, .navbar, .dropdown-menu, .breadcrumb, .im-loader, [class*='cookie'], .iv-topo, .accordion-collapse, " +
-        ".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview";
+        ".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview, .fixed-footer"; // rodapé fixo nunca "entra na tela"
     // Páginas sem <main> (cadastro, entrar): a página inteira.
     var raizes = document.querySelector("main") ? document.querySelectorAll("main, footer") : [document.body];
     var escolhidos = [];

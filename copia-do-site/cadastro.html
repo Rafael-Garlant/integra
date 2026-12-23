@@ -752,6 +752,275 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     .text-highlight, .plan-card-premium::before, .iv-malha span { animation: none !important; }
 }
     </style>
+    <style id="im-acesso-estilo">
+/* Telas de acesso (entrar e cadastro) com a identidade do site. Só estilo: textos, campos e envios iguais. */
+
+@keyframes ac-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ac-gira { to { transform: rotate(360deg); } }
+@keyframes ac-mancha { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.1); } }
+@keyframes ac-roda { to { transform: rotate(360deg); } }
+
+/* ---------- Fundo: cores do Integra com manchas suaves (degradê, sem desfoque) ---------- */
+
+body { background: #f4f7f9 !important; }
+.ac-fundo { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ac-fundo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(1, 98, 87, .10) 1px, transparent 1.5px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%);
+}
+.ac-fundo span { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--cor) 0%, transparent 68%); animation: ac-mancha 18s ease-in-out infinite; }
+.ac-fundo span:nth-child(1) { --cor: rgba(11, 138, 120, .28); width: 720px; height: 720px; top: -300px; left: -220px; }
+.ac-fundo span:nth-child(2) { --cor: rgba(203, 146, 55, .22); width: 620px; height: 620px; bottom: -280px; right: -180px; animation-delay: -6s; }
+.ac-fundo span:nth-child(3) { --cor: rgba(43, 94, 168, .14); width: 480px; height: 480px; top: 35%; right: 25%; animation-delay: -12s; }
+.login-container, #main-content { position: relative; z-index: 1; }
+
+/* ---------- Campos ---------- */
+
+.form-group label { font-weight: 600; font-size: .88rem; color: #33425a; margin-bottom: .4rem; }
+.form-control {
+    height: 52px !important;
+    padding-left: 46px !important;
+    border: 1.5px solid #dbe3ea !important;
+    border-radius: 14px !important;
+    background-color: #f8fafb !important;
+    background-image: var(--ac-icone, none);
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    background-size: 18px 18px;
+    color: #182336;
+    transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.form-control::placeholder { color: #9aa7b5; }
+.form-control:focus { border-color: #016257 !important; background-color: #fff !important; box-shadow: 0 0 0 4px rgba(1, 98, 87, .12) !important; outline: 0; }
+/* Visto verde quando o campo está preenchido certo (senha e lista ficam de fora: lá há o olho e a seta). */
+/* CPF e telefone têm máscara (o campo nunca fica vazio): o script decide o visto deles (.ac-ok). */
+input.form-control:not([type="password"]):not(#cpf):not(#telefone):not(:placeholder-shown):valid:not(:focus),
+input.form-control.ac-ok:not(:focus) {
+    background-image: var(--ac-icone, none), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23016257' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+    background-position: 15px center, right 15px center;
+    background-size: 18px 18px, 16px 16px;
+    padding-right: 40px;
+}
+.form-control:user-invalid { border-color: #c0392b !important; }
+
+/* Ícone de cada campo (cinza azulado). */
+#email { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"); }
+#password, #senha, #repetir_senha { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+#nome { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E"); }
+#cpf { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M14 10h4M14 14h4M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2'/%3E%3C/svg%3E"); }
+#telefone { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E"); }
+#data_nascimento { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E"); }
+#genero { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 20c0-3 3-5 6-5s6 2 6 5'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M15.5 14.5c3 0 5.5 1.5 5.5 4.5'/%3E%3C/svg%3E"); }
+#profissao { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'/%3E%3C/svg%3E"); }
+#cargo { --ac-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378889a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z'/%3E%3C/svg%3E"); }
+
+/* Mostrar e ocultar a senha. */
+.ac-senha { position: relative; display: block; }
+.ac-senha .form-control { padding-right: 50px !important; }
+.ac-olho {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #78889a;
+    translate: 0 -50%;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+.ac-olho:hover, .ac-olho:focus-visible { background: #eef7f4; color: #016257; outline: 0; }
+.ac-olho svg { width: 20px; height: 20px; }
+.ac-olho .ac-risco { display: none; }
+.ac-olho[aria-pressed="true"] .ac-risco { display: inline; }
+
+/* ---------- Botões e links ---------- */
+
+.login-form .btn-primary, #main-content .btn-primary {
+    height: 52px;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #016257 0%, #0b8a78 100%) !important;
+    color: #fff !important;
+    font-weight: 700;
+    letter-spacing: .01em;
+    box-shadow: 0 12px 26px rgba(1, 98, 87, .28);
+}
+.login-form .btn-primary:hover, #main-content .btn-primary:hover { filter: brightness(1.06); }
+.login-form .btn-primary:focus-visible, #main-content .btn-primary:focus-visible { box-shadow: 0 0 0 4px rgba(1, 98, 87, .25); }
+/* Enviando: indicador girando e sem segundo clique. */
+.ac-enviando { pointer-events: none; opacity: .88; }
+.ac-enviando::before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-right: .55rem;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: ac-roda .7s linear infinite;
+}
+.login-form .btn-light {
+    height: 52px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #dbe3ea !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    font-weight: 600;
+    color: #182336 !important;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.login-form .btn-light:hover { border-color: #016257 !important; box-shadow: 0 8px 20px rgba(0, 24, 50, .08); }
+.login-form a:not(.btn), #main-content a:not(.btn) { color: #016257; font-weight: 600; text-decoration: none; }
+.login-form a:not(.btn):hover, #main-content a:not(.btn):hover { text-decoration: underline; }
+.login-form .btn-link { padding: 0; color: #016257 !important; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.login-form .btn-link:hover { text-decoration: underline; }
+
+/* ---------- Entrar ---------- */
+
+.login-container {
+    max-width: 1040px !important;
+    min-height: 600px;
+    border-radius: 28px !important;
+    border: 1px solid rgba(226, 232, 239, .9);
+    background: rgba(255, 255, 255, .9) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px rgba(0, 24, 50, .14) !important;
+}
+.login-image {
+    position: relative;
+    overflow: hidden;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(160deg, #e6f3ef 0%, #f6fbfa 55%, #fbf3e4 100%) !important;
+}
+.login-image .logo { position: relative; z-index: 1; max-width: 330px; animation: ac-flutua 6s ease-in-out infinite; }
+.login-form { padding: 48px !important; }
+.login-form h3 { font-weight: 800; font-size: 1.75rem; color: #001832; }
+/* "Lembre-me" e "Esqueci minha Senha" na mesma linha. */
+.login-form .form-group.d-md-flex { display: flex !important; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.login-form .form-group.d-md-flex > .w-50 { width: auto !important; }
+.checkbox-wrap { display: inline-flex !important; flex-direction: row-reverse; align-items: center; gap: .5rem; cursor: pointer; font-weight: 600; color: #33425a; }
+.checkbox-wrap input { width: 18px; height: 18px; margin: 0; accent-color: #016257; cursor: pointer; }
+.checkbox-wrap .checkmark { display: none; }
+.login-form small { line-height: 1.45; }
+
+/* Os quatro mapeamentos girando em volta da logo. */
+.ac-orbita { position: absolute; inset: 6%; pointer-events: none; }
+.ac-orbita::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(88%, 420px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(1, 98, 87, .2);
+    animation: ac-gira 70s linear infinite;
+}
+.ac-selo {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .42rem .85rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(0, 24, 50, .10);
+    font-size: .8rem;
+    font-weight: 700;
+    color: #182336;
+    white-space: nowrap;
+    animation: ac-flutua 5s ease-in-out infinite;
+}
+.ac-selo i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+.ac-selo:nth-child(1) { top: 10%; left: 6%; }
+.ac-selo:nth-child(2) { top: 16%; right: 2%; animation-delay: -1.2s; }
+.ac-selo:nth-child(3) { bottom: 16%; left: 2%; animation-delay: -2.4s; }
+.ac-selo:nth-child(4) { bottom: 10%; right: 6%; animation-delay: -3.6s; }
+
+/* ---------- Cadastro ---------- */
+
+.cabecalho-pagina {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 38px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(135deg, #001832 0%, #014d4a 60%, #016257 100%) !important;
+    box-shadow: 0 24px 50px rgba(0, 24, 50, .18);
+}
+.cabecalho-pagina::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    top: -160px;
+    right: -90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240, 201, 135, .28), transparent 68%);
+    pointer-events: none;
+}
+.cabecalho-pagina h1 { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 800 !important; }
+.cabecalho-pagina h1 i {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .12);
+    color: #f0c987;
+    font-size: 1.5rem;
+}
+.cabecalho-pagina p { position: relative; z-index: 1; color: rgba(255, 255, 255, .82); margin-left: 66px; }
+#main-content .card { border: 1px solid rgba(226, 232, 239, .9) !important; border-radius: 24px !important; box-shadow: 0 24px 60px rgba(0, 24, 50, .10) !important; overflow: hidden; }
+#main-content .card-body { padding: 36px !important; }
+#main-content .form-group.text-right .btn-primary { min-width: 240px; padding: 0 28px; }
+.custom-control-input:checked ~ .custom-control-label::before { background-color: #016257 !important; border-color: #016257 !important; }
+.custom-control-input { accent-color: #016257; }
+.site-footer.fixed-footer {
+    background: rgba(255, 255, 255, .82) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 0 !important;
+    box-shadow: 0 -8px 24px rgba(0, 24, 50, .06);
+}
+.site-footer a { color: #016257 !important; font-weight: 600; }
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 767.98px) {
+    .ac-orbita { display: none; }
+    .login-container { border-radius: 22px !important; min-height: 0; }
+    .login-image .logo { max-width: 240px; }
+    .login-form { padding: 26px 22px !important; }
+    .cabecalho-pagina { padding: 24px !important; margin-top: 18px !important; }
+    .cabecalho-pagina p { margin-left: 0; margin-top: 8px; }
+    /* Margens do cartão e do corpo somadas deixavam o formulário estreito. */
+    #main-content .card { padding: 0 !important; margin: 0 0 32px !important; }
+    #main-content .card-body { padding: 22px 18px !important; }
+    #main-content .form-group.text-right .btn-primary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-fundo span, .login-image .logo, .ac-orbita::before, .ac-selo { animation: none !important; }
+}
+    </style>
 </head>
 <body class="guest-gradient">
     <div class="im-loader" aria-hidden="true"><svg class="im-logo" viewBox="0 0 2015 449" aria-hidden="true" focusable="false"><g class="im-palavra"><path fill="#182336" d="m1891.7 108c7.1 2.1 11.2 7.3 14 13.8 5.5 13.1 11 26.2 16.3 39.4 19.2 47.3 37 95.1 54.7 142.9 3.3 8.8 6.5 17.5 9.7 26.3 5 13.9 13.1 25.7 24.1 35.5q2.1 1.95 4.2 3.9c0.1 0.1 0.1 0.3 0.3 0.6-0.4 0.1-0.8 0.3-1.2 0.4-7.2 0.6-14.5 1.6-21.7 1.8q-16.65 0.45-33.3 0c-8.2-0.2-16.4-0.9-24.5-2.8-2.2-0.5-4.3-1.3-6.5-2 0.7-1.2 1.6-1.5 2.5-1.8 1.8-0.7 3.6-1.3 5.5-1.8 2.4-0.6 3.4-2.1 3.7-4.5 0.9-7.4 0-14.7-1.7-21.8-1.9-8-5-15.7-8.1-23.3-2.1-5.2-4.2-10.4-6.3-15.5-0.2-0.4-0.4-0.9-0.7-1.4-26.7-1.4-53.4-0.4-80.2-1.2-0.4 0.9-0.7 1.6-1.1 2.4-5.8 14.4-11.7 28.7-16.5 43.4-1 3.1-1.9 6.3-2.9 9.4-0.4 1.2-0.2 2 0.7 2.8 2.3 2 4.6 4 6.9 5.9 2.3 1.9 4.6 3.7 6.8 5.5-0.5 1.5-1.5 1.5-2.6 1.5-8.9 0.2-17.7 0.6-26.6 0.7q-24.6 0.45-49.2 0.6c-7.6 0-15.2-0.5-22.6-2.3-9.8-2.4-18.1-7.5-25.6-14.1-8.9-7.8-16.4-16.8-23-26.6-6.4-9.7-12.5-19.7-18.8-29.5-4.9-7.7-10-15.2-15.1-22.8-3.7-5.6-9-8.5-15.8-8.4-4.2 0-8.3 0.1-12.5 0-1.5 0-2 0.5-2.2 1.9-0.1 0.5-0.1 1.1-0.1 1.7-0.2 19-0.5 38-0.4 57 0 6.1 0.6 12.3 1.3 18.4 0.7 5.4 3.5 9.7 7.8 13.1 4.1 3.3 8.4 6.4 12.6 9.6 0.4 0.3 0.8 0.7 1.7 1.4-1.3 0.2-2.1 0.3-2.9 0.4-8.9 0.3-17.9 0.7-26.9 0.7-16.9 0-33.8-0.1-50.6-0.2-2.8 0-5.5-0.3-8.3-0.4-0.1-0.2-0.1-0.3-0.1-0.5 2.8-2.1 5.6-4.2 8.3-6.3 1.3-1 2.6-1.9 3.7-3 4.4-4.2 6.6-9.4 6.8-15.4q0.3-9 0.3-18c0.1-29.7 0.2-59.5 0.3-89.2 0.1-25.6 0.3-51.1 0.3-76.7 0-6-0.7-12-1.5-17.9-0.8-6-3.8-10.8-8.6-14.5-3.3-2.5-6.5-5.1-9.8-7.7 0.5-1.3 1.5-1.2 2.4-1.2 5.2 0.1 10.4 0.2 15.6 0.2q22.2-0.15 44.4-0.3c12.1-0.1 24.2-0.3 36.2-0.3 10.1 0 20.1 0.4 30.1 1.8 11.6 1.7 22.9 4.5 33.2 10.4 17.7 10.1 28 25.1 30.9 45.4 2 14.1 0.3 27.7-5 40.9-6.1 15-16.9 25.1-32.2 30.4-4.5 1.5-9 2.9-13.5 4.3-0.5 0.2-1 0.4-1.6 0.6-0.2 1.6 0.5 2.8 1.2 4.1 13.5 24.3 28.9 47.3 45.5 69.6q5.4 7.2 10.8 14.4c6.4 8.4 14.3 15.1 23.8 19.7 0.5 0.3 1 0.5 1.5 0.7 2.4 1 3.1 0.7 4.6-1.4 6.3-9.4 10.8-19.7 15.1-30.1 20.1-48.5 40.1-96.9 60.3-145.3 9.8-23.4 19.7-46.8 29.5-70.2 0.7-1.6 1.3-3.2 2-4.8 0.3-0.3 0.4-0.3 0.6-0.3zm-272.4 131.7c5.1 0 9.9 0 14.7 0 7.4 0 14.7-0.6 21.9-2 8.6-1.7 16.8-4.5 24.2-9.4 9.3-6.2 15.2-14.6 17.4-25.6 1.8-9.4 1.1-18.6-1.4-27.7-3.6-13.1-11.9-21.8-24.6-26.3-7.3-2.6-14.9-4.2-22.7-4.9-9-0.8-18-1.3-27-1.9-0.4 0-0.7 0.1-1.2 0.1-0.5 32.5-0.9 64.9-1.3 97.7zm263.2-49.7c-0.2 0-0.4 0.1-0.5 0.1-10.6 27.8-21.1 55.6-31.8 83.6 21.6-0.9 42.8-0.3 64-2.3-0.1-0.4-0.1-0.7-0.1-0.9-0.3-1.2-0.7-2.5-1.1-3.7-7.9-24.3-17.2-48-27.7-71.4-0.8-1.7-1.8-3.5-2.8-5.4z"/><path fill="#096359" d="m738.1 292.9c0-2.5 0-5.1 0-7.6-0.4-17.8-1-35.6-1.1-53.5-0.2-28.5 0-57.1-0.1-85.6 0-3.8-0.4-7.7-0.8-11.5-0.6-5.1-3.3-8.9-7.8-11.4-3.2-1.8-6.3-3.8-9.5-5.7-0.7-0.4-1.3-0.9-2.3-1.6 1-0.1 1.6-0.3 2.2-0.3 16.6-1.3 33.2-1 49.9-1 6.9 0 13.8 0 20.6-0.1 0.7 0 1.4 0 2.3 0-0.5 1.4-1.4 2-2.3 2.6-2.9 1.8-5.8 3.7-8.8 5.4-5.8 3.4-9 8.5-9.3 15-0.5 9.1-0.9 18.2-1 27.3-0.2 48.9-0.3 97.8-0.5 146.7-0.1 18.8-0.5 37.5-0.8 56.3 0 0.8-0.1 1.6-0.2 2.7-3.8 1.3-7.5 2.6-11.3 4-1.2 0.4-2.1-0.1-3.1-0.7-7.6-5.1-14.7-10.8-21.2-17.2-7.5-7.3-14.9-14.7-22.3-22.1-12.9-12.9-26.3-25.2-39.5-37.8-16.8-16.1-33.3-32.4-49.8-48.8-15.6-15.5-31-31.2-46.4-46.9-1.5-1.6-2.9-3.3-4.4-5-1.3 1-1.6 2.2-1.6 3.6 0 17.3-0.2 34.5 0.1 51.8 0.2 16.3 0.9 32.6 1.2 48.9 0.2 9.9 0 19.8 0.2 29.7 0.2 6.5 0.8 12.9 1.5 19.3 0.7 6.2 4.3 10.2 10.2 11.9 3.8 1.1 7.5 2.1 11.3 3.2 0.5 0.1 1 0.4 1.7 0.7-11.4 3.5-71 4.1-78.8 1.1 1-0.5 1.7-0.9 2.4-1.3 3.5-1.6 6.9-3.4 10.4-4.9 4.2-1.8 6.5-5 7.1-9.4 0.5-3.5 1.1-6.9 1.4-10.4 1.1-16.4 1-32.7 1.1-49.1 0-37.3 0.1-74.6 0.2-112 0-15.3 0.2-30.5 0.4-45.8 0.1-5.7 0.5-11.3 0.8-17 0-0.5 0-1 0.1-1.4 0.4-2.2 0.9-2.4 3.4-2.7 5.9-0.8 11.9 0.8 16.5 4.6 1.2 1 2.4 2.1 3.5 3.3 33.7 35.3 68.5 69.4 103.3 103.6 21.6 21.3 43.1 42.6 64.6 64 1 1 1.8 2 2.8 2.9 1 0.9 2.1 1.7 3.1 2.5q0.3-0.15 0.6-0.3z"/><path fill="#182336" d="m1442.4 252.7c29.6 0 59.1 0 89 0-0.3 0.6-0.5 1.1-0.8 1.5-2 1.7-3.9 3.6-6 5.1-4.3 3-7.8 6.6-9.8 11.5-1.3 3-2 6.3-2 9.5-0.1 19.5-0.3 39 1.1 58.5 0.3 4.5 0.3 4.5-3.6 6.7-17.4 9.6-35.5 17.6-54.8 22.5-13.2 3.3-26.7 4.8-40.3 5.2-14.6 0.4-29.1 0-43.6-1.6-29.6-3.4-55.8-14.5-78.1-34.4-16.6-14.8-27.3-33.2-32.6-54.7-3.9-15.7-5.4-31.6-4.3-47.8 1.2-16.8 4.6-33 11.6-48.4 7.9-17.4 20.1-31.4 35.5-42.6 19.1-14 40.4-23 63.8-27.1 15.5-2.7 31.1-3.3 46.8-2.2 15.6 1.1 30.9 3.5 45.8 8.5 9 3 17.8 6.6 26 11.5q6.15 3.75 11.4 8.7c0.9 0.9 1.3 1.8 1.4 3.1 0.5 11.5-0.7 22.8-2.7 34.1-0.5 3.1-1.1 6.1-1.7 9.2-0.1 0.6-0.3 1.2-0.5 2.2-0.6-0.9-1.1-1.5-1.4-2.2-1.8-2.9-3.5-5.9-5.3-8.8-8.6-14.2-20.9-23.8-36.1-29.8-12.2-4.9-24.9-7.4-38-8.3q-11.4-0.75-22.8 0c-32.7 2.2-61 23.9-71.5 55-4.4 12.9-7.2 26.2-7.9 39.8-1.1 24.8 4.3 47.9 17.7 69 11.6 18.4 28.4 30 49.1 36.2 13.8 4.2 28 5.8 42.4 4.8 10.4-0.7 20.6-2.7 30.5-6.1 4-1.4 7.8-3.2 11.3-5.8 1.3-1 1.9-2 2.1-3.7 1.1-14.4 0.6-28.8 0.2-43.1-0.1-3.2-0.2-6.4 0-9.6 0.3-6.2-1.9-11.3-7-14.9-3.6-2.6-7.4-5.1-11-7.6-1.3-0.9-2.5-1.9-3.7-2.9-0.4-0.7-0.3-0.9-0.2-1z"/><path fill="#096359" d="m1045.5 118.6c5.2-0.4 9.9-0.9 14.6-0.9 32.6-0.2 65.1-0.3 97.7-0.5 15-0.1 30.1-0.3 45.1-0.4 1.8 0 3.7 0 5.6 0 1.2 2.8 1.4 5.6 1.7 8.5 1.2 11.6 1.3 23.3 0.4 35-0.3 3.5-0.8 7-1.3 10.7-1.9-1.4-2.9-3-4-4.6-1.9-3-3.8-6.1-5.8-9.1-1.5-2.2-3.2-4.4-5-6.4-3.8-4.3-8.8-6.7-14.4-7.3-5.6-0.5-11.2-0.9-16.8-0.9-14.9 0.1-29.8 0.4-44.6 0.6-0.6 0-1.3 0.1-1.8 0.1-1.5 6.9-1.8 77.7-0.3 82.6 0.1 0.1 0.3 0.2 0.4 0.2 10.2 0 20.3 0.2 30.5 0.1 9.3-0.1 18.6-0.6 27.4-3.7 4.3-1.5 8.4-3.5 12.6-5.2 0.7-0.3 1.4-0.6 2.1-1 1.6 7.4 1.7 42.3 0.2 57.4-1.6 0-2.5-1.2-3.4-2.3-2.5-3-4.9-6.1-7.5-9-1.6-1.8-3.3-3.5-5.2-4.9-2.6-2-5.8-3-9.1-3.3-6.6-0.6-13.2-1.4-19.8-2.1-6.5-0.6-13.1-1.1-19.6-0.3-3.1 0.4-6.1 1-9.2 2.2-0.2 5-0.4 9.9-0.4 14.9-0.1 22.6-0.1 45.2-0.1 67.9 0 1.5-0.1 3 0 4.6 0 1.1 0.8 2 1.8 2.3 0.6 0.2 1.3 0.2 1.9 0.2 9.3-0.3 18.7-0.6 28.1-0.9 8.6-0.3 17.3-0.5 25.9-1 6.2-0.3 12.2-1.4 18.1-3.4 8.3-2.8 15.2-7.7 20.6-14.7 2.5-3.3 5.3-6.4 8-9.6 1.3-1.5 2.9-2.8 5.4-3.1-0.3 3.2-0.3 6.4-0.8 9.4-1.3 7.3-2.8 14.6-4.3 21.8-1.7 8-3.7 15.9-5.4 23.8-0.3 1.2-0.9 1.9-1.9 2.1-0.9 0.2-1.9 0.4-2.8 0.4-14.2-0.1-28.3-0.2-42.5-0.3-12.9-0.1-25.9-0.3-38.9-0.2-16.2 0.1-32.3 0.7-48.4 0.6-10.4 0-20.8-0.8-31.1-1.4-1.9-0.1-3.9-0.8-5.8-1.2 0-0.2 0-0.3 0-0.5 0.6-0.3 1.2-0.6 1.8-0.8 3.8-1.5 7.7-3.2 11.6-4.6 5.8-2.1 9.2-6.2 10.7-12 1.4-5.7 2-11.5 2.1-17.3 0.1-13 0.2-26 0.2-39.1 0-24.8-0.1-49.5-0.2-74.3-0.1-22.4-0.1-44.8-0.2-67.1 0-4.3-0.4-8.6-1.3-12.8-1-4.6-3.5-7.9-7.7-10.1-4.4-2.3-8.5-5-12.8-7.5-0.8-0.5-1.2-0.9-2.1-1.6z"/><path fill="#096359" d="m963.1 367.4c-13.2 1.1-25.8 1.3-38.5 1.3-9.9 0.1-19.8 0-29.8 0-7.8 0.1-15.7 0.3-23.5 0.5-0.7 0-1.7 0.5-2-1 0.6-0.4 1.2-0.8 1.8-1.3 2.8-1.8 5.7-3.6 8.6-5.3 5.4-3.3 8.5-8.1 9.3-14.3 1.4-11.2 2.3-22.4 2.3-33.7 0-24.4 0.2-48.8-0.1-73.1-0.2-20.3-0.7-40.6-1.2-60.9-0.2-9.9-0.5-19.8-0.7-29.7q0-0.6 0-1.2c-0.1-1.9-0.4-2.2-2.3-2.3-2.7-0.1-5.4-0.3-8.2-0.3-11.7-0.2-23.3-0.3-35-0.5q-15-0.3-26.7 9c-0.8 0.7-1.9 1.1-3.1 1.7 0-13.9 0-27.3 0-40.9 3.7 0.2 7.3 0.1 10.8 0.6 11 1.3 22 1.4 33 1.4 24.9 0 49.7 0.2 74.6 0.2 28.6 0.1 57.1 0.1 85.7 0.1 0.7 0 1.4 0 2.4 0 2.3 16.9 2.7 33.9 4.6 50.9-2.2-0.1-3.4-1.4-4.6-2.6-3-3-5.8-6.2-9.1-8.8-8.6-7-18.6-10.5-29.6-11.1-4.9-0.3-9.8-0.1-14.6-0.1q-14.4 0-28.8 0c-2 0-2.5 0.3-2.9 2.3-0.2 0.8-0.2 1.6-0.2 2.4 0.2 26.9 0.4 53.9 0.5 80.8 0.2 35.5 0.3 71 0.5 106.4 0 2.7 0.3 5.4 0.8 8.1 1.3 7 5.4 11.7 11.9 14.5 4.1 1.8 8.1 3.8 12.1 5.8 0.7 0.1 1.1 0.5 2 1.1z"/><path fill="#096359" d="m397.2 115.7q39.75 0 79.5 0c-0.3 1.5-1.5 1.8-2.6 2.2q-4.65 1.95-9.3 3.9c-4.7 2.1-7.5 5.6-7.9 10.8-0.4 6-0.9 12.1-0.9 18.2 0.1 35.7 0.3 71.4 0.5 107.1 0.1 25.9 0.3 51.8 0.5 77.7 0 6.6 0.8 13 2.4 19.4 0.9 3.8 2.9 6.2 6.7 7.3 3.6 1 7.2 2.2 10.7 3.4 0.7 0.2 1.4 0.7 2.4 1.2-0.8 0.4-1.3 0.8-1.7 0.9-3.2 0.5-6.5 1-9.7 1.5-8.1 1.1-16.2 1.3-24.4 1.4-13.6 0.1-27.2-0.4-40.7-1.3-1.6-0.1-3.2-0.2-5.1-0.3 0.4-0.6 0.7-1 1-1.4 2-2 3.9-4 6.1-5.8 3.5-2.8 4.9-6.5 5.4-10.8 1.1-8.7 1.1-17.4 1.1-26.1q0-33.9 0.3-67.8c0.2-33 0.4-66 0.5-99 0-7.9-0.5-15.8-0.8-23.7-0.2-4.9-2.3-8.9-6.1-12q-3.15-2.4-6.3-4.8c-0.6-0.5-1.3-1-1.9-1.4q0.15-0.3 0.3-0.6z"/></g><g class="im-simbolo"><path fill="#182336" d="m296.9 91.6c-43 23.6-85.8 46.3-127.6 70.7-13.2 7.7-21.4 1.5-30.7-4.6-38.2-24.6-76.3-49.4-116.6-75.6 44-26.7 87.2-52.7 130-79.3 11-6.9 17.1 0.3 24.6 5.5 39.6 27.5 79.2 54.9 120.3 83.3z"/><path fill="#096359" d="m331.2 116.8v252.3c-25.2-7.8-44.2-24.2-65.8-35.2-13.8-7.1-6.5-13.2 0.7-20.4 16.4-16.4 35.3-31.4 40.4-58.6-22.6 4.3-34.2 24.5-55.9 30.3-1.8-38.1-8.6-74.1-42.3-100.1 41.1-22.8 79.9-44.4 122.9-68.3z"/><path fill="#182336" d="m101.6 181.9c-26.4 34.4-36.7 70.1-25.1 111.5 7.3 26.3 1.1 53.2-0.5 82.3-22.3-14-42.8-27.1-63.5-39.8-8.1-4.9-10.3-11.8-10.3-20.8-0.2-59.1-0.4-118.2-1.3-177.2-0.3-20.4 4.9-24.3 22.1-11.3 24.7 18.6 50.5 35.6 78.6 55.3z"/><path fill="#096359" d="m221.2 273.3c-0.2 36.9-26.9 68.3-58.1 68.5-33.6 0.2-67.4-38.5-67.2-77 0.2-37.1 28.8-71.5 59.8-71.9 35.1-0.6 65.8 37.1 65.5 80.4z"/><path fill="#182336" d="m299.3 382.6c-33.9 20.2-67.7 39.6-100.6 60.3-11.3 7.1-19.9 8.3-30.5-0.5-10.3-8.6-22.3-15.3-32.9-23.1-61.7-45.1-36.1-33.1-23.8-65 37.9 25 76 30.1 111.3-4.4 5.8-5.7 10.9-1.7 16.4 1.3 19.9 10.6 39.9 20.8 60.1 31.4z"/></g></svg><span class="im-loader-barra"></span></div>
@@ -2404,6 +2673,80 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     secoes.forEach(function (s) { vigia.observe(s); });
 })();
     </script>
+    <script id="im-acesso-script">
+// Telas de acesso: fundo com manchas, mapeamentos em volta da logo, olho para a senha e botão "enviando".
+// Os campos e o envio do formulário não mudam.
+(function () {
+    function enfeite(classe, html) {
+        var el = document.createElement("div");
+        el.className = classe;
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = html;
+        return el;
+    }
+    document.body.insertBefore(enfeite("ac-fundo", "<span></span><span></span><span></span>"), document.body.firstChild);
+
+    // Entrar: os quatro mapeamentos em volta da logo.
+    var lado = document.querySelector(".login-image");
+    if (lado) {
+        var selos = [["DISC", "#b83c3c"], ["Big Five", "#7956a8"], ["PVQ", "#26805c"], ["Eneagrama", "#a34e39"]];
+        lado.appendChild(enfeite("ac-orbita", selos.map(function (s) {
+            return '<span class="ac-selo" style="--c:' + s[1] + '"><i></i>' + s[0] + "</span>";
+        }).join("")));
+    }
+
+    // Olho para mostrar ou ocultar a senha.
+    var olho = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="ac-risco" d="M4 4l16 16"/></svg>';
+    document.querySelectorAll('input[type="password"].form-control').forEach(function (campo) {
+        var caixa = document.createElement("span");
+        caixa.className = "ac-senha";
+        campo.parentNode.insertBefore(caixa, campo);
+        caixa.appendChild(campo);
+        var botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "ac-olho";
+        botao.setAttribute("aria-label", "Mostrar senha");
+        botao.setAttribute("aria-pressed", "false");
+        botao.innerHTML = olho;
+        caixa.appendChild(botao);
+        botao.addEventListener("click", function () {
+            var mostrar = campo.type === "password";
+            campo.type = mostrar ? "text" : "password";
+            botao.setAttribute("aria-pressed", mostrar ? "true" : "false");
+            botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+            campo.focus();
+        });
+    });
+
+    // Visto do CPF e do telefone: pela quantidade de dígitos, porque a máscara nunca deixa o campo vazio.
+    var erroCpf = document.getElementById("cpfError");
+    [["cpf", function (d) { return d.length === 11 && !(erroCpf && erroCpf.style.display !== "none"); }],
+     ["telefone", function (d) { return d.length >= 10; }]].forEach(function (par) {
+        var campo = document.getElementById(par[0]);
+        if (!campo) return;
+        function conferir() { campo.classList.toggle("ac-ok", par[1](campo.value.replace(/\D/g, ""))); }
+        campo.addEventListener("input", conferir);
+        campo.addEventListener("blur", conferir);
+        conferir();
+    });
+
+    // Ao enviar: indicador girando no botão, que fica sem segundo clique.
+    // Espera um instante para respeitar as checagens da própria página (se ela cancelar o envio, nada muda).
+    document.querySelectorAll("form").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+            var botao = form.querySelector('button[type="submit"]');
+            setTimeout(function () {
+                if (!e.defaultPrevented && botao) botao.classList.add("ac-enviando");
+            }, 0);
+        });
+    });
+    // Ao voltar para a página pelo histórico, o botão volta ao normal.
+    window.addEventListener("pageshow", function () {
+        document.querySelectorAll(".ac-enviando").forEach(function (b) { b.classList.remove("ac-enviando"); });
+    });
+})();
+    </script>
     <script>
 // Movimento do Integra: tela de carregamento, entrada na rolagem e reforços visuais.
 // Só acrescenta classes e enfeites aria-hidden: nenhum texto da página muda.
@@ -2476,7 +2819,7 @@ footer a:hover { color: #f0c987 !important; padding-left: 4px; }
     var textos = "h1, h2, h3, h4, h5, h6, p, ul, ol, .eyebrow, .premium-label, .cta-group, .cta-note, .hero-methods, .btn";
     // Partes que não devem sumir ou que já têm entrada própria.
     var fora = "header, .navbar, .dropdown-menu, .breadcrumb, .im-loader, [class*='cookie'], .iv-topo, .accordion-collapse, " +
-        ".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview";
+        ".disc-visual, .pvq-visual, .bigfive-visual, .eneagrama-visual, .premium-preview, .fixed-footer"; // rodapé fixo nunca "entra na tela"
     // Páginas sem <main> (cadastro, entrar): a página inteira.
     var raizes = document.querySelector("main") ? document.querySelectorAll("main, footer") : [document.body];
     var escolhidos = [];
