@@ -299,6 +299,58 @@
         .tipo strong { display: block; margin-top: 6px; font-size: .98rem; }
         .tipo span { display: block; margin-top: 4px; font-size: .78rem; color: var(--texto-2); }
 
+        /* ---------- Barra de rolagem personalizada ---------- */
+
+        /* Tokens: mude aqui e vale para a página e para as áreas que rolam por dentro (menus, tabelas). */
+        :root {
+            --sb-largura: 12px;          /* barra da página */
+            --sb-largura-fina: 10px;     /* barras de áreas internas */
+            --sb-folga: 3px;             /* espaço entre a alça e a borda do trilho */
+            --sb-folga-fina: 2px;        /* o mesmo, nas barras internas */
+            --sb-trilho: #eef2f5;
+            --sb-alca: #0b8a78;          /* começo do degradê da alça */
+            --sb-alca-fim: #016257;      /* fim do degradê; cor única no Firefox */
+            --sb-alca-hover: #014d4a;
+            --sb-alca-ativa: #cb9237;    /* enquanto é arrastada */
+        }
+
+        /* Chrome, Edge, Opera, Safari e navegadores baseados neles. */
+        ::-webkit-scrollbar { width: var(--sb-largura); height: var(--sb-largura); }
+        ::-webkit-scrollbar-track { background: var(--sb-trilho); }
+        ::-webkit-scrollbar-thumb {
+            border: var(--sb-folga) solid transparent;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--sb-alca), var(--sb-alca-fim)) padding-box;
+        }
+        ::-webkit-scrollbar-thumb:horizontal { background: linear-gradient(90deg, var(--sb-alca), var(--sb-alca-fim)) padding-box; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--sb-alca-hover) padding-box; }
+        ::-webkit-scrollbar-thumb:active { background: var(--sb-alca-ativa) padding-box; }
+        ::-webkit-scrollbar-corner { background: var(--sb-trilho); }
+        ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+        /* Áreas internas. O body fica de fora: o Chrome usa o estilo dele para a barra da página. */
+        :not(html):not(body)::-webkit-scrollbar { width: var(--sb-largura-fina); height: var(--sb-largura-fina); }
+        :not(html):not(body)::-webkit-scrollbar-thumb { border-width: var(--sb-folga-fina); }
+        :not(html):not(body)::-webkit-scrollbar-track, :not(html):not(body)::-webkit-scrollbar-corner { background: transparent; }
+
+        /* Firefox: propriedades padrão (cores lisas). Ficam só onde ::-webkit-scrollbar não existe,
+           porque o Chrome 121+ também as aceita e, com elas, deixaria de usar o estilo acima. */
+        @supports not selector(::-webkit-scrollbar) {
+            html { scrollbar-color: var(--sb-alca-fim) var(--sb-trilho); scrollbar-width: auto; }
+            :not(html):not(body) { scrollbar-color: var(--sb-alca-fim) transparent; scrollbar-width: thin; }
+        }
+
+        /* Internet Explorer 11 e Edge antigo (os outros navegadores ignoram; não leem variáveis, então cores fixas). */
+        html {
+            scrollbar-face-color: #016257;
+            scrollbar-track-color: #eef2f5;
+            scrollbar-arrow-color: #016257;
+            scrollbar-shadow-color: #016257;
+            scrollbar-highlight-color: #016257;
+            scrollbar-3dlight-color: #eef2f5;
+            scrollbar-darkshadow-color: #eef2f5;
+        }
+
+
         /* ---------- Pausa e movimento reduzido ---------- */
         body.pausado *, body.pausado *::before, body.pausado *::after { animation-play-state: paused !important; }
         @media (prefers-reduced-motion: reduce) {
